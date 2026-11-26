@@ -6,6 +6,8 @@ poster du projet PGM : même grille, couleur primaire carbone de CiviqHub, visue
 dans le bandeau, et des illustrations calculées avec le moteur `civiqhub-selene` à la
 place des cas DREES et HCE.
 
+<img width="1016" height="720" alt="image" src="https://github.com/user-attachments/assets/c45ec9e8-6c26-412c-8acb-d184ff413e18" />
+
 ## État
 
 Version 0.1 du 26 novembre 2026. Les quatre colonnes et le bandeau bas sont rédigés.
