@@ -1,0 +1,90 @@
+{
+  "engine_version": "0.1.0.dev0",
+  "data": "synthetic, planted",
+  "protocol": "one estimation with default settings, seed 0; 3 planted groups, 2 planted blocks, 5 levels, every cell shown and voted; median of 3 runs up to 1500 members, one run above",
+  "machine": {
+    "processor": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cores": 2,
+    "python": "3.13.18",
+    "numpy": "2.5.3"
+  },
+  "rows": [
+    {
+      "members": 150,
+      "propositions": 24,
+      "cells": 3600,
+      "single, random starts": {
+        "seconds": 0.1213111920000074,
+        "iterations": 11
+      },
+      "single, spectral start": {
+        "seconds": 0.062337772000034875,
+        "iterations": 5
+      },
+      "mixed": {
+        "seconds": 1.3385292039999968,
+        "iterations": 47
+      }
+    },
+    {
+      "members": 600,
+      "propositions": 48,
+      "cells": 28800,
+      "single, random starts": {
+        "seconds": 0.28843292199996995,
+        "iterations": 9
+      },
+      "single, spectral start": {
+        "seconds": 0.2351789680000138,
+        "iterations": 6
+      },
+      "mixed": {
+        "seconds": 6.491314904000035,
+        "iterations": 110
+      }
+    },
+    {
+      "members": 1500,
+      "propositions": 96,
+      "cells": 144000,
+      "single, random starts": {
+        "seconds": 1.196386103000009,
+        "iterations": 9
+      },
+      "single, spectral start": {
+        "seconds": 0.972071139000036,
+        "iterations": 7
+      },
+      "mixed": {
+        "seconds": 28.071913656999982,
+        "iterations": 159
+      }
+    },
+    {
+      "members": 3000,
+      "propositions": 96,
+      "cells": 288000,
+      "single, random starts": {
+        "seconds": 3.613767852999956,
+        "iterations": 13
+      },
+      "single, spectral start": {
+        "seconds": 2.530577805000007,
+        "iterations": 7
+      }
+    },
+    {
+      "members": 6000,
+      "propositions": 192,
+      "cells": 1152000,
+      "single, random starts": {
+        "seconds": 10.51471426500001,
+        "iterations": 13
+      },
+      "single, spectral start": {
+        "seconds": 11.597558421999963,
+        "iterations": 8
+      }
+    }
+  ]
+}

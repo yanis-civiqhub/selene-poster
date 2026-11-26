@@ -1,0 +1,20 @@
+\pblock{Illustration B. An assembly with shared members}{
+  \chips{\chip{\AsmMembers}{members}}{\chip{\AsmProps}{propositions}}%
+        {\chip{\AsmShared}{members in two groups}}{\chip{\AsmShownPct\%}{of the cells shown}}
+
+  \vspace{1mm}
+  \head{Read.} One group per member forces a shared member into one camp (a). Mixed
+  memberships place it between its two groups (b) and let its role change from one block
+  to the other (c); held-out votes are predicted better (d).
+
+  \casefigure{figures/gen/assembly_main.pdf}{\casefigureheight}{experiments/figures.py}
+
+  {\small \head{Key numbers.} Mean mixedness $1-\max_q a_{iq}$: \AsmMixShared{} for the
+  \AsmShared{} shared members, \AsmMixOther{} for the others. \AsmChanges{} members change
+  role between the two blocks, \AsmChangesShared{} of them planted as shared. Held-out
+  votes, \AsmMasks{} masks of \AsmMaskPct\%: \AsmOutMM{} per cell for the MM-OLBM against
+  \AsmOutOLBM{} for the OLBM; gap \AsmGap{} (standard error \AsmGapSE), in favour of the
+  MM-OLBM on \AsmWins{} masks of \AsmMasks.
+
+  \head{Data.} Synthetic collective drawn from a planted truth (3 groups, 2 blocks).\par}
+}

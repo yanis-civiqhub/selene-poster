@@ -1,0 +1,45 @@
+\pblock{Mixed membership: one role per block (MM-OLBM)}{
+  \begin{mini}[c]{0.50\linewidth}
+    \head{Memberships, not labels.} Member $i$ has $a_i\in\simplex{Q-1}$, proposition $j$
+    has $b_j\in\simplex{L-1}$, with symmetric priors $\Dir(\gamma_a)$ and $\Dir(\gamma_b)$.
+    \begin{enumerate}
+      \item On each block $l$, member $i$ draws a role
+        $c_{il}\sim\Mult(1,a_i)$: the group it follows there.
+      \item Each shown cell draws its block $d_{ij}\sim\Mult(1,b_j)$.
+      \item The cell is voted with the law $F_{ql}$ of the co-cluster
+        $(q,l)=(c_{i\,d_{ij}},\,d_{ij})$.
+    \end{enumerate}
+  \end{mini}\hfill
+  \begin{mini}[c]{0.47\linewidth}
+    \centering\resizebox{\linewidth}{!}{\input{figures/pgm_mmolbm}}
+  \end{mini}
+
+  \gap
+  \head{Exact E-step.} Given its profile $c=(c_1,\dots,c_L)$, the cells of a member are
+  independent: its likelihood is a sum of $Q^L$ terms, enumerated exactly, with no
+  variational bound:
+  \[
+    p(\text{row } i)=\sum_{c\,\in\,\{1,\dots,Q\}^L}\ \prod_{l=1}^{L}a_{i c_l}
+      \prod_{j:\,(i,j)\ \mathrm{shown}}\ \sum_{l=1}^{L} b_{jl}\,F_{c_l l}(s_{ij}).
+  \]
+  \head{M-step (MAP).} Closed-form updates of $a_i$ and $b_j$ under the Dirichlet
+  priors; $(\mu,\sigma,\Pi)$ from expected counts, as in the OLBM.
+
+  {\small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+      & \textbf{SBM} & \textbf{OLBM} & \textbf{MM-OLBM} \\
+    \midrule
+    Graph     & one node set, binary & bipartite, ordinal, gaps & bipartite, ordinal, gaps \\
+    Hidden    & class $Z_i$ & group $Z_i$, block $W_j$ & memberships $a_i$, $b_j$; roles $c_{il}$ \\
+    Inference & variational EM & classification EM & exact EM (MAP), $Q^L$ profiles \\
+    Shape     & ICL & ICL, held-out cells & held-out cells \\
+    Cost per iteration & $O(n^2Q^2)$ & $O(nm(Q+L))$ & $O(nmLQ^L)$ \\
+    \bottomrule
+  \end{tabularx}}
+
+  \vspace{7.5mm}
+  \statement{The OLBM is the special case of one-hot $a_i$ and $b_j$. No ICL here:
+  models and shapes are compared on cells held out of the fit.}
+}

@@ -1,0 +1,20 @@
+% The engine in one picture: three ingredients, one estimator, one result with its provenance.
+% Drawn at real size over the width of the block: the type is not rescaled.
+\noindent\makebox[\linewidth][c]{%
+\begin{tikzpicture}[x=\linewidth, y=1mm,
+    ing/.style={rectangle, rounded corners=1.5mm, fill=soft, draw=hair, line width=0.8pt,
+                minimum width=0.31\linewidth, minimum height=16mm, inner sep=1mm,
+                align=center, font=\small},
+    big/.style={rectangle, rounded corners=2mm, draw=deep, line width=1pt, fill=white,
+                minimum height=52mm, inner sep=1.5mm, align=center, font=\small},
+    flow/.style={-{Stealth[length=2.8mm,width=2.8mm]}, line width=1pt, deep}]
+  \node[ing] (m) at (0.155, 18) {{\normalsize\bfseries\color{deep}membership}\\single or mixed};
+  \node[ing] (r) at (0.155,  0) {{\normalsize\bfseries\color{deep}response model}\\levels and vote rate};
+  \node[ing] (s) at (0.155,-18) {{\normalsize\bfseries\color{deep}start}\\random, spectral, fixed};
+  \node[big, minimum width=0.27\linewidth] (e) at (0.50,0)
+    {{\normalsize\bfseries\color{deep}estimator}\\[1.5mm]{\ttfamily .estimate(votes)}};
+  \node[big, minimum width=0.31\linewidth] (o) at (0.845,0)
+    {{\normalsize\bfseries\color{deep}result}\\[1.5mm]value\\and its provenance:\\settings, seed,\\input fingerprint};
+  \foreach \n in {m,r,s} { \draw[flow] (\n.east) -- (\n.east -| e.west); }
+  \draw[flow] (e.east) -- (o.west);
+\end{tikzpicture}}

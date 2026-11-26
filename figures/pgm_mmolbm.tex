@@ -1,0 +1,26 @@
+% Graphical model of the mixed-membership ordinal latent block model (MM-OLBM).
+% The cell node gathers R_ij and V_ij; its law is the OLBM response of the
+% co-cluster (c_{i d_ij}, d_ij).
+\begin{tikzpicture}[x=10mm, y=10mm]
+  \node[latent]   (a) at (0,0)      {$a_i$};
+  \node[latent]   (c) at (3.9,0)    {$c_{il}$};
+  \node[latent]   (d) at (8.0,0)    {$d_{ij}$};
+  \node[cellnode] (s) at (12.2,0)   {$R_{ij},V_{ij}$};
+  \node[latent]   (b) at (8.0,5.0)  {$b_j$};
+  \node[param] (ga) at (-3.0,0)     {$\gamma_a$};
+  \node[param] (gb) at (8.0,8.3)    {$\gamma_b$};
+  \node[param] (F)  at (12.2,-3.9)  {$\mu,\sigma,\Pi$};
+  \draw[dep] (ga) -- (a);
+  \draw[dep] (gb) -- (b);
+  \draw[dep] (a) -- (c);
+  \draw[dep] (b) -- (d);
+  \draw[dep] (d) -- (s);
+  \draw[dep] (c) to[bend right=40] (s);
+  \draw[dep] (F) -- (s);
+    \node[plate, fit=(c), inner sep=3.5mm] (pl) {};
+    \node[plate, fit=(a)(pl)(d)(s), inner xsep=6mm, inner ysep=11mm] (pi) {};
+    \node[plate, fit=(b)(d)(s), inner xsep=4mm, inner ysep=5mm] (pj) {};
+  \node[platelabel, anchor=north] at (pl.south) {$l \le L$};
+  \node[platelabel, anchor=north west] at (pi.north west) {$i \le n$};
+  \node[platelabel, anchor=north east] at (pj.north east) {$j \le m$};
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+\pblock{Continuous and scalable}{
+  \begin{center}
+    \includegraphics[width=\linewidth]{figures/gen/continuous_scalable.pdf}
+  \end{center}
+  \vspace{-2mm}
+  \head{Scalable.} One group per member: \ScaleSpectralSec\,s for \ScaleMembers{} members
+  and \ScaleProps{} propositions on \ScaleCores{} cores. Mixed memberships pay for their
+  $Q^L$ profiles: \ScaleMixedSec\,s at \ScaleMixedMembers{} by \ScaleMixedProps.
+
+  \head{Continuous.} Votes arrive in \ArrSteps{} batches. A fresh estimation at each batch
+  takes about \ArrScratchMs\,ms and places \ArrAgreeTwenty\% of the members as planted with
+  20\% of the votes, all of them from \ArrFullFromPct\%. A restart from the previous
+  arrangement keeps the errors of the first estimate.
+}

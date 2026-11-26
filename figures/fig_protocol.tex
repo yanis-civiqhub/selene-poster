@@ -1,0 +1,23 @@
+% The pipeline in five rows, the same for both models.
+% Drawn at real size over the width of the block: the type is not rescaled.
+\noindent\makebox[\linewidth][c]{%
+\begin{tikzpicture}[x=\linewidth, y=1mm,
+    badge/.style={circle, fill=deep, text=white, font=\bfseries, inner sep=0pt,
+                  minimum size=11mm}]
+  \foreach \k/\ttl/\txt in {
+      1/Encode/{vote, shown without a vote, not shown},
+      2/Start/{spectral, random or a previous result},
+      3/Estimate/{single or mixed memberships},
+      4/Choose/{the shape $(Q,L)$: $\ICL$, held-out votes},
+      5/Read/{co-clusters, memberships, roles, graphs}} {
+    \pgfmathsetmacro{\yy}{-(\k-1)*25}
+    \fill[soft, rounded corners=2mm] (0,\yy-9.5) rectangle (1,\yy+9.5);
+    \node[badge] (b\k) at (0.055,\yy) {\k};
+    \node[anchor=west, font=\bfseries, text=deep, inner sep=0pt] at (0.125,\yy) {\ttl};
+    \node[anchor=west, inner sep=0pt, align=left, text width=0.64\linewidth]
+      at (0.345,\yy) {\txt};
+  }
+  \foreach \a/\b in {1/2,2/3,3/4,4/5} {
+    \draw[-{Stealth[length=3mm,width=3mm]}, line width=1.2pt, deep] (b\a.south) -- (b\b.north);
+  }
+\end{tikzpicture}}

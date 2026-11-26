@@ -1,0 +1,40 @@
+{
+  "engine_version": "0.1.0.dev0",
+  "data": "synthetic, planted",
+  "shape": {
+    "members": 240,
+    "propositions": 24,
+    "levels": 5,
+    "cells_shown": 4217,
+    "votes": 2746
+  },
+  "planted": {
+    "groups": 3,
+    "blocks": 3
+  },
+  "seeds": {
+    "shuffle": 3,
+    "fit": 0
+  },
+  "integrated_likelihood": {
+    "2x2": -6295.405017865234,
+    "2x3": -5936.9630137728955,
+    "2x4": -5964.91393430796,
+    "3x2": -6230.949829260988,
+    "3x3": -5546.586676829563,
+    "3x4": -5579.663588763599,
+    "4x2": -6258.528561183403,
+    "4x3": -5584.827711834156,
+    "4x4": -5627.420067335748,
+    "5x2": -6297.705728730586,
+    "5x3": -5631.961726997257,
+    "5x4": -5694.0516061766175
+  },
+  "best_shape": {
+    "groups": 3,
+    "blocks": 3
+  },
+  "iterations_of_the_start_kept": 5,
+  "agreement_with_planted_groups": 1.0,
+  "agreement_with_planted_blocks": 1.0
+}

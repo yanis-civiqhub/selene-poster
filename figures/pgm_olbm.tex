@@ -1,0 +1,28 @@
+% Graphical model of the ordinal latent block model (Corneli, Bouveyron, Latouche, 2020),
+% written with the vote indicator R_ij of a shown cell.
+\begin{tikzpicture}[x=10mm, y=10mm]
+  \node[latent]   (z) at (0,0)      {$Z_i$};
+  \node[observed] (r) at (4.6,0)    {$R_{ij}$};
+  \node[latent]   (y) at (8.0,0)    {$Y_{ij}$};
+  \node[observed] (v) at (11.4,0)   {$V_{ij}$};
+  \node[latent]   (w) at (8.0,5.0)  {$W_j$};
+  \node[param] (rho) at (-3.0,0)    {$\rho$};
+  \node[param] (del) at (8.0,8.3)   {$\delta$};
+  \node[param] (Pi)  at (4.6,-3.6)  {$\Pi$};
+  \node[param] (mu)  at (8.0,-3.6)  {$\mu,\sigma$};
+  \node[param] (th)  at (11.4,-3.6) {$\theta$};
+  \draw[dep] (rho) -- (z);
+  \draw[dep] (del) -- (w);
+  \draw[dep] (z) -- (r);
+  \draw[dep] (z) to[bend right=38] (y);
+  \draw[dep] (w) -- (r);
+  \draw[dep] (w) -- (y);
+  \draw[dep] (y) -- (v);
+  \draw[dep] (Pi) -- (r);
+  \draw[dep] (mu) -- (y);
+  \draw[dep] (th) -- (v);
+    \node[plate, fit=(z)(r)(y)(v), inner xsep=6mm, inner ysep=9mm] (pi) {};
+    \node[plate, fit=(w)(r)(y)(v), inner xsep=4mm, inner ysep=5mm] (pj) {};
+  \node[platelabel, anchor=north west] at (pi.north west) {$i \le n$};
+  \node[platelabel, anchor=north east] at (pj.north east) {$j \le m$};
+\end{tikzpicture}

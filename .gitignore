@@ -1,0 +1,17 @@
+# LaTeX build files (poster.pdf is kept on purpose: it is the deliverable)
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+build.log
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Data: no survey microdata in this repository
+data/
+*.sav
+*.parquet

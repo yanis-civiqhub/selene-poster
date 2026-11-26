@@ -1,0 +1,18 @@
+\pblock{Illustration A. A consultation}{
+  \chips{\chip{\ConsMembers}{members}}{\chip{\ConsProps}{propositions}}%
+        {\chip{\ConsShownPct\%}{of the cells shown}}{\chip{\ConsVotedPct\%}{of shown cells voted}}
+
+  \vspace{1mm}
+  \head{Read.} Votes are received in no order (a). Sorted by the groups (G) and blocks (B)
+  found, they show who agrees with whom, on what (b); each co-cluster has its own voting
+  law (c).
+
+  \casefigure{figures/gen/consultation_main.pdf}{\casefigureheight}{experiments/figures.py}
+
+  {\small \head{Key numbers.} Shape chosen by the $\ICL$ among \ConsShapes: $(Q,L)=(\ConsQ,\ConsL)$,
+  the planted one. Members placed as planted: \ConsGroupsPct\%; propositions:
+  \ConsBlocksPct\%. Iterations of the start kept: \ConsIter.
+
+  \head{Data.} Synthetic collective drawn from a planted truth; each member sees 35 to
+  100\% of the propositions. Figure drawn by the engine (\code{civiqhub\_selene.viz}).\par}
+}

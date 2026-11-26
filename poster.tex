@@ -1,0 +1,65 @@
+% SELENE poster, A0 landscape. Build: latexmk -pdf poster.tex
+\documentclass[20pt, a0paper, landscape, margin=0mm, innermargin=16mm,
+  blockverticalspace=11mm, colspace=12mm, subcolspace=8mm]{tikzposter}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage{enumitem}
+\usepackage{listings}
+\usetikzlibrary{positioning,fit,calc,arrows.meta,backgrounds,decorations.pathreplacing,patterns,shapes.geometric}
+\tikzposterlatexaffectionproofoff
+
+\input{style/poster-style}
+% Every number of the poster: written by experiments/figures.py from results/*.json.
+\input{results/numbers}
+
+% Draft tag, shown in small type at the end of the bottom band. Empty it for the final export.
+\newcommand{\drafttag}{Draft v0.1, 26 Nov 2026}
+% Height of the main figure of each illustration (full width of the right column).
+\newlength{\casefigureheight}\setlength{\casefigureheight}{182.5mm}
+
+\title{SELENE: A framework for continuous and scalable co-clustering}
+\newcommand{\seleneacronym}{Semantic and Entropic Likert Embeddings across a Network of Entities}
+\newcommand{\authorlineA}{Yanis Gomes \quad\textbullet\quad Baptiste Vall\'ee \quad\textbullet\quad Basile Plus}
+\newcommand{\authorlineB}{Alexandre No\"el \quad\textbullet\quad Valentin Poti\'e \quad\textbullet\quad Ibtiss\`eme Ayoubi}
+\author{Yanis Gomes, Baptiste Vall\'ee, Basile Plus, Alexandre No\"el, Valentin Poti\'e, Ibtiss\`eme Ayoubi}
+\institute{Adopt AI Hackathons 2026, Grand Palais, Paris}
+
+\makeatletter
+\settitle{%
+  \color{titlefgcolor}%
+  \begin{minipage}[c]{0.585\linewidth}\raggedright
+    \resizebox{\linewidth}{!}{\bfseries \@title}\par
+    \vspace{4.5mm}
+    {\fontsize{50}{58}\selectfont \seleneacronym\par}
+  \end{minipage}\hfill
+  \titlelockup
+}
+\makeatother
+
+\begin{document}
+\maketitle
+
+\begin{columns}
+  \column{0.22}
+    \input{sections/c1_question}
+    \input{sections/c1_sbm}
+  \column{0.285}
+    \input{sections/c2_olbm}
+    \input{sections/c2_mmolbm}
+  \column{0.22}
+    \input{sections/c3_pipeline}
+    \input{sections/c3_engine}
+    \input{sections/c3_continuous}
+  \column{0.275}
+    \input{sections/c4_consultation}
+    \input{sections/c4_assembly}
+\end{columns}
+
+% Bottom band over the full width.
+\input{sections/c5_takeaways}
+
+\end{document}

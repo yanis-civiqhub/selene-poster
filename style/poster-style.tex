@@ -1,0 +1,198 @@
+% ---------------------------------------------------------------------------
+% poster-style.tex : colours, tikzposter styles, macros and notation.
+% One place for everything visual, so that sections/*.tex hold content only.
+% ---------------------------------------------------------------------------
+
+% --- Colours ---------------------------------------------------------------
+% Primary: the carbon of the CiviqHub design system (neutral 900). Structure is drawn in
+% carbon and its neutrals; colour is kept for the data.
+\definecolor{carbon}{HTML}{171717}
+\definecolor{ink}{HTML}{171717}
+\colorlet{deep}{carbon}                 % headings, rules, badges
+\definecolor{mute}{HTML}{868686}        % secondary marks
+\definecolor{paper}{HTML}{EFEFED}       % background of the poster
+\definecolor{soft}{HTML}{F5F5F4}        % tiles, statements, rows of diagrams
+\definecolor{hair}{HTML}{D4D4D1}        % hairlines
+% Five-level agreement ramp (warm = disagreement, grey = neutral, blue = agreement).
+\definecolor{lkA}{HTML}{D97858} % level 1, strong disagreement
+\definecolor{lkB}{HTML}{FFA67C} % level 2
+\definecolor{lkC}{HTML}{E3DEDE} % level 3, neutral
+\definecolor{lkD}{HTML}{4794DF} % level 4
+\definecolor{lkE}{HTML}{285786} % level 5, strong agreement
+\definecolor{grpA}{HTML}{6C4AB6} % group 1 (members)
+\definecolor{grpB}{HTML}{2E9E6B} % group 2 (members)
+\definecolor{grpC}{HTML}{C28A12} % group 3 (members)
+\definecolor{pending}{HTML}{B4532A}
+
+% --- tikzposter styles -----------------------------------------------------
+\definecolorstyle{selene}{}{
+  \colorlet{backgroundcolor}{paper}
+  \colorlet{framecolor}{paper}
+  \colorlet{titlefgcolor}{white}
+  \colorlet{titlebgcolor}{deep}
+  \colorlet{blocktitlebgcolor}{deep}
+  \colorlet{blocktitlefgcolor}{white}
+  \colorlet{blockbodybgcolor}{white}
+  \colorlet{blockbodyfgcolor}{ink}
+  \colorlet{innerblocktitlebgcolor}{carbon}
+  \colorlet{innerblocktitlefgcolor}{white}
+  \colorlet{innerblockbodybgcolor}{soft}
+  \colorlet{innerblockbodyfgcolor}{ink}
+  \colorlet{notefgcolor}{ink}
+  \colorlet{notebgcolor}{soft}
+  \colorlet{notefrcolor}{hair}
+}
+\definebackgroundstyle{selene}{
+  \draw[draw=none, fill=backgroundcolor] (bottomleft) rectangle (topright);
+}
+% Adopt AI visual of the title band: the image supplied by the team with its background
+% removed (figures/logos/make_adopt_ai_logo.py), so that it sits directly on the carbon.
+% It is drawn by the title style at the right end of the band, a little taller than the
+% band and clipped to it; \logoreserve keeps its place free of text.
+\newcommand{\logoAdopt}{figures/logos/adopt-ai-on-dark.png}
+\newlength{\logoreserve}\setlength{\logoreserve}{116mm}
+\newlength{\logobleed}\setlength{\logobleed}{14mm}
+\newlength{\logoinset}\setlength{\logoinset}{-12mm}
+\makeatletter
+% Authors on two lines, affiliation and event on a third, right-aligned.
+\newcommand{\authorsblock}{%
+  \begingroup
+  \setbox0\hbox{\fontsize{38}{38}\selectfont \authorlineA}%
+  \setbox2\hbox{\fontsize{38}{38}\selectfont \authorlineB}%
+  \setbox4\hbox{{\fontsize{35}{35}\selectfont\color{white!72!titlebgcolor}\@institute}}% inner group: the colour ends inside the box
+  \dimen0=\wd0 \ifdim\wd2>\dimen0 \dimen0=\wd2 \fi \ifdim\wd4>\dimen0 \dimen0=\wd4 \fi
+  \vbox{\offinterlineskip
+    \hbox to \dimen0{\hfil\box0}\vskip 4.7mm
+    \hbox to \dimen0{\hfil\box2}\vskip 6.1mm
+    \hbox to \dimen0{\hfil\box4}}%
+  \endgroup}
+\newcommand{\titlelockup}{%
+  \ensuremath{\vcenter{\hbox{\authorsblock}}}\hspace*{\logoreserve}}
+\makeatother
+
+\definetitlestyle{selene}{
+  width=\paperwidth, roundedcorners=0, linewidth=0pt, innersep=16mm,
+  titletotopverticalspace=0mm, titletoblockverticalspace=10.3mm
+}{
+  \draw[draw=none, fill=titlebgcolor]
+    (\titleposleft,\titleposbottom) rectangle (\titleposright,\titlepostop);
+  \begin{scope}
+    \clip (\titleposleft,\titleposbottom) rectangle (\titleposright,\titlepostop);
+    \node[anchor=east, inner sep=0pt]
+      at ($(\titleposright,\titleposbottom)!0.5!(\titleposright,\titlepostop)+(-\logoinset,0)$)
+      {\includegraphics[height=\dimexpr\titlepostop-\titleposbottom+\logobleed\relax]{\logoAdopt}};
+  \end{scope}
+}
+\defineblockstyle{selene}{
+  titlewidthscale=1, bodywidthscale=1, titleleft,
+  titleoffsetx=0pt, titleoffsety=0pt, bodyoffsetx=0pt, bodyoffsety=0pt,
+  bodyverticalshift=0pt, roundedcorners=0, linewidth=0pt,
+  titleinnersep=6mm, bodyinnersep=8mm
+}{
+  \ifBlockHasTitle
+    \draw[draw=none, fill=blocktitlebgcolor]
+      (blocktitle.south west) rectangle (blocktitle.north east);
+  \fi
+  \draw[draw=none, fill=blockbodybgcolor]
+    (blockbody.south west) rectangle (blockbody.north east);
+}
+\usecolorstyle{selene}
+\usebackgroundstyle{selene}
+\usetitlestyle{selene}
+\useblockstyle{selene}
+
+% --- Text helpers ----------------------------------------------------------
+\setlist[itemize]{leftmargin=1.1em, itemsep=1.5mm, topsep=2mm, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.3em, itemsep=1.5mm, topsep=2mm, parsep=0pt}
+% tikzposter sets block bodies in parboxes, which reset \parskip. \pblock and the
+% mini environment restore a paragraph skip; use them instead of \block and minipage.
+\newcommand{\pblock}[2]{\block{#1}{\parskip=2.6mm\relax\parindent=0pt\relax #2}}
+\newenvironment{mini}[2][c]{\begin{minipage}[#1]{#2}\parskip=2.6mm\relax\parindent=0pt\relax}{\end{minipage}}
+\newcommand{\head}[1]{{\bfseries\color{deep}#1}}          % run-in heading
+\newcommand{\key}[1]{{\bfseries #1}}                       % emphasised term
+\newcommand{\code}[1]{{\ttfamily\small #1}}
+\newcommand{\gap}{\par\vspace{3mm}}
+
+% Highlighted statement, full width of the block.
+\newcommand{\statement}[1]{%
+  \par\vspace{2mm}%
+  \noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \vspace{2mm}\large #1\vspace{2mm}}}%
+  \par\vspace{2mm}}
+
+% Placeholder for a result that does not exist yet. Never replace it by an
+% invented number: it disappears only when the figure or the value is produced.
+%   \pendingbox{height}{what will stand here}{task id}
+\newcommand{\pendingbox}[3]{%
+  \par\vspace{2mm}%
+  \noindent\begin{tikzpicture}
+    \node[draw=pending, dashed, line width=1.2pt, fill=pending!5,
+          text=pending!85!black, align=center, inner sep=4mm,
+          minimum width=\linewidth, minimum height=#1,
+          text width=\dimexpr\linewidth-12mm\relax]
+      {{\bfseries RESULT PENDING}\\[1mm]{\small #2}\\[1mm]{\footnotesize\ttfamily #3}};
+  \end{tikzpicture}%
+  \par\vspace{2mm}}
+\newcommand{\pendingvalue}{{\color{pending}\bfseries\ttfamily [pending]}}
+
+% Key figures of a dataset, as a row of four tiles:
+%   \chips{\chip{4\,002}{respondents}}{\chip{9}{questions}}{...}{...}
+\newcommand{\chip}[2]{{\setlength{\fboxsep}{2mm}%
+  \colorbox{soft}{\parbox[c][21mm][c]{\dimexpr0.25\linewidth-2\fboxsep-2.7mm\relax}{\centering
+    {\Large\bfseries\color{deep}#1}\par\vspace{0.5mm}{\small #2\par}}}}}
+\newcommand{\chips}[4]{\par\noindent\mbox{#1}\hfill\mbox{#2}\hfill\mbox{#3}\hfill\mbox{#4}\par}
+
+% Main figure of an illustration, over the full width of the column.
+%   \casefigure{file}{height of the slot}{script that writes it}
+% While the file does not exist, a frame of the same size holds its place.
+\newcommand{\casefigure}[3]{%
+  \IfFileExists{#1}{%
+    \par\noindent\makebox[\linewidth][c]{%
+      \includegraphics[width=\linewidth,height=#2,keepaspectratio]{#1}}\par
+  }{%
+    \par\noindent\makebox[\linewidth][c]{\begin{tikzpicture}[x=\linewidth, y=#2]
+      \draw[pending, dashed, line width=1.2pt, fill=pending!4] (0,0) rectangle (1,1);
+      \node[text=pending!85!black, font=\small\bfseries, align=center] at (0.5,0.55)
+        {FIGURE PENDING};
+      \node[text=pending!85!black, font=\footnotesize\ttfamily, align=center] at (0.5,0.45)
+        {\detokenize{#1} \quad \detokenize{#3}};
+    \end{tikzpicture}}\par}}
+
+% One take-away of the bottom band: number, heading, one or two sentences.
+\newcommand{\takeaway}[3]{%
+  {\Large\bfseries\color{mute}#1}\hspace{2.5mm}{\bfseries\color{deep}#2}\par\vspace{1mm}#3}
+
+% --- Notation (canonical notation of the project) ---------------------------
+% Members i = 1..n, propositions j = 1..m, K ordered levels.
+\newcommand{\Mult}{\mathcal{M}}
+\newcommand{\Bern}{\mathcal{B}}
+\newcommand{\Norm}{\mathcal{N}}
+\newcommand{\Dir}{\mathrm{Dir}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\ICL}{\mathrm{ICL}}
+\newcommand{\Lc}{\mathcal{L}_{\mathrm{c}}}
+\newcommand{\Lout}{\mathcal{L}_{\mathrm{out}}}
+\newcommand{\Ein}{\mathcal{E}}            % set of asked cells (E_ij = 1)
+\newcommand{\simplex}[1]{\Delta^{#1}}
+
+% --- TikZ styles for graphical models --------------------------------------
+\tikzset{
+  rv/.style={circle, draw=ink, line width=1.1pt, minimum size=21mm, inner sep=0pt, font=\normalsize},
+  latent/.style={rv, fill=white},
+  observed/.style={rv, fill=lkC},
+  cellnode/.style={rectangle, rounded corners=3mm, draw=ink, line width=1.1pt, fill=lkC,
+                   minimum height=21mm, inner sep=3mm, font=\normalsize},
+  param/.style={inner sep=1.5mm, font=\normalsize, text=deep},
+  plate/.style={draw=ink!55, line width=0.9pt, rounded corners=3mm, inner sep=5mm},
+  platelabel/.style={font=\small, text=ink!75, inner sep=1.5mm},
+  dep/.style={-{Stealth[length=4mm,width=3mm]}, line width=1.1pt, draw=ink},
+}
+
+% --- Code listing -----------------------------------------------------------
+\lstdefinestyle{py}{
+  language=Python, basicstyle=\ttfamily\small, columns=fullflexible,
+  keepspaces=true, showstringspaces=false, breaklines=true,
+  keywordstyle=\bfseries, commentstyle=\color{ink!55}\itshape,
+  stringstyle=\color{pending}, backgroundcolor=\color{soft},
+  frame=none, xleftmargin=3mm, xrightmargin=3mm, aboveskip=3mm, belowskip=2mm
+}

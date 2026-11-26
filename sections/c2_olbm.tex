@@ -1,0 +1,39 @@
+\pblock{Single membership: one group per member (OLBM)}{
+  \begin{mini}[c]{0.50\linewidth}
+    \head{Ordinal latent block model} (Corneli, Bouveyron, Latouche, 2020).
+    $Z_i\sim\Mult(1,\rho)$ puts member $i$ in one of $Q$ groups,
+    $W_j\sim\Mult(1,\delta)$ puts proposition $j$ in one of $L$ blocks. A hidden
+    Gaussian opinion is cut by thresholds
+    $\theta_0=-\infty<\theta_1<\dots<\theta_K=+\infty$ (here fixed,
+    $\theta_k=k+\tfrac12$):
+    \begin{align*}
+      Y_{ij}\mid Z_{iq}W_{jl}=1 &\sim \Norm(\mu_{ql},\sigma_{ql}^2),\\
+      V_{ij}=k &\iff \theta_{k-1}<Y_{ij}\le\theta_k .
+    \end{align*}
+  \end{mini}\hfill
+  \begin{mini}[c]{0.47\linewidth}
+    \centering\resizebox{\linewidth}{!}{\input{figures/pgm_olbm}}
+  \end{mini}
+
+  \gap
+  \head{Gaps carry information.} A shown cell receives a vote ($R_{ij}=1$) with
+  probability $\Pi_{ql}$; cells that were not shown stay out of the likelihood. The state
+  $s_{ij}\in\{0,1,\dots,K\}$ of a shown cell ($0$: no vote) follows
+  \[
+    F_{ql}(0)=1-\Pi_{ql},\qquad
+    F_{ql}(k)=\Pi_{ql}\Big[\Phi\Big(\frac{\theta_k-\mu_{ql}}{\sigma_{ql}}\Big)
+      -\Phi\Big(\frac{\theta_{k-1}-\mu_{ql}}{\sigma_{ql}}\Big)\Big].
+  \]
+
+  \head{Inference: classification EM.} Alternate \key{M}, the update of
+  $\vartheta=(\rho,\delta,\mu,\sigma,\Pi)$, and \key{C}, the move of each member, then
+  each proposition, to its best group or block. The completed log-likelihood $\Lc$
+  never decreases; several starts guard against local optima.
+
+  \head{Shape.} As implemented, with $n_{\mathrm{vote}}$ votes and $n_{\mathrm{shown}}$
+  shown cells:
+  \[
+    \ICL(Q,L)=\Lc-QL\log n_{\mathrm{vote}}-\frac{QL}{2}\log n_{\mathrm{shown}}
+      -\frac{Q-1}{2}\log n-\frac{L-1}{2}\log m .
+  \]
+}

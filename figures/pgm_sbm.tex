@@ -1,0 +1,15 @@
+% Graphical model of the stochastic block model (Daudin, Picard, Robin, 2008).
+\begin{tikzpicture}[x=10mm, y=10mm]
+  \node[latent]   (zi) at (0,0)     {$Z_i$};
+  \node[latent]   (zj) at (6.4,0)   {$Z_j$};
+  \node[observed] (x)  at (3.2,-3.4) {$X_{ij}$};
+  \node[param]    (al) at (3.2,2.9)  {$\alpha$};
+  \node[param]    (pi) at (8.6,-3.4) {$\pi$};
+  \draw[dep] (al) -- (zi);
+  \draw[dep] (al) -- (zj);
+  \draw[dep] (zi) -- (x);
+  \draw[dep] (zj) -- (x);
+  \draw[dep] (pi) -- (x);
+    \node[plate, fit=(zi)(zj)(x)] (pl) {};
+  \node[platelabel, anchor=south west] at (pl.south west) {$1 \le i < j \le n$};
+\end{tikzpicture}
