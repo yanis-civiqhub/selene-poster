@@ -10,7 +10,8 @@ Transformations :
   A_w    : camps pour / neutre / contre (proposition « trois camps », gen2.py) ;
   B_w    : Leik redressé (straighten.py), réécrit ici en version vectorisée et vérifié
            contre l'original.
-Repère écran (figures) : Debate en haut à gauche, Adopt en haut à droite, Reject en bas.
+Repère écran (figures) : pyramide. To debate au sommet, To reject en bas à gauche, To adopt en bas à droite ;
+l'axe Likert (rail du consensus) est la base, de gauche à droite, du niveau 1 au niveau 5.
 """
 from __future__ import annotations
 
@@ -29,11 +30,19 @@ SEED = 20261203
 K, M = 5, 4
 
 # ------------------------------------------------------------------ couleurs (charte)
-DEBATE, ADOPT, REJECT = "#E0456A", "#589874", "#D97858"   # framboise (#FD5074 un cran plus sombre pour le trait)
-DEBATE_FILL = "#FD5074"
+# Verdicts : violet (To debate), orange (To reject = Likert « pas du tout d'accord »), bleu (To adopt = Likert « tout à fait d'accord »).
+# Ces trois teintes sont réservées aux verdicts ; les mesures et les repères utilisent d'autres couleurs (ci-dessous).
+DEBATE, ADOPT, REJECT = "#7F45CC", "#285786", "#D97858"        # traits, points
+DEBATE_FILL = "#9B5DE5"                                         # aplats
+DEBATE_TXT, ADOPT_TXT, REJECT_TXT = "#6B3AB8", "#285786", "#A9482C"   # texte sur fond clair (contraste >= 5,7:1)
+UNCERTAIN_TXT = "#5E6674"
 INDIFF, UNCERTAIN, INK, MUTED, GRID = "#9E9898", "#C9C5C5", "#1F2430", "#7A7F89", "#E6E8EC"
 LIKERT = ["#D97858", "#FFA67C", "#E3DEDE", "#4794DF", "#285786"]   # lm2 lm1 l0 l1 l2
 VCOL = {"debate": DEBATE_FILL, "adopt": ADOPT, "reject": REJECT, "indifferent": INDIFF, "uncertain": UNCERTAIN}
+# Mesures et repères (jamais les teintes de verdict)
+LEIK_C, GINI_C, VAR_C, ISO_T, ISO_D = "#2F3542", "#2A8A9B", "#9AA0AA", "#2A8A9B", "#C08A10"
+# Densité (séquentielle, neutre) : ne se confond avec aucun verdict
+DENS_COLORS = ["#F4F5F7", "#D5D9E0", "#9CA3B0", "#5E6674", "#2F3542", "#14171D"]
 
 
 # ------------------------------------------------------------------ bases
@@ -311,9 +320,19 @@ def population(rng, n_props=2000, p_two=0.35):
     return np.array(out)
 
 
+def gini_w(p):
+    """Triangle « Gini par seuils » (vectorisé) : par seuil, 4F(1-F) au débat, (1-2F)^2 au camp majoritaire du seuil."""
+    F = cum(p)
+    a, b = 1 - F, F
+    contested, decided = 4 * a * b, (a - b) ** 2
+    wA = np.where(a > b, decided, 0).mean(-1)
+    wR = np.where(a < b, decided, 0).mean(-1)
+    return np.stack([wR, contested.mean(-1), wA], -1)
+
+
 # ------------------------------------------------------------------ repère écran et style
 H = np.sqrt(3) / 2
-V_D, V_A, V_R = np.array([0.0, H]), np.array([1.0, H]), np.array([0.5, 0.0])
+V_R, V_A, V_D = np.array([0.0, 0.0]), np.array([1.0, 0.0]), np.array([0.5, H])   # pyramide
 
 
 def xy(w):
@@ -349,19 +368,19 @@ def save(fig, name, sub="dossier"):
         fig.savefig(os.path.join(d, f"{name}.{ext}"), dpi=200 if ext == "png" else None)
 
 
-def draw_frame(ax, labels=True, rail=True, lw=2.0, fs=17):
-    ax.plot([V_D[0], V_A[0], V_R[0], V_D[0]], [V_D[1], V_A[1], V_R[1], V_D[1]], color=INK, lw=lw, zorder=5,
+def draw_frame(ax, labels=True, rail=True, lw=2.0, fs=17, lab_y=-.06):
+    ax.plot([V_R[0], V_A[0], V_D[0], V_R[0]], [V_R[1], V_A[1], V_D[1], V_R[1]], color=INK, lw=lw, zorder=5,
             solid_joinstyle="round")
-    if rail:   # bord des consensus = rail Likert (couleurs Likert)
+    if rail:   # base = rail des consensus = axe Likert (couleurs Likert), de gauche à droite
         for k in range(5):
             a, b = xy(w_of_td(k / 5, 0)), xy(w_of_td((k + 1) / 5, 0))
             ax.plot([a[0], b[0]], [a[1], b[1]], color=LIKERT[k], lw=7, solid_capstyle="butt", zorder=6)
     if labels:
-        ax.text(V_D[0] - .02, V_D[1] + .07, "To debate", ha="left", va="bottom", color=DEBATE, fontsize=fs,
+        ax.text(V_D[0], V_D[1] + .05, "To debate", ha="center", va="bottom", color=DEBATE_TXT, fontsize=fs,
                 fontweight="semibold")
-        ax.text(V_A[0] + .02, V_A[1] + .07, "To adopt", ha="right", va="bottom", color=ADOPT, fontsize=fs,
+        ax.text(V_A[0] + .02, lab_y, "To adopt", ha="right", va="top", color=ADOPT_TXT, fontsize=fs,
                 fontweight="semibold")
-        ax.text(V_R[0] - .04, V_R[1] - .02, "To reject", ha="right", va="top", color=REJECT, fontsize=fs,
+        ax.text(V_R[0] - .02, lab_y, "To reject", ha="left", va="top", color=REJECT_TXT, fontsize=fs,
                 fontweight="semibold")
     ax.set_aspect("equal"); ax.axis("off")
-    ax.set_xlim(-.12, 1.22); ax.set_ylim(-.13, H + .15)
+    ax.set_xlim(-.12, 1.12); ax.set_ylim(min(-.2, lab_y - .08), H + .17)

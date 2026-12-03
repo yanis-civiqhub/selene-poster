@@ -21,9 +21,9 @@ plt.rcParams.update({"font.size": 16, "axes.titlesize": 19, "axes.labelsize": 16
                      "ytick.labelsize": 14, "legend.fontsize": 14, "axes.titleweight": "bold", "mathtext.default": "regular"})
 INK, MUTED, GRID = G.INK, G.MUTED, G.GRID
 LK = G.LIKERT
-DENS = LinearSegmentedColormap.from_list("dens", ["#EAF1F9", "#A9C8EA", "#4794DF", "#285786", "#14243A"])
+DENS = LinearSegmentedColormap.from_list("dens", G.DENS_COLORS)
 RNG = np.random.default_rng(G.SEED + 20)
-LEIK_C = "#2F3542"
+LEIK_C = G.LEIK_C
 H = G.H
 
 
@@ -60,18 +60,18 @@ def p1():
     for k in range(5):
         a.text(k + 1, p[k] + .015, f"{p[k]*100:.0f}", ha="center", va="bottom", fontsize=13.5, fontweight="semibold")
         a.text(k + 1, -.04, f"{abs(k+1-med)}", ha="center", va="top", fontsize=19, fontweight="bold",
-               color=G.REJECT if abs(k + 1 - med) else MUTED, clip_on=False)
+               color=INK if abs(k + 1 - med) else MUTED, clip_on=False)
     a.annotate("médiane", (med, .37), xytext=(med, .415), ha="center", fontsize=13.5, color=INK,
                arrowprops=dict(arrowstyle="-|>", color=INK, lw=2))
     a.set_xticks([])
     a.text(3, -.155, "moyenne = " + f"{mean_steps:.2f}".replace(".", ",") + " cran", ha="center", va="top", fontsize=16,
-           color=G.REJECT, fontweight="bold", clip_on=False)
+           color=INK, fontweight="bold", clip_on=False)
     a.set_title("① crans jusqu'à la médiane", loc="left", pad=20, fontsize=17)
     c = np.arange(1, 5)
     b.bar(c, F, width=.72, color="#D9DDE3", edgecolor=INK, lw=1.2, zorder=2, label="$F_c$")
     for i_ in range(4):
         lo, hi = sorted([F[i_], u[i_]])
-        b.bar(c[i_], hi - lo, bottom=lo, width=.72, color=G.REJECT, edgecolor=INK, lw=1.2, zorder=3, label="écart" if i_ == 0 else None)
+        b.bar(c[i_], hi - lo, bottom=lo, width=.72, color="#5E6674", edgecolor=INK, lw=1.2, zorder=3, label="écart" if i_ == 0 else None)
         b.text(c[i_], (lo + hi) / 2, f"{gap[i_]:.2f}".replace(".", ","), ha="center", va="center", fontsize=13,
                fontweight="bold", color="white", zorder=5, rotation=0 if hi - lo > .12 else 0)
         b.plot([c[i_] - .43, c[i_] + .43], [u[i_], u[i_]], color=INK, lw=3, ls=(0, (4, 2)), zorder=6,
@@ -95,12 +95,12 @@ def p2():
     gs = fig.add_gridspec(3, 4, height_ratios=[2.3, .85, .8], hspace=.42, wspace=.18, left=.08, right=.99, top=.95)
     a = fig.add_axes([.11, .585, .86, .335])
     a.plot(F, 2 * np.minimum(F, 1 - F), color=LEIK_C, lw=4, label="Leik  φ = 2·min(F, 1−F)")
-    a.plot(F, 4 * F * (1 - F), color=G.DEBATE, lw=4, label="Gini  φ = 4·F·(1−F)")
-    a.fill_between(F, 2 * np.minimum(F, 1 - F), 4 * F * (1 - F), color=G.DEBATE, alpha=.12, lw=0)
+    a.plot(F, 4 * F * (1 - F), color=G.GINI_C, lw=4, label="Gini  φ = 4·F·(1−F)")
+    a.fill_between(F, 2 * np.minimum(F, 1 - F), 4 * F * (1 - F), color=G.GINI_C, alpha=.12, lw=0)
     for x0 in (.1, .25):
         yl, yg = 2 * min(x0, 1 - x0), 4 * x0 * (1 - x0)
         a.plot([x0, x0], [0, yg], color=MUTED, lw=1.2, ls=":")
-        a.scatter([x0, x0], [yl, yg], s=90, color=[LEIK_C, G.DEBATE], zorder=5, edgecolor="white", lw=1.5)
+        a.scatter([x0, x0], [yl, yg], s=90, color=[LEIK_C, G.GINI_C], zorder=5, edgecolor="white", lw=1.5)
     a.annotate("10 % en désaccord\nLeik : 20 %   Gini : 36 %", (.1, .36), xytext=(.31, .17), fontsize=15.5, fontweight="semibold",
                arrowprops=dict(arrowstyle="-", color=MUTED), va="center")
     a.set_xlim(0, 1); a.set_ylim(0, 1.05)
@@ -119,7 +119,7 @@ def p2():
         Fc = np.cumsum(p)[:-1]
         dl, dg = G.leik_d(p), G.gini_d(p)
         bx = fig.add_axes([.11 + j * .225, .085, .2, .16])
-        bx.barh([1, 0], [dl, dg], color=[LEIK_C, G.DEBATE], height=.7, edgecolor=INK, lw=1)
+        bx.barh([1, 0], [dl, dg], color=[LEIK_C, G.GINI_C], height=.7, edgecolor=INK, lw=1)
         bx.set_xlim(0, 1.0); bx.set_ylim(-.6, 1.6)
         bx.set_yticks([]); bx.set_xticks([0, 1]); bx.set_xticklabels(["0", "1"])
         for y, v in ((1, dl), (0, dg)):
@@ -178,7 +178,7 @@ def p3():
         mb = fig.add_subplot(gs[1, j])
         bins = np.linspace(0, 1, 41)
         h, _ = np.histogram(d, bins=bins, density=True)
-        col = G.DEBATE if nm == "Gini" else (LEIK_C if nm == "Leik" else MUTED)
+        col = G.GINI_C if nm == "Gini" else (LEIK_C if nm == "Leik" else G.VAR_C)
         mb.fill_between((bins[1:] + bins[:-1]) / 2, h, color=col, alpha=.9, lw=0)
         mb.axvline(.5, color=INK, lw=2, ls=":")
         mb.set_ylim(0, h.max() * 1.08)
@@ -210,29 +210,27 @@ def tri_hex(ax, W, title, notches=False, gridsize=26):
             a_, b_, c_ = [G.xy(G.w_of_td(x, y)) for x, y in ((k / 4, 0), ((2 * k + 1) / 8, .25), ((k + 1) / 4, 0))]
             ax.add_patch(Polygon([a_, b_, c_], closed=True, fc="white", ec=MUTED, hatch="////", lw=1, zorder=4))
     G.draw_frame(ax, labels=False, rail=True, lw=2.4)
-    ax.text(G.V_D[0] - .02, G.V_D[1] + .05, "To debate", ha="left", va="bottom", color=G.DEBATE, fontsize=15, fontweight="bold")
-    ax.text(G.V_A[0] + .02, G.V_A[1] + .05, "To adopt", ha="right", va="bottom", color=G.ADOPT, fontsize=15, fontweight="bold")
-    ax.text(G.V_R[0] - .06, G.V_R[1] + .03, "To reject", ha="right", va="center", color=G.REJECT, fontsize=15, fontweight="bold")
+    ax.text(G.V_D[0], G.V_D[1] + .04, "To debate", ha="center", va="bottom", color=G.DEBATE_TXT, fontsize=15, fontweight="bold")
+    ax.text(G.V_A[0] + .02, -.075, "To adopt", ha="right", va="top", color=G.ADOPT_TXT, fontsize=15, fontweight="bold")
+    ax.text(G.V_R[0] - .02, -.075, "To reject", ha="left", va="top", color=G.REJECT_TXT, fontsize=15, fontweight="bold")
     wD = .40
     q1, q2 = G.xy(np.array([0, wD, 1 - wD])), G.xy(np.array([1 - wD, wD, 0]))
     ax.plot([q1[0], q2[0]], [q1[1], q2[1]], color=INK, lw=2.2, ls=(0, (5, 3)), zorder=7)
-    ax.text(.5, H + .2, title, ha="center", va="bottom", fontsize=19, fontweight="bold")
-    ax.set_xlim(-.06, 1.24); ax.set_ylim(-.1, H + .36)
+    ax.text(-.04, H + .43, title, ha="left", va="bottom", fontsize=19, fontweight="bold")
+    ax.set_xlim(-.06, 1.08); ax.set_ylim(-.19, H + .54)
 
 
 def p4():
-    sys.path.insert(0, G.PROTO)
-    import regimes as R
     N = 150_000
     P = RNG.dirichlet(np.ones(5), N)
-    panels = [("Gini par seuils", np.array([R.regime(p, "gini") for p in P[:40000]]), False),
+    panels = [("Gini par seuils", G.gini_w(P), False),
               ("Leik brut", G.leik_w(P), True), ("A · camps", G.A_w(P), False), ("B · Leik redressé", G.B_w(P[:60000]), False)]
-    fig, axes = plt.subplots(1, 4, figsize=(17.4, 3.95), gridspec_kw=dict(wspace=.02))
+    fig, axes = plt.subplots(1, 4, figsize=(17.4, 4.0), gridspec_kw=dict(wspace=.02))
     for ax, (nm, W, nt) in zip(axes, panels):
         sh = (W[:, 1] >= .4).mean()
         tri_hex(ax, W, nm, notches=nt)
-        ax.text(1.22, .15, f"{sh*100:.0f} %", ha="right", va="center", fontsize=30, fontweight="bold", color=G.DEBATE)
-        ax.text(1.22, -.03, "en Débattre\n(τ = 0,40)", ha="right", va="center", fontsize=14.5, color=INK, linespacing=1.15)
+        ax.text(-.04, H + .31, f"{sh*100:.0f} %", ha="left", va="center", fontsize=26, fontweight="bold", color=G.DEBATE_TXT)
+        ax.text(.47, H + .31, "en Débattre (τ = 0,40)", ha="left", va="center", fontsize=13.5, color=INK)
     save(fig, "p4_hexbin_ecrans")
 
 
@@ -241,8 +239,8 @@ def p5():
     tau, delta, conf = .40, .15, .80
     cases = [("n = 15", np.array([1, 1, 3, 6, 4])), ("n = 60", np.array([3, 6, 12, 24, 15]))]
     names = {0: "debate", 1: "adopt", 2: "reject", 3: "indifferent"}
-    fig = plt.figure(figsize=(8.6, 4.75))
-    gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.0], hspace=.62, wspace=.06, left=.1, right=.99, top=.97, bottom=.115)
+    fig = plt.figure(figsize=(8.6, 4.8))
+    gs = fig.add_gridspec(2, 2, height_ratios=[1.55, 1.0], hspace=.34, wspace=.0, left=.1, right=.99, top=.975, bottom=.115)
     for j_, (ttl, c) in enumerate(cases):
         ax = fig.add_subplot(gs[0, j_])
         post = RNG.dirichlet(c + .5, 20000)
@@ -252,18 +250,24 @@ def p5():
         v0 = int(G.classify_code(w0, tau, delta))
         cert = (code == v0).mean()
         X = G.xy(Wp[:700])
-        ax.scatter(X[:, 0], X[:, 1], s=26, c=[G.VCOL[names[k]] for k in code[:700]], alpha=.55, lw=0, zorder=3)
-        ax.plot([G.V_D[0], G.V_A[0], G.V_R[0], G.V_D[0]], [G.V_D[1], G.V_A[1], G.V_R[1], G.V_D[1]], color=INK, lw=2.4, zorder=5)
+        ax.scatter(X[:, 0], X[:, 1], s=26, c=[G.VCOL[names[k]] for k in code[:700]], alpha=.6, lw=0, zorder=3)
+        ax.plot([G.V_R[0], G.V_A[0], G.V_D[0], G.V_R[0]], [G.V_R[1], G.V_A[1], G.V_D[1], G.V_R[1]], color=INK, lw=2.4, zorder=5)
         q1, q2 = G.xy(np.array([0, tau, 1 - tau])), G.xy(np.array([1 - tau, tau, 0]))
         ax.plot([q1[0], q2[0]], [q1[1], q2[1]], color=INK, lw=2.2, ls=(0, (5, 3)), zorder=7)
-        ax.text(.52, .585, "τ = 0,40", ha="left", va="center", fontsize=13.5, fontweight="bold", color=INK)
+        ax.text(q2[0] - .03, q2[1], "τ = 0,40", ha="right", va="center", fontsize=12.5, fontweight="bold", color=INK)
         ax.scatter(*G.xy(w0), s=230, color="white", edgecolor=INK, lw=2.8, zorder=9)
-        ax.text(.0, H + .06, "To debate", ha="left", va="bottom", color=G.DEBATE, fontsize=13.5, fontweight="bold")
-        ax.text(1.0, H + .06, "To adopt", ha="right", va="bottom", color=G.ADOPT, fontsize=13.5, fontweight="bold")
-        ax.set_xlim(-.02, 1.02); ax.set_ylim(.5, H + .16); ax.set_aspect("equal"); ax.axis("off")
-        ax.text(.5, .47, f"{ttl} · certitude {cert*100:.0f} %", ha="center", va="top", fontsize=16, fontweight="bold", color=INK)
-        ax.text(.5, .395, "Incertain (< 80 %)" if cert < conf else "verdict affiché (≥ 80 %)", ha="center", va="top", fontsize=14.5,
-                color=G.DEBATE if cert < conf else G.ADOPT, fontweight="bold")
+        def lab(txt, xy, off, ha, col, fs):
+            ax.annotate(txt, xy, xytext=off, textcoords="offset points", ha=ha, va="top" if off[1] < 0 else "bottom",
+                        color=col, fontsize=fs, fontweight="bold", annotation_clip=False)
+        lab("To debate", (G.V_D[0], G.V_D[1]), (0, 5), "center", G.DEBATE_TXT, 12.5)
+        lab("To adopt", (G.V_A[0], 0), (4, -6), "right", G.ADOPT_TXT, 12)
+        lab("To reject", (G.V_R[0], 0), (-4, -6), "left", G.REJECT_TXT, 12)
+        ax.set_xlim(-.04, 1.9); ax.set_ylim(-.04, H + .08); ax.set_aspect("equal"); ax.set_anchor("W"); ax.axis("off")
+        scol = G.UNCERTAIN_TXT if cert < conf else G.DEBATE_TXT if v0 == 0 else G.ADOPT_TXT if v0 == 1 else G.REJECT_TXT
+        ax.text(1.1, .76, ttl, ha="left", va="center", fontsize=16, fontweight="bold", color=INK)
+        ax.text(1.1, .58, f"certitude {cert*100:.0f} %", ha="left", va="center", fontsize=13, fontweight="bold", color=INK)
+        ax.text(1.1, .34, "Incertain\n(< 80 %)" if cert < conf else "verdict affiché\n(≥ 80 %)", ha="left", va="center", fontsize=12,
+                fontweight="bold", color=scol, linespacing=1.15)
     ax = fig.add_subplot(gs[1, :])
     n = np.array([15, 40, 100, 400])
     ser = {"A sans": [.191, .121, .079, .040], "A avec": [.067, .039, .023, .011],
@@ -276,7 +280,7 @@ def p5():
     ax.set_yticks([0, .1, .2]); ax.set_yticklabels(["0", "10 %", "20 %"])
     ax.set_xlabel("votes par proposition n", fontsize=14)
     ax.grid(color=GRID, zorder=0)
-    ax.set_title("Part des verdicts faux : l'état Incertain la divise par 3 à 4", loc="left", fontsize=15.5, pad=8)
+    ax.set_title("Part des verdicts faux : l'état Incertain la divise par 3 à 5", loc="left", fontsize=15.5, pad=8)
     ax.plot([], [], color=INK, ls="-", lw=3, label="A · camps")
     ax.plot([], [], color=MUTED, ls="--", lw=3, label="B · Leik redressé")
     ax.plot([], [], color=INK, marker="o", ls="", ms=10, mfc="white", mew=2.4, label="sans état Incertain")
@@ -297,13 +301,13 @@ def p6():
     gs = fig.add_gridspec(1, 4, wspace=.28, left=.045, right=.995, top=.73, bottom=.2)
     rngj = np.random.default_rng(G.SEED + 6)
 
-    def gapfig(ax, vals, cands, lo, hi, best, label, ttl, sub):
+    def gapfig(ax, vals, cands, lo, hi, best, label, ttl, sub, hotcol=G.DEBATE_FILL):
         ws = [c[1] for c in cands]
         top = max(ws)
         order = sorted(cands, key=lambda c: -c[1])
         for m, w_ in cands:
             hot = w_ >= top - 1e-9
-            ax.add_patch(Rectangle((m - w_ / 2, .0), w_, 1, fc=G.DEBATE if hot else "#D9DDE3", ec="white", lw=1.2, alpha=.55 if hot else .8, zorder=1))
+            ax.add_patch(Rectangle((m - w_ / 2, .0), w_, 1, fc=hotcol if hot else "#D9DDE3", ec="white", lw=1.2, alpha=.55 if hot else .8, zorder=1))
         second_left = order[1][0] < order[0][0]
         for rank, (m, w_) in enumerate(order[:2]):
             x_lab = (m + w_ / 2 + .003 if second_left else m - w_ / 2 - .003) if rank == 0 else m
@@ -331,7 +335,7 @@ def p6():
     a2 = fig.add_subplot(gs[0, 1])
     ev = np.abs(rest[:, 2] - rest[:, 0])
     gapfig(a2, ev[(ev >= .05) & (ev <= .25)], sug["scanDelta"], .05, .25, delta, "δ",
-           "② Bande neutre δ", "même règle, sur |adopt − reject|")
+           "② Bande neutre δ", "même règle, sur |adopt − reject|", hotcol=G.INDIFF)
     a2.set_xlabel("avance |adopt − reject|")
     a3 = fig.add_subplot(gs[0, 2])
     ns = sorted({q["n"] for q in data})
@@ -341,12 +345,12 @@ def p6():
     xs = np.arange(len(ns))
     for i_, n_ in enumerate(ns):
         a3.scatter(np.full(len(blur[n_]), i_) + rngj.uniform(-.12, .12, len(blur[n_])), blur[n_], s=60, color=INK, alpha=.8, lw=0, zorder=4)
-    a3.plot(xs, [np.median(blur[n_]) for n_ in ns], color=G.DEBATE, lw=3.4, marker="o", ms=9, zorder=5, label="médiane")
+    a3.plot(xs, [np.median(blur[n_]) for n_ in ns], color=G.LEIK_C, lw=3.4, marker="o", ms=9, zorder=5, label="médiane")
     a3.axhline(delta, color=INK, lw=2.2, ls=(0, (5, 3)), zorder=3)
     a3.text(len(ns) - .5, delta + .006, "δ", fontsize=17, fontweight="bold", ha="right", va="bottom")
     i_min = ns.index(minN) if minN in ns else 0
-    a3.axvspan(i_min - .5, len(ns) - .5, color=G.ADOPT, alpha=.14, lw=0, zorder=0)
-    a3.text(i_min - .4, a3.get_ylim()[1] * .95 if False else .56, f"n ≥ {minN}\naffichées", fontsize=17, fontweight="bold", va="top", ha="left", color=G.ADOPT)
+    a3.axvspan(i_min - .5, len(ns) - .5, color=G.GINI_C, alpha=.16, lw=0, zorder=0)
+    a3.text(i_min - .4, a3.get_ylim()[1] * .95 if False else .56, f"n ≥ {minN}\naffichées", fontsize=17, fontweight="bold", va="top", ha="left", color="#1F6E7D")
     a3.set_xticks(xs); a3.set_xticklabels([str(n_) for n_ in ns], fontsize=12.5)
     a3.set_xlabel("votes par proposition n")
     a3.set_ylim(0, .6)
@@ -361,7 +365,7 @@ def p6():
         d2 = [dict(q, w=q["samples"][k]) for q in data]
         taus.append(AC.suggest(d2)["tau"])
     vals, cnt = np.unique(np.round(taus, 2), return_counts=True)
-    a4.bar(vals, cnt, width=.008, color=[G.DEBATE if abs(v - tau) < 1e-6 else "#9AA0AA" for v in vals], zorder=3)
+    a4.bar(vals, cnt, width=.008, color=[G.DEBATE_FILL if abs(v - tau) < 1e-6 else "#9AA0AA" for v in vals], zorder=3)
     a4.set_xlim(.29, .56)
     a4.set_xlabel("τ suggéré")
     a4.set_ylabel("tirages sur 48")

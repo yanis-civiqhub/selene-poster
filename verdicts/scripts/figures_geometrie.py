@@ -33,18 +33,18 @@ ax.scatter(X[:, 0], X[:, 1], s=5, color=G.INK, alpha=.35, lw=0, zorder=3)
 for a_, b_ in (([0, 1 / 8], [0, 1 / 4]), ([7 / 8, 1], [1 / 4, 0])):
     q = sxy(a_, b_)
     ax.plot(q[:, 0], q[:, 1], color=G.INK, lw=4, zorder=4, solid_capstyle="round")
-G.draw_frame(ax)
+G.draw_frame(ax, lab_y=-.16)
 for k in range(5):
     p = sxy(k / 4, 0)
     ax.scatter(*p, s=170, color=G.LIKERT[k], edgecolor=G.INK, lw=1.5, zorder=7)
-    ax.annotate(f"{k+1}", p, xytext=(16, -10), textcoords="offset points", fontsize=16, fontweight="semibold")
+    ax.annotate(f"{k+1}", p, xytext=(0, -26), textcoords="offset points", fontsize=16, fontweight="semibold", ha="center")
 pk = sxy(3 / 8, 1 / 4)
-ax.annotate("moitié 2 / moitié 3\n(sommet d'encoche)", pk, xytext=(150, -150), textcoords="offset points", fontsize=14,
+ax.annotate("moitié 2 / moitié 3\n(sommet d'encoche)", pk, xytext=(250, 60), textcoords="offset points", fontsize=14,
             arrowprops=dict(arrowstyle="-", color=G.MUTED))
 wk = sxy(1 / 16, 1 / 8)
-ax.annotate("moustache : médiane 1, t ≤ 1/8\n(ex. 87,5 % « 1 » + 12,5 % « 5 »)", wk, xytext=(-150, -40), textcoords="offset points",
+ax.annotate("moustache : médiane 1, t ≤ 1/8\n(ex. 87,5 % « 1 » + 12,5 % « 5 »)", wk, xytext=(-170, 150), textcoords="offset points",
             fontsize=13, ha="center", arrowprops=dict(arrowstyle="-", color=G.MUTED))
-ax.text(0.86, 0.30, "4 encoches\n= 1/(K−1) = 25 %\nde l'aire", fontsize=16, color=G.INK, ha="left")
+ax.text(0.80, 0.55, "4 encoches\n= 1/(K−1) = 25 %\nde l'aire", fontsize=16, color=G.INK, ha="left")
 ax.set_title("Image de Δ⁴ par Leik (K = 5)", loc="left")
 G.save(fig, "fig1_leik_encoches")
 
@@ -61,23 +61,22 @@ for ax, (nm, fn) in zip(axes, (("Leik brut", G.leik_w), ("A · camps", G.A_w), (
             ax.add_patch(Polygon([a, b, c], closed=True, facecolor="white", edgecolor=G.MUTED, hatch="///", lw=1))
     else:
         ax.add_patch(Polygon(np.array([G.V_D, G.V_A, G.V_R]), closed=True, facecolor="#DCE3EE", edgecolor="none"))
-    G.draw_frame(ax)
+    G.draw_frame(ax, lab_y=-.2)
     groups = {}
     for lab, p in PTS:
         q = G.xy(fn(np.array(p, float)))
         key = tuple(np.round(q, 4))
         groups.setdefault(key, []).append(lab)
-    for key, labs in groups.items():
+    base_i = 0
+    for key, labs in sorted(groups.items(), key=lambda kv: kv[0][0]):
         q = np.array(key)
         col = G.LIKERT[int(labs[0]) - 1] if labs[0].isdigit() else ("white")
         ax.scatter(*q, s=190, color=col, edgecolor=G.INK, lw=1.8, zorder=8)
-        nrm = np.array([G.H, -0.5])                       # normale sortante du rail
         if np.linalg.norm(q - G.V_D) < 1e-3 or labs == ["unif."]:
             off, ha = (-14, 0), "right"
-        elif np.linalg.norm(q - G.V_A) < 1e-3:
-            off, ha = (12, -22), "left"
-        elif abs(G.w_of_td(0, 0)[1]) < 9 and np.isclose((q - G.V_R) @ nrm, 0, atol=1e-6):
-            off, ha = tuple(nrm * 22), "left"
+        elif abs(q[1]) < 1e-6:                              # sur la base (rail)
+            off, ha = (0, -26 - 26 * (base_i % 2)), "center"
+            base_i += 1
         else:
             off, ha = (14, 0), "left"
         ax.annotate(" = ".join(labs), q, xytext=off, textcoords="offset points", fontsize=15, ha=ha, va="center",
@@ -105,7 +104,7 @@ for ax, mode in zip(axes, ("src", "dst")):
         if mode == "dst":
             tt, d2 = G.straighten_td(tt, d2)
         q = sxy(tt, d2)
-        ax.plot(q[:, 0], q[:, 1], color=G.ADOPT, lw=1.3, alpha=.9)
+        ax.plot(q[:, 0], q[:, 1], color=G.ISO_T, lw=1.3, alpha=.9)
     for dv in lines_d:                                   # iso-d
         tt = np.linspace(dv / 2, 1 - dv / 2, 600)
         ok = dv >= G.leik_lower(tt) - 1e-12
@@ -117,7 +116,7 @@ for ax, mode in zip(axes, ("src", "dst")):
             if mode == "dst":
                 t2, d2 = G.straighten_td(t2, d2)
             q = sxy(t2, d2)
-            ax.plot(q[:, 0], q[:, 1], color=G.DEBATE, lw=1.3, alpha=.9)
+            ax.plot(q[:, 0], q[:, 1], color=G.ISO_D, lw=1.3, alpha=.9)
     G.draw_frame(ax)
     if mode == "src":
         for i in range(7):
@@ -133,14 +132,14 @@ for ax, mode in zip(axes, ("src", "dst")):
         for i in range(7):
             ax.scatter(*sxy(*G.T[i]), s=60, color=G.INK, zorder=10)
         ax.set_title("B : chaque triangle envoyé par une application affine", loc="left")
-fig.text(0.01, 0.06, "vert : iso-moyenne t · framboise : iso-dispersion d · flèches : S_i → T_i (sommets d'encoche ramenés sur le rail) · "
+fig.text(0.01, 0.06, "turquoise : iso-moyenne t · ocre : iso-dispersion d · flèches : S_i → T_i (sommets d'encoche ramenés sur le rail) · "
          "traits épais : moustaches écrasées sur leur sommet · pièces 1–4 : t inchangé ; déterminants 4/3, 2, 1, 1, 2, 4/3",
          fontsize=14, color=G.MUTED)
 G.save(fig, "fig3_deformation_B")
 
 # ------------------------------------------------------------------ fig4
 P = rng.dirichlet(np.ones(5), 3_000_000)
-cmap = LinearSegmentedColormap.from_list("seq", ["#FFFFFF", "#C9D3E6", "#6F86B8", "#2C448B", "#14204A"])
+cmap = LinearSegmentedColormap.from_list("seq", ["#FFFFFF"] + G.DENS_COLORS[1:])
 fig, axes = plt.subplots(1, 3, figsize=(24, 9.4))
 nx, ny = 90, 78
 xe = np.linspace(0, 1, nx + 1); ye = np.linspace(0, G.H, ny + 1)

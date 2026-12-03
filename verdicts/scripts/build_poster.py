@@ -12,12 +12,13 @@ CSS = r"""
 --page:light-dark(#DCDCD8,#0B0B0B);--paper:light-dark(#EFEFED,#161616);--card:light-dark(#FFFFFF,#202020);--soft:light-dark(#F3F3F1,#2A2A2A);
 --ink:light-dark(#171717,#ECECEA);--ink2:light-dark(#3A3A3A,#C9C9C6);--mute:light-dark(#5F5F5F,#A3A3A0);--hair:light-dark(#D4D4D1,#3A3A3A);
 --carbon:#171717;--onc:#FFFFFF;--hbar:light-dark(#171717,#333331);
---debate:#FD5074;--debate-fg:light-dark(#992F45,#FE90A6);
---adopt:#589874;--adopt-fg:light-dark(#3C6A4C,#74D69F);
---reject:#D97858;--reject-fg:light-dark(#861D14,#F0A58C);
---indiff:light-dark(#E3DEDE,#4A4444);--unsure:light-dark(#7C6F8E,#B7A9CC);
+--debate:#9B5DE5;--debate-fg:light-dark(#6B3AB8,#C4A3F5);
+--adopt:light-dark(#285786,#4794DF);--adopt-fg:light-dark(#285786,#7FB0EA);
+--reject:#D97858;--reject-fg:light-dark(#A9482C,#F0A58C);
+--indiff:light-dark(#E3DEDE,#4A4444);--unsure:light-dark(#5E6674,#A9B0BD);
+--okc:light-dark(#3F7A58,#74D69F);--koc:light-dark(#C23B6E,#F08AAE);
 --lk1:#D97858;--lk2:#FFA67C;--lk3:light-dark(#E3DEDE,#8A8282);--lk4:#4794DF;--lk5:light-dark(#285786,#4A6EC0);
---b-dem:light-dark(#171717,#ECECEA);--b-num:light-dark(#285786,#7FB0EA);--b-cho:light-dark(#7A5A00,#E0B850);--b-hyp:light-dark(#B4532A,#F08A5D);
+--b-dem:light-dark(#171717,#ECECEA);--b-num:light-dark(#1F6E7D,#6FC3D2);--b-cho:light-dark(#7A5A00,#E0B850);--b-hyp:light-dark(#3A3A3A,#C9C9C6);
 --code:light-dark(#F3F3F1,#1A1A1A);--figbg:#fff}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -40,11 +41,11 @@ body{background:var(--page);color:var(--ink);font:16px/1.5 Inter,"Inter Display"
 .tband .sub b{color:#fff;font-weight:600}
 .tmeta{text-align:right;font-size:32px;line-height:1.35;color:#D8D8D6}
 .tmeta b{color:#fff;font-size:40px}
-.draft{display:inline-block;margin-top:10px;padding:4px 16px;border:3px dashed #F08A5D;color:#F6B08F;border-radius:8px;font-weight:700;font-size:28px}
+.draft{display:inline-block;margin-top:10px;padding:4px 16px;border:3px dashed #C4A3F5;color:#DCC8FA;border-radius:8px;font-weight:700;font-size:28px}
 .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;min-height:0}
 .blk{background:var(--card);display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .blk>h2{margin:0;background:var(--hbar);color:var(--onc);font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.01em;padding:14px 28px;display:flex;align-items:baseline;gap:16px;flex:none}
-.blk>h2 .n{font-weight:800;color:#F08A5D}
+.blk>h2 .n{font-weight:800;color:#C4A3F5}
 .bd{padding:18px 26px 20px;display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
 .bd>*{margin:0}
 .s2{grid-column:span 2}.s3{grid-column:span 3}
@@ -71,7 +72,6 @@ sub,sup{font-size:.66em;line-height:0}
 .b.cho{border:2.5px solid var(--b-cho);color:var(--b-cho);padding:3px 8px 2px}
 .b.hyp{border:2.5px dashed var(--b-hyp);color:var(--b-hyp);padding:3px 8px 2px}
 .b.pro{border:2.5px solid var(--mute);color:var(--mute);padding:3px 8px 2px}
-.b.ex{background:var(--adopt);color:#fff}
 figure{margin:0;background:var(--figbg);border:1px solid var(--hair);flex:none}
 figure img{display:block;width:100%;height:auto}
 .hero svg{width:100%;height:auto;display:block;background:var(--card)}
@@ -89,10 +89,10 @@ ol.prior li::before{content:counter(p);font:800 40px/1 Inter,sans-serif;backgrou
 ol.prior li b{display:block;font-size:37px;line-height:1.2}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .card{border:3px solid var(--hair);padding:12px 20px;background:var(--card)}
-.card.A{border-top:12px solid var(--ink)}.card.B{border-top:12px solid var(--lk4)}
+.card.A{border-top:12px solid var(--ink)}.card.B{border-top:12px solid var(--mute)}
 .card h3{margin:0 0 6px;font-size:38px;line-height:1.15}
 .card .f{font-family:"STIX Two Text","Cambria Math",serif;font-size:36px;line-height:1.25}
-.ok{color:var(--adopt-fg);font-weight:700}.ko{color:var(--reject-fg);font-weight:700}
+.ok,.ko{font-weight:700}.ok::before,.ko::before{font-weight:800;margin-right:.25em}.ok::before{content:"✓";color:var(--okc)}.ko::before{content:"✗";color:var(--koc)}
 .reco{border:5px solid var(--b-cho);background:color-mix(in srgb,var(--b-cho) 8%,var(--card));padding:10px 22px}
 .reco b{color:var(--b-cho)}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
@@ -197,7 +197,7 @@ BODY = r"""
       <thead><tr><th>Mesure</th><th>a priori qualitatif</th><th>à l’écran</th></tr></thead>
       <tbody>
         <tr><td><b>Variance</b></td><td>niveaux équidistants, écart au carré</td><td>cloche centrée</td></tr>
-        <tr><td><b>Gini</b></td><td>minorités gonflées (quadratique)</td><td>cloche haute : 96 % en Débattre</td></tr>
+        <tr><td><b>Gini</b></td><td>minorités gonflées (quadratique)</td><td>cloche haute : 95 % en Débattre</td></tr>
         <tr class="sel"><td><b>Leik</b></td><td>coût linéaire, ancré sur la médiane</td><td>triangle à 4 encoches : 75 %</td></tr>
       </tbody>
     </table>
