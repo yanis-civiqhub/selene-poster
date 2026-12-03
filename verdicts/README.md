@@ -18,7 +18,7 @@ en bas à gauche, To adopt en bas à droite ; l'axe Likert (rail du consensus, d
 | To debate | violet `#9B5DE5` (trait `#7F45CC`, texte `#6B3AB8`) |
 | To reject | orange `#D97858`, le même que « Pas du tout d'accord » (Likert 1) |
 | To adopt | bleu `#285786`, le même que « Tout à fait d'accord » (Likert 5) |
-| Mesures | Leik graphite `#2F3542` ; Uncertain gris neutre |
+| Mesures | Leik graphite `#2F3542`, Gini turquoise `#2A8A9B`, Tastle–Wierman ocre `#C08A10`, van der Eijk olive `#6E8B3D` ; Uncertain gris neutre |
 
 Le violet est une nuance choisie ici (la marque n'en a pas) ; les trois teintes de verdict ne servent qu'aux verdicts.
 Les constantes vivent dans `scripts/geom.py` et dans le bloc CSS de `scripts/build_poster.py`.
@@ -38,10 +38,10 @@ Les constantes vivent dans `scripts/geom.py` et dans le bloc CSS de `scripts/bui
 
 Les neuf blocs du poster :
 
-1. **Le repère : position et dissensus** : `t = W₁(p, tous à 1)/4 = (moyenne − 1)/4` (la moyenne est la distance au rejet unanime, démontré), `d = ½ min_j W₁(p, tous à j)` (Leik, consensus le moins cher = médiane) et `d ≤ 2·min(t, 1 − t)` (`p1`).
-2. **Chaque seuil, un vote binaire** : débat 2·min(F, 1 − F), consensus net |1 − 2F| ; leur moyenne sur les 4 seuils donne (w_R, w_D, w_A) (`p2`).
+1. **Le repère : position et dissensus** : `t = W₁(p, tous à 1)/4 = (moyenne − 1)/4` (la moyenne est la distance au rejet unanime, démontré), `d = ½ min_j W₁(p, tous à j)` (Leik par défaut, consensus le moins cher = médiane) et `d ≤ 2·min(t, 1 − t)` (`p1`).
+2. **Quatre mesures de dissensus, en option** : Leik (défaut), Gini, Tastle–Wierman, van der Eijk sur six distributions, et ce que chacune mesure, ce à quoi elle réagit, ce qu'elle cache (`p2`).
 3. **Quatre histogrammes, quatre places** : consensus pour adopter, rejet tiède, dissensus à deux camps, dissensus uniforme ; leurs points dans le plan (t, d), bords exacts sans densité, et leur place sur l'écran avant et après redressement B (`p3`).
-4. **A priori qualitatif de Leik** : quatre hypothèses.
+4. **Quelle mesure pour quoi** : raisons de choisir chaque mesure, ce qui les sépare (Gini ≥ Leik démontré), un τ par mesure.
 5. **Du triangle de Leik à l'écran** : les mêmes quatre histogrammes sur Leik brut, A (camps) et B (Leik redressé) (`p4`).
 6. **Règle de décision** : régions τ et δ, rail du consensus, un point Uncertain et son nuage a posteriori (SVG en ligne, `hero_svg.py`).
 7. **Auto-configuration** de τ, δ, du minimum de votes et de la certitude, et sa limite d'instabilité (`p6`).
@@ -69,7 +69,8 @@ Les blocs 3 à 5 ne montrent plus de densités ni de pourcentages calculés sur 
 (P(un niveau ≥ 80 %) = 0,8 %), alors qu'une vraie consultation en compte beaucoup. Les quatre histogrammes de
 référence sont définis dans `EXAMPLES` (`scripts/figures_poster.py`).
 
-Le poster ne présente que Leik : Gini et la variance n'y apparaissent plus.
+Le dissensus est une option : Leik par défaut (blocs 1, 3, 5), Gini, Tastle–Wierman (`geom.tw_d`) et van der Eijk
+(`geom.vde_d`, vérifié sur l'exemple de l'article : A = 0,61) comparés aux blocs 2 et 4. La variance n'est plus présentée.
 
 ## Étiquettes
 
@@ -80,5 +81,5 @@ Chaque énoncé du poster porte l'une des marques : **démontré**, **vérifié*
 
 - Les formules sont écrites en Unicode et en HTML, pas en LaTeX.
 - La bannière ne liste pas encore les auteurs.
-- `judge`, `leik`, `camps` et `triangle_weights` sont des propositions d'API, pas du code livré.
+- `judge`, `dissensus(c, mesure=…)`, `camps` et `triangle_weights` sont des propositions d'API, pas du code livré.
 - L'auto-configuration est instable (τ ∈ [0,32 ; 0,53] au rééchantillonnage) : ses sorties sont des suggestions.

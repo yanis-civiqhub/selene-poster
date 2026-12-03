@@ -1,6 +1,6 @@
 """Figures du poster v2 « triangle des verdicts » (données synthétiques, graine 20261203).
 
-p1 le repère (t, d) par le transport · p2 chaque seuil, un vote binaire · p3 quatre histogrammes placés en (t, d) et sur l'écran · p4 les mêmes sur les trois écrans
+p1 le repère (t, d) par le transport · p2 quatre mesures de dissensus sur six distributions · p3 quatre histogrammes placés en (t, d) et sur l'écran · p4 les mêmes sur les trois écrans
 p5 halos bayésiens · p6 auto-configuration. Taille de police pensée pour l'affichage : une figure d'une colonne
 (8,6 in) occupe ~1300 px du canevas A0, une figure de deux colonnes (17,6 in) ~2700 px.
 Usage : python figures_poster.py [p1 p2 ...]  (sans argument : tout)."""
@@ -108,50 +108,41 @@ def p1():
     save(fig, "p1_repere")
 
 
-# ------------------------------------------------------------------ p2 : chaque seuil est un vote binaire
+# ------------------------------------------------------------------ p2 : quatre mesures de dissensus, six distributions
+MESURES = [("Leik", G.leik_d, LEIK_C), ("Gini", G.gini_d, G.GINI_C),
+           ("Tastle–Wierman", G.tw_d, "#C08A10"), ("van der Eijk", G.vde_d, "#6E8B3D")]
+DIST6 = [("Uniforme", [20, 20, 20, 20, 20]), ("Centre + extrêmes", [25, 0, 50, 0, 25]), ("Clivage 2–4", [0, 50, 0, 50, 0]),
+         ("Neutre + pour", [0, 0, 50, 20, 30]), ("Voisins 3–4", [0, 0, 50, 50, 0]), ("10 % à 4, 90 % à 5", [0, 0, 0, 10, 90])]
+
+
 def p2():
-    F = np.linspace(0, 1, 401)
-    deb = 2 * np.minimum(F, 1 - F)
-    ex = [("Large accord", [0, 0, .1, .3, .6]), ("10 % de dissidents", [.1, 0, 0, 0, .9]),
-          ("Majorité nette", [.05, .1, .15, .3, .4]), ("Deux camps", [.45, 0, .1, 0, .45])]
-    fig = plt.figure(figsize=(8.6, 4.85))
-    a = fig.add_axes([.11, .585, .86, .335])
-    a.fill_between(F, 0, deb, color=G.DEBATE_FILL, alpha=.85, lw=0, label="débat  2·min(F, 1−F)")
-    a.fill_between(F, deb, 1, where=F <= .5, color=G.ADOPT, alpha=.8, lw=0, label="consensus adopter  1−2F")
-    a.fill_between(F, deb, 1, where=F >= .5, color=G.REJECT, alpha=.85, lw=0, label="consensus rejeter  2F−1")
-    a.plot(F, deb, color=INK, lw=2.6)
-    x0 = .1
-    a.plot([x0, x0], [0, 1], color="white", lw=1.6, ls=":")
-    a.annotate("10 % sous le seuil :\n20 % de débat, 80 % d'adoption", (x0, .2), xytext=(.3, .55), fontsize=14.5,
-               fontweight="semibold", color="white", arrowprops=dict(arrowstyle="-", color="white", lw=1.4), va="center")
-    a.set_xlim(0, 1); a.set_ylim(0, 1)
-    a.set_xticks([0, .25, .5, .75, 1]); a.set_xticklabels(["0", "¼", "½", "¾", "1"])
-    a.set_xlabel("F : part des votes au niveau du seuil ou en dessous", fontsize=15, labelpad=3)
-    a.set_ylabel("part des votes")
-    a.set_yticks([0, .5, 1]); a.set_yticklabels(["0", "½", "1"])
-    a.legend(loc="lower left", frameon=False, bbox_to_anchor=(-.02, 1.0), ncol=3, fontsize=13, handlelength=1.2, columnspacing=1.0)
-    for j, (nm, p) in enumerate(ex):
-        p = np.array(p, float)
-        ax = fig.add_axes([.11 + j * .225, .283, .2, .108])
-        bars(ax, p, w=.9)
-        ax.set_xticks([])
-        ax.set_ylim(0, .95)
-        ax.set_title(nm, fontsize=14.5, loc="center", pad=6, fontweight="semibold")
-        wr, wd, wa = G.leik_w(p[None, :])[0]
-        bx = fig.add_axes([.11 + j * .225, .1, .2, .13])
-        left = 0
-        for v, col in ((wr, G.REJECT), (wd, G.DEBATE_FILL), (wa, G.ADOPT)):
-            bx.barh([0], [v], left=left, color=col, height=.8, edgecolor="white", lw=1)
-            if v >= .19:
-                bx.text(left + v / 2, 0, fr(v), ha="center", va="center", fontsize=12, fontweight="bold", color="white")
-            left += v
-        bx.set_xlim(0, 1); bx.set_ylim(-.5, .5)
-        bx.set_yticks([]); bx.set_xticks([])
-        for s in ("top", "right", "left", "bottom"):
+    fig = plt.figure(figsize=(8.6, 4.1))
+    for m, (nm, _, col) in enumerate(MESURES):
+        fig.patches.append(Rectangle((.03 + m * .245, .948), .022, .036, transform=fig.transFigure, color=col, figure=fig))
+        fig.text(.058 + m * .245, .966, nm, ha="left", va="center", fontsize=14.5, fontweight="bold")
+    for j, (nm, pct) in enumerate(DIST6):
+        r, c = divmod(j, 3)
+        x0, y0 = .03 + c * .33, .455 - r * .455
+        p = np.array(pct, float) / 100
+        ax = fig.add_axes([x0, y0 + .27, .29, .095])
+        bars(ax, p, w=.86)
+        ax.set_xticks([]); ax.set_ylim(0, 1)
+        ax.set_title(nm, fontsize=14.5, loc="left", pad=4, fontweight="semibold")
+        bx = fig.add_axes([x0, y0, .29, .26])
+        vals = [float(f(p)) for _, f, _ in MESURES]
+        ys = np.arange(4)[::-1]
+        bx.barh(ys, vals, color=[mc for *_, mc in MESURES], height=.72, edgecolor="white", lw=1)
+        for y, v in zip(ys, vals):
+            if v > .7:
+                bx.text(v - .03, y, fr(v), ha="right", va="center", fontsize=13, fontweight="bold", color="white")
+            else:
+                bx.text(v + .03, y, fr(v), ha="left", va="center", fontsize=13, fontweight="bold", color=INK)
+        bx.set_xlim(0, 1); bx.set_ylim(-.6, 3.6)
+        bx.set_yticks([]); bx.set_xticks([0, .5, 1]); bx.set_xticklabels([])
+        bx.grid(axis="x", color=GRID, zorder=0)
+        for s in ("top", "right", "left"):
             bx.spines[s].set_visible(False)
-    fig.text(.54, .035, "barre : (w$_R$, w$_D$, w$_A$) = moyenne du découpage sur les 4 seuils", ha="center", va="center",
-             fontsize=13, color=MUTED)
-    save(fig, "p2_seuils")
+    save(fig, "p2_mesures")
 
 
 # ------------------------------------------------------------------ quatre histogrammes de référence (p3, p4)

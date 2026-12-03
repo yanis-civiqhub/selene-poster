@@ -70,6 +70,48 @@ def gini_d(p):
     F = cum(p)
     return 4 * (F * (1 - F)).mean(-1)
 
+def tw_d(p):
+    """Dissensus de Tastle-Wierman (2007) : -Σ p_i log2(1 - |i - μ| / (K - 1)), écart à la moyenne, coût logarithmique."""
+    p = np.asarray(p, float)
+    K = p.shape[-1]
+    x = np.arange(1, K + 1)
+    mu = (p * x).sum(-1, keepdims=True)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        lg = np.log2(1 - np.abs(x - mu) / (K - 1))
+    return -np.where(p > 0, p * lg, 0.0).sum(-1)
+
+
+def _vde_layer(V):
+    from itertools import combinations
+    K, S = len(V), int(sum(V))
+    if S == 1:
+        return 1.0
+    if S == K:
+        return 0.0
+    tu = tdu = 0
+    for i, j, k in combinations(range(K), 3):
+        t = (V[i], V[j], V[k])
+        if t in ((1, 1, 0), (0, 1, 1)):
+            tu += 1
+        elif t == (1, 0, 1):
+            tdu += 1
+    u = 1.0 if tu + tdu == 0 else ((K - 2) * tu - (K - 1) * tdu) / ((K - 2) * (tu + tdu))
+    return u * (1 - (S - 1) / (K - 1))
+
+
+def vde_d(p):
+    """Dissensus de van der Eijk (2001) : (1 - A) / 2, A = accord par couches (unimodalité des couches plates)."""
+    f = np.array(p, float).copy()
+    tot, A = f.sum(), 0.0
+    while f.max() > 1e-12:
+        V = (f > 1e-12).astype(int)
+        m = f[f > 1e-12].min()
+        A += m * V.sum() / tot * _vde_layer(list(V))
+        f = f - m * V
+        f[f < 1e-12] = 0
+    return (1 - A) / 2
+
+
 
 def iqv(p):
     """IQV (Gini-Simpson normalisé) : NOMINAL, ignore l'ordre des niveaux."""

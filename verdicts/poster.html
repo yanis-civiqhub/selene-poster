@@ -135,7 +135,7 @@ ol.prior li b{display:block;font-size:37px;line-height:1.2}
 <header class="tband">
   <div>
     <h1>Le triangle des verdicts</h1>
-    <p class="sub">De l’histogramme de votes au verdict, calcul par calcul : <b>transport ordinal</b> · <b>Leik seuil par seuil</b> · <b>géométrie du bord de consensus</b> · <b>décision bayésienne</b> · <b>réglage automatique</b></p>
+    <p class="sub">De l’histogramme de votes au verdict, calcul par calcul : <b>transport ordinal</b> · <b>quatre mesures de dissensus</b> · <b>géométrie du bord de consensus</b> · <b>décision bayésienne</b> · <b>réglage automatique</b></p>
   </div>
   <div class="tmeta">
     <b>civiqhub-selene</b> · SELENE, CiviqHub<br>
@@ -154,17 +154,25 @@ ol.prior li b{display:block;font-size:37px;line-height:1.2}
     <div class="eq mid"><span class="v">t</span> = ¼ · W₁(<span class="v">p</span>, tous à 1) = (moyenne − 1) / 4</div>
     <p class="sm"><b>Rejeter → adopter.</b> Vers « tous à 1 », chaque seuil coûte 1 − F<sub><span class="v">c</span></sub> : W₁ = Σ(1 − F<sub><span class="v">c</span></sub>) = moyenne − 1. Vers « tous à 5 » : 5 − moyenne. La somme vaut toujours 4 crans : <span class="v">t</span> est la part du trajet rejet → adoption parcourue. <span class="b dem">démontré</span></p>
     <div class="eq mid"><span class="v">d</span> = ½ · min<sub><span class="v">j</span></sub> W₁(<span class="v">p</span>, tous à <span class="v">j</span>) = ½ Σ<sub><span class="v">c</span></sub> min(F<sub><span class="v">c</span></sub>, 1 − F<sub><span class="v">c</span></sub>)</div>
-    <p class="sm"><b>Dissensus (Leik).</b> Vers « tous à <span class="v">j</span> », chaque seuil coûte F<sub><span class="v">c</span></sub> ou 1 − F<sub><span class="v">c</span></sub> ; le moins cher prend le min partout, soit <span class="v">j</span> = médiane. Deux camps 50/50 aux extrêmes : <span class="v">d</span> = 1. Comme Σmin ≤ min(ΣF, Σ(1 − F)), <span class="v">d</span> ≤ 2·min(<span class="v">t</span>, 1 − <span class="v">t</span>) : d’où le triangle. <span class="b dem">démontré</span></p>
+    <p class="sm"><b>Dissensus (Leik, par défaut ; options au bloc 2).</b> Vers « tous à <span class="v">j</span> », chaque seuil coûte F<sub><span class="v">c</span></sub> ou 1 − F<sub><span class="v">c</span></sub> ; le moins cher prend le min partout, soit <span class="v">j</span> = médiane. Deux camps 50/50 aux extrêmes : <span class="v">d</span> = 1. Comme Σmin ≤ min(ΣF, Σ(1 − F)), <span class="v">d</span> ≤ 2·min(<span class="v">t</span>, 1 − <span class="v">t</span>) : d’où le triangle. <span class="b dem">démontré</span></p>
     <figure><img src="figures/p1_repere.png" alt="Un histogramme de moyenne 3,4 ; ses quatre seuils avec F_c et 1 moins F_c ; le point t = 0,60, d = 0,55 dans le triangle d ≤ 2 min(t, 1 − t)"></figure>
   </div>
 </section>
 
 <section class="blk">
-  <h2><span class="n">2</span> Chaque seuil, un vote binaire</h2>
+  <h2><span class="n">2</span> Quatre mesures de dissensus, en option</h2>
   <div class="bd">
-    <figure><img src="figures/p2_seuils.png" alt="À un seuil, la part F sous le seuil se découpe en débat 2 min(F, 1 − F) et en consensus net du côté majoritaire ; quatre histogrammes de référence et leurs poids (rejet, débat, adoption)"></figure>
-    <p class="sm">À chaque seuil, on apparie un vote au-dessus et un vote en dessous : <b>2·min(F, 1 − F)</b> des votes forment le débat, le reste <b>|1 − 2F|</b> est un consensus net du côté majoritaire. La moyenne sur les 4 seuils donne les poids du triangle (w<sub>R</sub>, w<sub>D</sub>, w<sub>A</sub>), de somme 1, avec <b>w<sub>D</sub> = <span class="v">d</span></b> et <b>w<sub>A</sub> − w<sub>R</sub> = 2<span class="v">t</span> − 1</b>. <span class="b dem">démontré</span></p>
-    <p class="sm"><b>Linéaire</b> : 10 % de dissidents valent 20 % de débat, deux fois leur taille, ni plus ni moins.</p>
+    <figure><img src="figures/p2_mesures.png" alt="Leik, Gini, Tastle–Wierman et van der Eijk sur six distributions : uniforme, centre plus extrêmes, clivage 2–4, neutre plus pour, voisins 3–4, 10 % à 4 et 90 % à 5"></figure>
+    <p class="xs mute">Même <span class="v">t</span> pour toutes ; 0 sur une unanimité, 1 sur un 50/50 aux extrêmes.</p>
+    <table class="cmp xs">
+      <thead><tr><th>Mesure</th><th>ce qu’elle mesure</th><th>réagit à</th><th>aveugle à</th></tr></thead>
+      <tbody>
+        <tr class="sel"><td><b>Leik</b> (défaut)</td><td>crans jusqu’à la médiane</td><td>la minorité, linéairement</td><td>l’au-delà de la médiane</td></tr>
+        <tr><td><b>Gini</b></td><td>écart entre deux votants</td><td>petites minorités, amplifiées</td><td>40/60 contre 50/50</td></tr>
+        <tr><td><b>Tastle–Wierman</b></td><td>écart de chacun à la moyenne</td><td>voix très éloignées</td><td>les camps</td></tr>
+        <tr><td><b>van der Eijk</b></td><td>trous dans l’histogramme</td><td>blocs séparés</td><td>la taille des blocs</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
@@ -187,16 +195,17 @@ ol.prior li b{display:block;font-size:37px;line-height:1.2}
 <div class="row">
 
 <section class="blk">
-  <h2><span class="n">4</span> L’a priori qualitatif de Leik</h2>
+  <h2><span class="n">4</span> Quelle mesure pour quoi</h2>
   <div class="bd">
-    <p class="md">Retenir Leik, c’est poser quatre hypothèses sur ce qu’est un désaccord. <span class="b cho">choix de modélisation</span></p>
+    <p class="md">Choisir une mesure, c’est dire ce qu’est un désaccord. <span class="b cho">choix de modélisation</span></p>
     <ol class="prior md">
-      <li><div><b>Un désaccord est un coût de transport.</b> Il vaut la part de votants à déplacer, en crans, pour atteindre le consensus le plus proche.</div></li>
-      <li><div><b>Linéaire.</b> Une minorité de 10 % pèse 20 % de débat, deux fois sa taille. Un vote lointain pèse en proportion de sa distance, sans être élevé au carré.</div></li>
-      <li><div><b>Ancré sur la médiane.</b> Le dissensus se mesure jusqu’au consensus le moins cher, la médiane : robuste aux valeurs extrêmes. La position <span class="v">t</span>, elle, est la moyenne : la distance au rejet unanime (bloc 1).</div></li>
-      <li><div><b>Un cran, un poids.</b> Chaque seuil compte pareil : aucune distance supposée entre « plutôt » et « tout à fait », mais aucune hiérarchie entre seuils non plus.</div></li>
+      <li><div><b>Leik : un coût de transport.</b> Effet linéaire et robuste : 10 % de minorité valent 20 %. Son triangle est exact, (w<sub>R</sub>, w<sub>D</sub>, w<sub>A</sub>) = (1 − <span class="v">t</span> − <span class="v">d</span>/2, <span class="v">d</span>, <span class="v">t</span> − <span class="v">d</span>/2). Cache : un gros bloc central atténue les extrêmes (centre + extrêmes : 0,50).</div></li>
+      <li><div><b>Gini : deux votants qui s’éloignent.</b> Pour repérer tôt les petites minorités (10 % à 4 : 0,09 contre 0,05). Cache : à un seuil, 40/60 vaut 0,96 et 50/50 vaut 1.</div></li>
+      <li><div><b>Tastle–Wierman : s’écarter de l’avis moyen.</b> Pour pénaliser fort les voix très éloignées. Cache : les camps, chacun étant jugé contre la moyenne.</div></li>
+      <li><div><b>van der Eijk : une opinion coupée en blocs.</b> Pour détecter la polarisation. Cache : sans trou, tout paraît calme (neutre + pour : 0,23 contre 0,40 pour Leik).</div></li>
     </ol>
-    <p class="md"><b>Le prix à l’écran.</b> Un triangle à 4 encoches, qu’il faut redresser (B) ou contourner (A). La part de propositions en Débattre dépend de la population de questions, pas seulement de la mesure : on ne la chiffre pas sur un tirage uniforme.</p>
+    <p class="md"><b>Ce qui les sépare.</b> Gini ≥ Leik pour tout histogramme, car 4F(1−F) ≥ 2·min(F, 1−F) ; égalité si chaque F<sub><span class="v">c</span></sub> vaut 0, ½ ou 1. <span class="b dem">démontré</span> Tastle–Wierman et van der Eijk s’accordent sur un clivage 2–4 (0,42) mais divergent sans trou. L’uniforme les écarte le plus : 0,60 · 0,80 · 0,57 · 0,50. <span class="b num">vérifié</span></p>
+    <p class="md"><b>Un τ par mesure.</b> Une même distribution n’a pas le même <span class="v">d</span> selon la mesure : le seuil de débat se règle pour chacune (bloc 7). Les blocs 3 et 5 montrent Leik ; le redressement B lui est propre.</p>
   </div>
 </section>
 
@@ -361,7 +370,7 @@ ol.prior li b{display:block;font-size:37px;line-height:1.2}
     <div class="pipe">
       <div class="st"><i>1</i><div><b>comptes c</b><code>VoteCounts</code></div></div>
       <div class="st"><i>2</i><div><b>cumulées F, W₁</b><code>cumulative_shares</code></div></div>
-      <div class="st"><i>3</i><div><b>(t, d) : Leik, camps</b><code>leik(), camps() <span class="b pro">proposé</span></code></div></div>
+      <div class="st"><i>3</i><div><b>(t, d) : mesure au choix</b><code>dissensus(c, mesure="leik") <span class="b pro">proposé</span></code></div></div>
       <div class="st"><i>4</i><div><b>poids w, transformation</b><code>triangle_weights(…, "camps") <span class="b pro">proposé</span></code></div></div>
       <div class="st"><i>5</i><div><b>verdict + certitude</b><code>judge(c, τ, δ, seed) <span class="b pro">proposé</span></code></div></div>
       <div class="st"><i>6</i><div><b>provenance</b><code>version · graine · fingerprint</code></div></div>
@@ -379,7 +388,7 @@ v.verdict, v.certainty   <span class="c"># Uncertain, 0,67</span></div>
 <!-- ============================ BANDEAU BAS ============================ -->
 <footer class="bband">
   <div class="take"><div class="k">1 cran = 1</div><p>Une seule formule, W₁ = Σ|ΔF|, porte Leik et tout le reste.</p></div>
-  <div class="take"><div class="k">Linéaire</div><p>Leik compte les minorités à leur taille : 10 % de dissidents, 20 % de débat.</p></div>
+  <div class="take"><div class="k">4 mesures</div><p>Leik par défaut ; Gini, Tastle–Wierman, van der Eijk en option, chacune avec son τ.</p></div>
   <div class="take"><div class="k">25 % d’impossible</div><p>Le triangle de Leik a 4 encoches : A ou B pour ne jamais les montrer.</p></div>
   <div class="take"><div class="k">Incertain d’abord</div><p>Certitude ≥ 80 % ou pas de verdict ; les réglages automatiques restent des suggestions.</p></div>
   <div class="refs">
