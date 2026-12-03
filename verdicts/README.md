@@ -1,0 +1,60 @@
+# Le triangle des verdicts : poster A0 et dossier mathématique
+
+Poster scientifique de `civiqhub-selene` sur le « triangle des verdicts » : de l'histogramme de votes
+(5 niveaux de Likert) au verdict To debate / To adopt / To reject / Uncertain, calcul par calcul.
+Il est distinct du poster LaTeX « co-clustering » de la racine du dépôt (`poster.tex`).
+
+**Statut : brouillon, proposition du 3 décembre 2026.** Le choix de la transformation de bord (A ou B) n'est
+pas tranché ; le poster présente les deux avec leurs formules exactes et une recommandation à valider.
+Données synthétiques uniquement, aucune appartenance individuelle.
+
+## Contenu
+
+| Chemin | Rôle |
+| --- | --- |
+| `poster.html` | Poster autonome (A0 paysage, 1189 × 841 mm, grille de 5945 × 4205 px), thème clair et sombre |
+| `poster.pdf` | Export A0, une page |
+| `figures/p1_…` à `p6_…` | Les six figures du poster (PNG 200 dpi + SVG) |
+| `figures/dossier/` | Figures du dossier mathématique (fig1 à fig9) |
+| `docs/dossier-mathematique.md` | Formules, démonstrations, résultats vérifiés, choix de modélisation |
+| `docs/resultats.txt` | Sorties numériques citées par le dossier (graine 20261203) |
+| `docs/bibliographie.md`, `docs/references.bib` | 73 références, vérifiées en ligne sauf mention contraire (22 recommandées) |
+| `scripts/` | Code qui produit tout ce qui précède |
+
+Les neuf blocs du poster :
+
+1. **Transport ordinal** : `W₁(p, q) = Σ |F_c(p) − F_c(q)|` et Leik comme distance à l'unanimité (`p1`).
+2. **Leik ou Gini** : une recette, deux courbes φ (`p2`).
+3. **Géométrie du biais** : hexbin de 600 000 histogrammes tirés uniformément, cloche (variance), cloche (Gini), triangle (Leik) (`p3`).
+4. **A priori qualitatif de Leik** : quatre hypothèses et comparaison avec variance et Gini.
+5. **Du triangle de Leik à l'écran** : hexbin sur les écrans, transformations A (camps) et B (Leik redressé) (`p4`).
+6. **Règle de décision** : régions τ et δ, rail du consensus, un point Uncertain et son nuage a posteriori (SVG en ligne, `hero_svg.py`).
+7. **Auto-configuration** de τ, δ, du minimum de votes et de la certitude, et sa limite d'instabilité (`p6`).
+8. **Fréquentiste ou bayésien** : nuages a posteriori, certitude, erreur selon n (`p5`).
+9. **Transparence** du calcul dans `civiqhub-selene` et perspectives (co-clustering, HDBSCAN).
+
+## Reproduire
+
+Python 3.11 ou plus, `numpy`, `scipy`, `matplotlib`. Graine de base : 20261203.
+
+```bash
+cd verdicts/scripts
+python figures_poster.py        # figures p1 à p6  (ou : python figures_poster.py p3)
+python build_poster.py          # écrit ../poster.html
+python run_all.py               # dossier : docs/resultats.txt et figures/dossier/ (environ une minute)
+```
+
+Export PDF A0 (Playwright, Chromium) : ouvrir `poster.html` avec le média `print`, format 1189 × 841 mm,
+fonds imprimés, marges nulles. La feuille de style d'impression met le poster à l'échelle.
+
+## Étiquettes
+
+Chaque énoncé du poster porte l'une des marques : **démontré**, **vérifié** (numériquement ou en ligne),
+**choix de modélisation**, **hypothèse**, **proposé** (API qui n'existe pas encore dans `civiqhub-selene`).
+
+## Limites connues
+
+- Les formules sont écrites en Unicode et en HTML, pas en LaTeX.
+- La bannière ne liste pas encore les auteurs.
+- `judge`, `leik`, `gini`, `camps` et `triangle_weights` sont des propositions d'API, pas du code livré.
+- L'auto-configuration est instable (τ ∈ [0,32 ; 0,53] au rééchantillonnage) : ses sorties sont des suggestions.

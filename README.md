@@ -14,6 +14,10 @@ Version 0.1 du 26 novembre 2026. Les quatre colonnes et le bandeau bas sont réd
 Toutes les illustrations portent sur des collectifs synthétiques à vérité plantée : le
 poster le dit dans chaque bloc et dans ses limites.
 
+## Poster « triangle des verdicts »
+
+Un second poster, sur le calcul du triangle des verdicts (transport ordinal, Leik et Gini, géométrie du biais, auto-configuration), vit dans [`verdicts/`](verdicts/README.md) : `poster.html`, `poster.pdf`, figures, scripts et dossier mathématique.
+
 ## Compiler
 
 ```bash
