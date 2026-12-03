@@ -68,8 +68,6 @@ def bloc1():
         <p class="sm">Le consensus le plus proche est la médiane, {arg} ; égalité de droite : Vallender (1974). {tag("dem", "démontré")}</p>
       </div>
     </div>
-    <figure><img src="figures/p1_transport.png" alt="Cinq étapes du transport optimal de l’histogramme (10, 20, 15, 30, 25) vers l’unanimité au niveau 4, la médiane : coût cumulé 0,10 ; 0,40 ; 0,85 ; 1,10"></figure>
-    <div class="eqb c">{ex}</div>
     <table class="fm">
       <caption><b>Les autres mesures dans le même langage</b></caption>
       <tr><td><b>Gini</b></td><td>{gini}</td><td>consensus tiré au hasard parmi les votants, au lieu du plus proche {tag("dem", "démontré")}</td></tr>
@@ -78,38 +76,31 @@ def bloc1():
     </table>'''
 
 
-# ------------------------------------------------------------------ bloc 2
+# ------------------------------------------------------------------ bloc 2 : mesures et usages (ancien 2 + ancien 3)
 def bloc2():
-    return '''    <figure><img src="figures/p2_familles.png" alt="Trois familles d’histogrammes : minorité à l’autre extrême, minorité voisine, deux camps qui s’écartent ; valeurs de Leik, Gini, Tastle–Wierman et van der Eijk"></figure>
-    <p class="sm">① Une minorité lointaine : Tastle–Wierman et Gini l’amplifient, Leik et van der Eijk la comptent linéairement (2ε). ② Une minorité voisine : Gini la voit, van der Eijk presque pas. ③ Un trou entre deux camps : seul van der Eijk divise par deux le cas sans trou.</p>
-    <table class="cmp xs">
-      <thead><tr><th>Mesure</th><th>ce qu’elle mesure</th><th>réagit à</th><th>aveugle à</th></tr></thead>
-      <tbody>
-        <tr class="sel"><td><b>Leik</b> (défaut)</td><td>crans jusqu’à la médiane</td><td>la minorité, linéairement</td><td>l’au-delà de la médiane</td></tr>
-        <tr><td><b>Gini</b></td><td>écart entre deux votants</td><td>petites minorités, amplifiées</td><td>40/60 contre 50/50</td></tr>
-        <tr><td><b>Tastle–Wierman</b></td><td>écart de chacun à la moyenne</td><td>voix très éloignées</td><td>les camps</td></tr>
-        <tr><td><b>van der Eijk</b></td><td>trous dans l’histogramme</td><td>blocs séparés</td><td>la taille des blocs</td></tr>
-      </tbody>
-    </table>'''
-
-
-# ------------------------------------------------------------------ bloc 3
-def bloc3():
-    rows = [("Leik", "lecture simple (crans jusqu’au consensus le plus proche), linéaire, robuste", "on veut amplifier les petites minorités lointaines"),
-            ("Gini", "repérer tôt une petite minorité, même voisine (pente double de celle de Leik)", "il faut distinguer 40/60 de 50/50 : Gini sature"),
-            ("Tastle–Wierman", "punir fort les voix très éloignées de l’avis moyen", "le vote est structuré en camps : la référence est une moyenne fictive"),
-            ("van der Eijk", "détecter une opinion coupée en blocs (polarisation)", "une minorité sans trou doit compter : deux voisins 50/50 valent 0,125")]
-    tr = "\n".join(f'        <tr{" class=sel" if i == 0 else ""}><td><b>{a}</b></td><td><span class="ok"></span>{b}</td><td><span class="ko"></span>{c}</td></tr>'
-                   for i, (a, b, c) in enumerate(rows))
+    rows = [("Leik", "crans jusqu’à la médiane", "lecture simple, linéaire, robuste : la minorité compte à sa taille", "on veut amplifier les petites minorités lointaines ; aveugle à l’au-delà de la médiane"),
+            ("Gini", "écart entre deux votants", "repérer tôt une petite minorité, même voisine (pente double de celle de Leik)", "il faut distinguer 40/60 de 50/50 : Gini sature"),
+            ("Tastle–Wierman", "écart de chacun à la moyenne", "punir fort les voix très éloignées de l’avis moyen", "le vote est structuré en camps : la référence est une moyenne fictive"),
+            ("van der Eijk", "trous dans l’histogramme", "détecter une opinion coupée en blocs (polarisation)", "une minorité sans trou doit compter : aveugle à la taille des blocs")]
+    tr = "\n".join(f'        <tr{" class=sel" if i == 0 else ""}><td><b>{a}</b>{" (défaut)" if i == 0 else ""}</td><td>{b}</td><td><span class="ok"></span>{c}</td><td><span class="ko"></span>{d}</td></tr>'
+                   for i, (a, b, c, d) in enumerate(rows))
     gl = M(sub(e("d"), e("G")), e("≥"), DL) + " car " + M(e("4 F ( 1 − F ) ≥ 2 min ( F , 1 − F )"))
-    return f'''    <table class="cmp why md">
-      <thead><tr><th></th><th>la choisir pour</th><th>l’éviter si</th></tr></thead>
-      <tbody>
+    return f'''    <div class="two" style="grid-template-columns:1fr 1.05fr">
+      <div>
+        <figure><img src="figures/p2_mesures.png" alt="Leik, Gini, Tastle–Wierman et van der Eijk sur six distributions : uniforme, centre plus extrêmes, clivage 2–4, neutre plus pour, voisins 3–4, 10 % à 4 et 90 % à 5"></figure>
+        <p class="xs mute">Même {M(e("t"))} pour toutes ; 0 sur une unanimité, 1 sur un 50/50 aux extrêmes.</p>
+      </div>
+      <div>
+        <table class="cmp why sm">
+          <thead><tr><th>Mesure</th><th>ce qu’elle mesure</th><th>la choisir pour</th><th>l’éviter si</th></tr></thead>
+          <tbody>
 {tr}
-      </tbody>
-    </table>
-    <p class="md">Pour tout histogramme, {gl} ; égalité si chaque {M(Fc)} vaut 0, ½ ou 1. {tag("dem", "démontré")}</p>
-    <p class="md">Un même histogramme n’a pas le même {M(e("d"))} selon la mesure : les seuils se règlent après le redressement (bloc 5), qui ramène toutes les mesures dans le même triangle.</p>'''
+          </tbody>
+        </table>
+        <p class="sm">Pour tout histogramme, {gl} ; égalité si chaque {M(Fc)} vaut 0, ½ ou 1. {tag("dem", "démontré")}</p>
+        <p class="sm">Un même histogramme n’a pas le même {M(e("d"))} selon la mesure : les seuils se règlent après le redressement (bloc 4), qui ramène toutes les mesures dans le même triangle.</p>
+      </div>
+    </div>'''
 
 
 # ------------------------------------------------------------------ bloc 4
@@ -129,7 +120,7 @@ def bloc5():
             ("T–W", e("H_2 ( t )"), mi("h") + e("( x )") + mt(" (deux voisins)")),
             ("vdE", e("2 min ( t , 1 − t )"), mt("numérique"))]
     tb = "\n".join(f"        <tr><td><b>{a}</b></td><td>{M(b)}</td><td>{M(c)}</td></tr>" for a, b, c in rows)
-    return f'''    <p class="sm">Purement graphique : on étire verticalement le domaine {M(e("ℓ_m ( t ) ≤ d ≤ u_m ( t )"))} (bloc 4) pour que les points recouvrent tout le triangle.</p>
+    return f'''    <p class="sm">Purement graphique : on étire verticalement le domaine {M(e("ℓ_m ( t ) ≤ d ≤ u_m ( t )"))} (bloc 3) pour que les points recouvrent tout le triangle.</p>
     <div class="eqb">{tr}</div>
     <div class="eqb">{w}</div>
     <table class="fm sm">
@@ -161,8 +152,8 @@ def bloc7():
       <li><b>{M(e("N_A"))} propositions</b> applicables → {delta}.</li>
     </ul>
     <div class="eqb">{rule}</div>
-    <figure><img src="figures/p7_seuils.png" alt="Sur 60 propositions synthétiques : budget de 8 débats donnant tau = 0,77, budget de 12 adoptions parmi les éligibles donnant delta = 0,55"></figure>
-    <p class="sm">60 propositions synthétiques, {M(e("N_D = 8 , N_A = 12 , α = 0,25"))} : {COUNTS["debate"]} débats, {COUNTS["adopt"]} adoptions, {COUNTS["reject"]} rejets, {COUNTS["indifferent"]} indifférents. Variantes : {M(e("N_D = ⌊ T / θ ⌋"))} (séance T, débat θ) ; budget B : max {M(e("∑ e_i"))} sous {M(e("∑ c_i ≤ B"))}.</p>'''
+    <figure><img src="figures/p7_seuils.png" alt="Sur 60 propositions synthétiques : budget de 12 débats donnant tau = 0,48, budget de 25 adoptions parmi les éligibles donnant delta = 0,20"></figure>
+    <p class="sm">60 propositions synthétiques, {M(e(f"N_D = {FP.ND} , N_A = {FP.NA} , α = {fr(FP.ALPHA)}"))} : {COUNTS["debate"]} débats, {COUNTS["adopt"]} adoptions, {COUNTS["reject"]} rejets, {COUNTS["indifferent"]} indifférents. Variantes : {M(e("N_D = ⌊ T / θ ⌋"))} (séance T, débat θ) ; budget B : max {M(e("∑ e_i"))} sous {M(e("∑ c_i ≤ B"))}.</p>'''
 
 
 # ------------------------------------------------------------------ bloc 8
@@ -172,40 +163,40 @@ def bloc8():
     w = G.to_screen(t, d, "leik")
     steps = [("Entrée", M(e("n = ( n_1 , … , n_K )")) + ", mesure m, budgets " + M(e("( N_D , N_A , α )")), "n = (156, 33, 16, 41, 166)"),
              ("Proportions", M(e("p_k = n_k /"), Sum("k"), e("n_k ,"), sp(), Fc, e("="), Sum("k ≤ c"), pk), "p = (0,38 ; 0,08 ; 0,04 ; 0,10 ; 0,40)"),
-             ("Placer le point", M(e("t ="), frK("1"), Sum("k"), e("( k − 1 )"), pk, e(", d = d_m ( p )")), f"t = {fr(t, 3)}, d = {fr(d)}"),
-             ("Transformer", M(dprime, e("= 2 min ( t , 1 − t )"), frac(row(e("d −"), ELL), row(UU, e("−"), ELL)), e(", w")),
-              f"d′ = 0,97 × 0,84 / 0,94 = {fr(w[1])}"),
+             ("Placer le point selon la mesure <span class='v'>m</span>", M(e("t ="), frK("1"), Sum("k"), e("( k − 1 )"), pk) + " commun ; " + M(e("d = d_m ( p )"))
+              + " dépend de " + M(e("m")) + " : " + M(DL) + ", " + M(sub(e("d"), e("G"))) + ", " + M(sub(e("d"), e("TW"))) + " ou " + M(sub(e("d"), e("vdE"))) + " (bloc 1)",
+              f"Leik : t = {fr(t, 3)}, d = {fr(d)}"),
+             ("Transformer avec les bornes de <span class='v'>m</span>", M(dprime, e("= 2 min ( t , 1 − t )"), frac(row(e("d −"), ELL), row(UU, e("−"), ELL)), e(", w")) + " ; " + M(ELL, e(","), UU) + " propres à " + M(e("m")) + " (bloc 4)",
+              f"Leik : d′ = 0,97 × 0,84 / 0,94 = {fr(w[1])}"),
              ("Seuils", M(e("τ , δ")) + " depuis " + M(e("( N_D , N_A , α )")) + " sur toutes les propositions", f"τ = {fr(TAU)}, δ = {fr(DELTA)}"),
-             ("Classe", M(WD, e("≥ τ → #Débattre ; e ≥ δ , g ≤ α → #Adopter ; e ≤ − δ , f ≤ α → #Rejeter")), f"w_D = {fr(w[1])} ≥ τ → Débattre")]
+             ("Classe", M(WD, e("≥ τ → #Débattre")) + " ; " + M(e("e ≥ δ , g ≤ α → #Adopter")) + " ; " + M(e("e ≤ − δ , f ≤ α → #Rejeter")) + " ; sinon Indifférent", f"w_D = {fr(w[1])} ≥ τ → Débattre")]
     li = "\n".join(f'      <div class="st"><i>{i + 1}</i><div><b>{a}</b><div class="f">{b}</div><div class="exv">{c}</div></div></div>'
                    for i, (a, b, c) in enumerate(steps))
     assert w[1] >= TAU
     return f'''    <div class="pipe">
 {li}
     </div>
-    <p class="xs mute">En gris : la proposition n° 17 du bloc 6.</p>
-    <p class="joke">Lemme du perroquet mort (Bonisseur de La Bath, 1955, non publié). Toute variété de Likert munie d’une connexion de Lévi-Civita à l’apéritif admet un filtre de Kalman dont le noyau, convolé par une loi de Dirichlet suffisamment vexée, converge presque sûrement vers un consensus stable au sens de Lyapunov, sauf le mardi. Démonstration : triviale, pour qui a le bon goût de ne pas la demander.</p>'''
+    <p class="xs mute">En gris : la proposition n° 17 du bloc 5, avec Leik.</p>'''
 
 
 def rows():
     return f'''<!-- ============================ RANGÉE 1 ============================ -->
 <div class="row">
 {blk(1, "Le repère : position et dissensus", bloc1(), "s2")}
-{blk(2, "Quatre mesures, trois familles qui les séparent", bloc2())}
-{blk(3, "Quelle mesure, pourquoi", bloc3())}
+{blk(2, "Quatre mesures de dissensus : à quoi sert chacune", bloc2(), "s2")}
 </div>
 
 <!-- ============================ RANGÉE 2 ============================ -->
 <div class="row">
-{blk(4, "Quatre histogrammes, quatre mesures, quatre formes", bloc4(), "s2")}
-{blk(5, "Redresser chaque domaine en triangle", bloc5())}
-{blk(6, "Le triangle des verdicts", bloc6(), "hero")}
+{blk(3, "Quatre histogrammes, quatre mesures, quatre formes", bloc4(), "s2")}
+{blk(4, "Redresser chaque domaine en triangle", bloc5())}
+{blk(5, "Le triangle des verdicts", bloc6(), "hero")}
 </div>
 
 <!-- ============================ RANGÉE 3 ============================ -->
 <div class="row">
-{blk(7, "Régler les seuils par des budgets", bloc7())}
-{blk(8, "L’algorithme, de l’histogramme à la classe", bloc8())}
-{blk(9, "À venir", '    <p class="md mute">Bloc réservé.</p>', "s2 empty")}
+{blk(6, "Régler les seuils par des budgets", bloc7())}
+{blk(7, "L’algorithme, de l’histogramme à la classe", bloc8())}
+{blk(8, "À venir", '    <p class="md mute">Bloc réservé.</p>', "s2 empty")}
 </div>
 '''

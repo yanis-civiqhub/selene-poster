@@ -35,7 +35,7 @@ body{background:var(--page);color:var(--ink);font:16px/1.5 Inter,"Inter Display"
 .stage{overflow:auto;padding:16px max(2vw,16px)}
 .fit{position:relative;margin-inline:auto}
 .poster{position:absolute;top:0;left:0;width:5945px;height:4205px;transform-origin:0 0;background:var(--paper);color:var(--ink);font-size:33px;line-height:1.38;
- display:grid;grid-template-rows:195px 1420px 1120px 970px 330px;gap:34px;padding:0 56px 34px;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+ display:grid;grid-template-rows:195px 930px 1330px 1250px 330px;gap:34px;padding:0 56px 34px;box-shadow:0 2px 12px rgba(0,0,0,.18)}
 .tband{margin:0 -56px;background:var(--carbon);color:var(--onc);display:grid;grid-template-columns:1fr auto;gap:70px;align-items:center;padding:0 80px}
 .tband h1{margin:0;font-size:136px;line-height:1;letter-spacing:-.025em;font-weight:800}
 .tband .sub{margin:10px 0 0;font-size:36px;line-height:1.25;color:#D8D8D6}
@@ -76,7 +76,7 @@ sub,sup{font-size:.66em;line-height:0}
 figure{margin:0;background:var(--figbg);border:1px solid var(--hair);flex:none}
 figure img{display:block;width:100%;height:auto}
 .hero svg{width:100%;height:auto;display:block;background:var(--card)}
-.hero svg text{paint-order:stroke;stroke:var(--card);stroke-width:8px;stroke-linejoin:round;fill:var(--ink)}
+.hero svg text{stroke:none;fill:var(--ink)}
 .tk{font:800 56px Inter,sans-serif}.trg{font:700 38px Inter,sans-serif}.ts{font:500 28px Inter,sans-serif}.tx{font:500 28px Inter,sans-serif}
 .tl{font:700 32px Inter,sans-serif}.tc{font:600 28px Inter,sans-serif}.tu{font:700 32px Inter,sans-serif;fill:var(--unsure)!important}
 .hero svg text.tdeb{font:700 34px Inter,sans-serif;fill:var(--debate-fg)}
@@ -126,9 +126,8 @@ table.fm th{color:var(--mute);font-size:26px;border-bottom:4px solid var(--ink)}
 table.why td{vertical-align:top}
 table.why .ok::before,table.why .ko::before{margin-right:.35em}
 ul.pl{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
-.st .f{font-size:27px;margin-top:0}
-.st .exv{font:500 23px "JetBrains Mono",ui-monospace,monospace;color:var(--mute);margin-top:2px}
-.joke{margin-top:auto!important;font-size:15px;line-height:1.25;color:var(--mute);font-style:italic}
+.st .f{font-size:30px;margin-top:2px}
+.st .exv{font:500 25px "JetBrains Mono",ui-monospace,monospace;color:var(--mute);margin-top:2px}
 .blk.empty .bd{background:repeating-linear-gradient(135deg,var(--card) 0 22px,var(--soft) 22px 44px)}
 @media print{
  @page{size:1189mm 841mm;margin:0}

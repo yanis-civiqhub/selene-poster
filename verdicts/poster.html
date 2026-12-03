@@ -33,7 +33,7 @@ body{background:var(--page);color:var(--ink);font:16px/1.5 Inter,"Inter Display"
 .stage{overflow:auto;padding:16px max(2vw,16px)}
 .fit{position:relative;margin-inline:auto}
 .poster{position:absolute;top:0;left:0;width:5945px;height:4205px;transform-origin:0 0;background:var(--paper);color:var(--ink);font-size:33px;line-height:1.38;
- display:grid;grid-template-rows:195px 1420px 1120px 970px 330px;gap:34px;padding:0 56px 34px;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+ display:grid;grid-template-rows:195px 930px 1330px 1250px 330px;gap:34px;padding:0 56px 34px;box-shadow:0 2px 12px rgba(0,0,0,.18)}
 .tband{margin:0 -56px;background:var(--carbon);color:var(--onc);display:grid;grid-template-columns:1fr auto;gap:70px;align-items:center;padding:0 80px}
 .tband h1{margin:0;font-size:136px;line-height:1;letter-spacing:-.025em;font-weight:800}
 .tband .sub{margin:10px 0 0;font-size:36px;line-height:1.25;color:#D8D8D6}
@@ -74,7 +74,7 @@ sub,sup{font-size:.66em;line-height:0}
 figure{margin:0;background:var(--figbg);border:1px solid var(--hair);flex:none}
 figure img{display:block;width:100%;height:auto}
 .hero svg{width:100%;height:auto;display:block;background:var(--card)}
-.hero svg text{paint-order:stroke;stroke:var(--card);stroke-width:8px;stroke-linejoin:round;fill:var(--ink)}
+.hero svg text{stroke:none;fill:var(--ink)}
 .tk{font:800 56px Inter,sans-serif}.trg{font:700 38px Inter,sans-serif}.ts{font:500 28px Inter,sans-serif}.tx{font:500 28px Inter,sans-serif}
 .tl{font:700 32px Inter,sans-serif}.tc{font:600 28px Inter,sans-serif}.tu{font:700 32px Inter,sans-serif;fill:var(--unsure)!important}
 .hero svg text.tdeb{font:700 34px Inter,sans-serif;fill:var(--debate-fg)}
@@ -124,9 +124,8 @@ table.fm th{color:var(--mute);font-size:26px;border-bottom:4px solid var(--ink)}
 table.why td{vertical-align:top}
 table.why .ok::before,table.why .ko::before{margin-right:.35em}
 ul.pl{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
-.st .f{font-size:27px;margin-top:0}
-.st .exv{font:500 23px "JetBrains Mono",ui-monospace,monospace;color:var(--mute);margin-top:2px}
-.joke{margin-top:auto!important;font-size:15px;line-height:1.25;color:var(--mute);font-style:italic}
+.st .f{font-size:30px;margin-top:2px}
+.st .exv{font:500 25px "JetBrains Mono",ui-monospace,monospace;color:var(--mute);margin-top:2px}
 .blk.empty .bd{background:repeating-linear-gradient(135deg,var(--card) 0 22px,var(--soft) 22px 44px)}
 @media print{
  @page{size:1189mm 841mm;margin:0}
@@ -185,8 +184,6 @@ ul.pl{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
         <p class="sm">Le consensus le plus proche est la médiane, <math><mrow><munder><mrow><mi>argmin</mi></mrow><mrow><mi>j</mi></mrow></munder><msub><mrow><mi>W</mi></mrow><mrow><mi>c</mi></mrow></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">,</mo><msub><mrow><mi>δ</mi></mrow><mrow><mi>j</mi></mrow></msub><mo stretchy="false">)</mo><mo stretchy="false">=</mo><mi>med</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow></math> ; égalité de droite : Vallender (1974). <span class="b dem">démontré</span></p>
       </div>
     </div>
-    <figure><img src="figures/p1_transport.png" alt="Cinq étapes du transport optimal de l’histogramme (10, 20, 15, 30, 25) vers l’unanimité au niveau 4, la médiane : coût cumulé 0,10 ; 0,40 ; 0,85 ; 1,10"></figure>
-    <div class="eqb c"><math><mrow><msub><mrow><mi>W</mi></mrow><mrow><mi>c</mi></mrow></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">,</mo><msub><mrow><mi>δ</mi></mrow><mrow><mn>4</mn></mrow></msub><mo stretchy="false">)</mo><mo stretchy="false">=</mo><mn>0,10</mn><mo stretchy="false">+</mo><mn>0,30</mn><mo stretchy="false">+</mo><mn>0,45</mn><mo stretchy="false">+</mo><mn>0,25</mn><mo stretchy="false">=</mo><mn>1,10</mn><mspace width="1em"/><mo stretchy="false">⇒</mo><mspace width="1em"/><msub><mrow><mi>d</mi></mrow><mrow><mi>L</mi></mrow></msub><mo stretchy="false">=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="false">·</mo><mn>1,10</mn><mo stretchy="false">=</mo><mn>0,55</mn><mo stretchy="false">,</mo><mspace width="1em"/><mi>t</mi><mo stretchy="false">=</mo><mfrac><mrow><mn>3,4</mn><mo stretchy="false">−</mo><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo stretchy="false">=</mo><mn>0,60</mn></mrow></math></div>
     <table class="fm">
       <caption><b>Les autres mesures dans le même langage</b></caption>
       <tr><td><b>Gini</b></td><td><math><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>G</mi></mrow></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo stretchy="false">=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mrow><mi>K</mi><mo stretchy="false">−</mo><mn>1</mn></mrow></mrow></mfrac><msub><mrow><mi>𝔼</mi></mrow><mrow><mi>j</mi><mo stretchy="false">∼</mo><mi>p</mi></mrow></msub><msub><mrow><mi>W</mi></mrow><mrow><mi>c</mi></mrow></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">,</mo><msub><mrow><mi>δ</mi></mrow><mrow><mi>j</mi></mrow></msub><mo stretchy="false">)</mo><mo stretchy="false">=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mrow><mi>K</mi><mo stretchy="false">−</mo><mn>1</mn></mrow></mrow></mfrac><munder><mrow><mo largeop="true" movablelimits="false">∑</mo></mrow><mrow><mi>c</mi></mrow></munder><msub><mrow><mi>F</mi></mrow><mrow><mi>c</mi></mrow></msub><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">−</mo><msub><mrow><mi>F</mi></mrow><mrow><mi>c</mi></mrow></msub><mo stretchy="false">)</mo></mrow></math></td><td>consensus tiré au hasard parmi les votants, au lieu du plus proche <span class="b dem">démontré</span></td></tr>
@@ -195,36 +192,28 @@ ul.pl{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
     </table>
   </div>
 </section>
-<section class="blk ">
-  <h2><span class="n">2</span> Quatre mesures, trois familles qui les séparent</h2>
+<section class="blk s2">
+  <h2><span class="n">2</span> Quatre mesures de dissensus : à quoi sert chacune</h2>
   <div class="bd">
-    <figure><img src="figures/p2_familles.png" alt="Trois familles d’histogrammes : minorité à l’autre extrême, minorité voisine, deux camps qui s’écartent ; valeurs de Leik, Gini, Tastle–Wierman et van der Eijk"></figure>
-    <p class="sm">① Une minorité lointaine : Tastle–Wierman et Gini l’amplifient, Leik et van der Eijk la comptent linéairement (2ε). ② Une minorité voisine : Gini la voit, van der Eijk presque pas. ③ Un trou entre deux camps : seul van der Eijk divise par deux le cas sans trou.</p>
-    <table class="cmp xs">
-      <thead><tr><th>Mesure</th><th>ce qu’elle mesure</th><th>réagit à</th><th>aveugle à</th></tr></thead>
-      <tbody>
-        <tr class="sel"><td><b>Leik</b> (défaut)</td><td>crans jusqu’à la médiane</td><td>la minorité, linéairement</td><td>l’au-delà de la médiane</td></tr>
-        <tr><td><b>Gini</b></td><td>écart entre deux votants</td><td>petites minorités, amplifiées</td><td>40/60 contre 50/50</td></tr>
-        <tr><td><b>Tastle–Wierman</b></td><td>écart de chacun à la moyenne</td><td>voix très éloignées</td><td>les camps</td></tr>
-        <tr><td><b>van der Eijk</b></td><td>trous dans l’histogramme</td><td>blocs séparés</td><td>la taille des blocs</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-<section class="blk ">
-  <h2><span class="n">3</span> Quelle mesure, pourquoi</h2>
-  <div class="bd">
-    <table class="cmp why md">
-      <thead><tr><th></th><th>la choisir pour</th><th>l’éviter si</th></tr></thead>
-      <tbody>
-        <tr class=sel><td><b>Leik</b></td><td><span class="ok"></span>lecture simple (crans jusqu’au consensus le plus proche), linéaire, robuste</td><td><span class="ko"></span>on veut amplifier les petites minorités lointaines</td></tr>
-        <tr><td><b>Gini</b></td><td><span class="ok"></span>repérer tôt une petite minorité, même voisine (pente double de celle de Leik)</td><td><span class="ko"></span>il faut distinguer 40/60 de 50/50 : Gini sature</td></tr>
-        <tr><td><b>Tastle–Wierman</b></td><td><span class="ok"></span>punir fort les voix très éloignées de l’avis moyen</td><td><span class="ko"></span>le vote est structuré en camps : la référence est une moyenne fictive</td></tr>
-        <tr><td><b>van der Eijk</b></td><td><span class="ok"></span>détecter une opinion coupée en blocs (polarisation)</td><td><span class="ko"></span>une minorité sans trou doit compter : deux voisins 50/50 valent 0,125</td></tr>
-      </tbody>
-    </table>
-    <p class="md">Pour tout histogramme, <math><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>G</mi></mrow></msub><mo stretchy="false">≥</mo><msub><mrow><mi>d</mi></mrow><mrow><mi>L</mi></mrow></msub></mrow></math> car <math><mrow><mn>4</mn><mi>F</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">−</mo><mi>F</mi><mo stretchy="false">)</mo><mo stretchy="false">≥</mo><mn>2</mn><mi>min</mi><mo stretchy="false">(</mo><mi>F</mi><mo stretchy="false">,</mo><mn>1</mn><mo stretchy="false">−</mo><mi>F</mi><mo stretchy="false">)</mo></mrow></math> ; égalité si chaque <math><mrow><msub><mrow><mi>F</mi></mrow><mrow><mi>c</mi></mrow></msub></mrow></math> vaut 0, ½ ou 1. <span class="b dem">démontré</span></p>
-    <p class="md">Un même histogramme n’a pas le même <math><mrow><mi>d</mi></mrow></math> selon la mesure : les seuils se règlent après le redressement (bloc 5), qui ramène toutes les mesures dans le même triangle.</p>
+    <div class="two" style="grid-template-columns:1fr 1.05fr">
+      <div>
+        <figure><img src="figures/p2_mesures.png" alt="Leik, Gini, Tastle–Wierman et van der Eijk sur six distributions : uniforme, centre plus extrêmes, clivage 2–4, neutre plus pour, voisins 3–4, 10 % à 4 et 90 % à 5"></figure>
+        <p class="xs mute">Même <math><mrow><mi>t</mi></mrow></math> pour toutes ; 0 sur une unanimité, 1 sur un 50/50 aux extrêmes.</p>
+      </div>
+      <div>
+        <table class="cmp why sm">
+          <thead><tr><th>Mesure</th><th>ce qu’elle mesure</th><th>la choisir pour</th><th>l’éviter si</th></tr></thead>
+          <tbody>
+        <tr class=sel><td><b>Leik</b> (défaut)</td><td>crans jusqu’à la médiane</td><td><span class="ok"></span>lecture simple, linéaire, robuste : la minorité compte à sa taille</td><td><span class="ko"></span>on veut amplifier les petites minorités lointaines ; aveugle à l’au-delà de la médiane</td></tr>
+        <tr><td><b>Gini</b></td><td>écart entre deux votants</td><td><span class="ok"></span>repérer tôt une petite minorité, même voisine (pente double de celle de Leik)</td><td><span class="ko"></span>il faut distinguer 40/60 de 50/50 : Gini sature</td></tr>
+        <tr><td><b>Tastle–Wierman</b></td><td>écart de chacun à la moyenne</td><td><span class="ok"></span>punir fort les voix très éloignées de l’avis moyen</td><td><span class="ko"></span>le vote est structuré en camps : la référence est une moyenne fictive</td></tr>
+        <tr><td><b>van der Eijk</b></td><td>trous dans l’histogramme</td><td><span class="ok"></span>détecter une opinion coupée en blocs (polarisation)</td><td><span class="ko"></span>une minorité sans trou doit compter : aveugle à la taille des blocs</td></tr>
+          </tbody>
+        </table>
+        <p class="sm">Pour tout histogramme, <math><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>G</mi></mrow></msub><mo stretchy="false">≥</mo><msub><mrow><mi>d</mi></mrow><mrow><mi>L</mi></mrow></msub></mrow></math> car <math><mrow><mn>4</mn><mi>F</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">−</mo><mi>F</mi><mo stretchy="false">)</mo><mo stretchy="false">≥</mo><mn>2</mn><mi>min</mi><mo stretchy="false">(</mo><mi>F</mi><mo stretchy="false">,</mo><mn>1</mn><mo stretchy="false">−</mo><mi>F</mi><mo stretchy="false">)</mo></mrow></math> ; égalité si chaque <math><mrow><msub><mrow><mi>F</mi></mrow><mrow><mi>c</mi></mrow></msub></mrow></math> vaut 0, ½ ou 1. <span class="b dem">démontré</span></p>
+        <p class="sm">Un même histogramme n’a pas le même <math><mrow><mi>d</mi></mrow></math> selon la mesure : les seuils se règlent après le redressement (bloc 4), qui ramène toutes les mesures dans le même triangle.</p>
+      </div>
+    </div>
   </div>
 </section>
 </div>
@@ -232,16 +221,16 @@ ul.pl{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
 <!-- ============================ RANGÉE 2 ============================ -->
 <div class="row">
 <section class="blk s2">
-  <h2><span class="n">4</span> Quatre histogrammes, quatre mesures, quatre formes</h2>
+  <h2><span class="n">3</span> Quatre histogrammes, quatre mesures, quatre formes</h2>
   <div class="bd">
     <figure><img src="figures/p3_domaines.png" alt="Quatre histogrammes de référence, dont une unanimité, placés dans le domaine (t, d) de chaque mesure : Leik triangle à encoches de un quart, Gini cloche 4t(1−t), Tastle–Wierman cloche d’entropie, van der Eijk triangle à encoches de un huitième"></figure>
     <p class="xs mute">Trait plein : borne démontrée. Pointillé : borne calculée sur les 135 751 histogrammes de la grille au pas de 1/40, non démontrée. Dans les deux cas la borne est atteinte : le domaine est fermé.</p>
   </div>
 </section>
 <section class="blk ">
-  <h2><span class="n">5</span> Redresser chaque domaine en triangle</h2>
+  <h2><span class="n">4</span> Redresser chaque domaine en triangle</h2>
   <div class="bd">
-    <p class="sm">Purement graphique : on étire verticalement le domaine <math><mrow><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>m</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">≤</mo><mi>d</mi><mo stretchy="false">≤</mo><msub><mrow><mi>u</mi></mrow><mrow><mi>m</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math> (bloc 4) pour que les points recouvrent tout le triangle.</p>
+    <p class="sm">Purement graphique : on étire verticalement le domaine <math><mrow><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>m</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">≤</mo><mi>d</mi><mo stretchy="false">≤</mo><msub><mrow><mi>u</mi></mrow><mrow><mi>m</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math> (bloc 3) pour que les points recouvrent tout le triangle.</p>
     <div class="eqb"><math display="block"><mrow><mi>d</mi><mo stretchy="false">′</mo><mo stretchy="false">=</mo><mn>2</mn><mi>min</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">,</mo><mn>1</mn><mo stretchy="false">−</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">·</mo><mfrac><mrow><mrow><mi>d</mi><mo stretchy="false">−</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>m</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow><mrow><mrow><msub><mrow><mi>u</mi></mrow><mrow><mi>m</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">−</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>m</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow></mfrac></mrow></math></div>
     <div class="eqb"><math display="block"><mrow><mo stretchy="false">(</mo><msub><mrow><mi>w</mi></mrow><mrow><mi>R</mi></mrow></msub><mo stretchy="false">,</mo><msub><mrow><mi>w</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">,</mo><msub><mrow><mi>w</mi></mrow><mrow><mi>A</mi></mrow></msub><mo stretchy="false">)</mo><mo stretchy="false">=</mo><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">−</mo><mi>t</mi><mo stretchy="false">−</mo><mfrac><mrow><mi>d</mi><mo stretchy="false">′</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="false">,</mo><mi>d</mi><mo stretchy="false">′</mo><mo stretchy="false">,</mo><mi>t</mi><mo stretchy="false">−</mo><mfrac><mrow><mi>d</mi><mo stretchy="false">′</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo stretchy="false">)</mo></mrow></math></div>
     <table class="fm sm">
@@ -256,18 +245,18 @@ ul.pl{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
   </div>
 </section>
 <section class="blk hero">
-  <h2><span class="n">6</span> Le triangle des verdicts</h2>
+  <h2><span class="n">5</span> Le triangle des verdicts</h2>
   <div class="bd">
     <svg viewBox="0 0 1431 1045" role="img" aria-label="Triangle des verdicts : régions Débattre, Adopter, Rejeter et Indifférent, nuage de propositions et zoom sur la proposition 17" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="rail" gradientUnits="userSpaceOnUse" x1="70.0" y1="0" x2="830.0" y2="0"><stop offset="0" stop-color="var(--lk1)"/><stop offset="0.2" stop-color="var(--lk1)"/><stop offset="0.2" stop-color="var(--lk2)"/><stop offset="0.4" stop-color="var(--lk2)"/><stop offset="0.4" stop-color="var(--lk3)"/><stop offset="0.6" stop-color="var(--lk3)"/><stop offset="0.6" stop-color="var(--lk4)"/><stop offset="0.8" stop-color="var(--lk4)"/><stop offset="0.8" stop-color="var(--lk5)"/><stop offset="1" stop-color="var(--lk5)"/></linearGradient><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="var(--ink)"/></marker></defs>
-<polygon points="360.8,329.5 539.2,329.5 450.0,175.0" fill="var(--debate)" fill-opacity=".16"/>
-<polygon points="659.8,833.2 830.0,833.2 659.8,538.5" fill="var(--adopt)" fill-opacity=".18"/>
-<polygon points="240.2,538.5 70.0,833.2 240.2,833.2" fill="var(--reject)" fill-opacity=".17"/>
-<polygon points="360.8,329.5 240.2,538.5 240.2,833.2 659.8,833.2 659.8,538.5 539.2,329.5" fill="var(--indiff)" fill-opacity=".35"/>
+<polygon points="254.1,514.4 645.9,514.4 450.0,175.0" fill="var(--debate)" fill-opacity=".16"/>
+<polygon points="527.5,514.4 527.5,833.2 830.0,833.2 645.9,514.4" fill="var(--adopt)" fill-opacity=".18"/>
+<polygon points="372.5,514.4 254.1,514.4 70.0,833.2 372.5,833.2" fill="var(--reject)" fill-opacity=".17"/>
+<polygon points="527.5,514.4 372.5,514.4 372.5,833.2 527.5,833.2" fill="var(--indiff)" fill-opacity=".35"/>
 <polygon points="450.0,175.0 830.0,833.2 70.0,833.2" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
-<line x1="360.8" y1="329.5" x2="539.2" y2="329.5" stroke="var(--debate-fg)" stroke-width="5" stroke-dasharray="16 9"/>
-<line x1="240.2" y1="833.2" x2="240.2" y2="538.5" stroke="var(--mute)" stroke-width="4" stroke-dasharray="12 9"/>
-<line x1="659.8" y1="833.2" x2="659.8" y2="538.5" stroke="var(--mute)" stroke-width="4" stroke-dasharray="12 9"/>
+<line x1="254.1" y1="514.4" x2="645.9" y2="514.4" stroke="var(--debate-fg)" stroke-width="5" stroke-dasharray="16 9"/>
+<line x1="372.5" y1="833.2" x2="372.5" y2="309.3" stroke="var(--mute)" stroke-width="4" stroke-dasharray="12 9"/>
+<line x1="527.5" y1="833.2" x2="527.5" y2="309.3" stroke="var(--mute)" stroke-width="4" stroke-dasharray="12 9"/>
 <circle cx="478.7" cy="291.2" r="6" fill="#8E8E8E" opacity=".75"/>
 <circle cx="601.5" cy="437.4" r="6" fill="#8E8E8E" opacity=".75"/>
 <circle cx="461.6" cy="555.6" r="6" fill="#8E8E8E" opacity=".75"/>
@@ -343,10 +332,10 @@ ul.pl{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
 <text x="450.0" y="149.0" text-anchor="middle" class="tk" style="fill:var(--debate-fg)">Débattre</text>
 <text x="840.0" y="965.2" text-anchor="end" class="tk" style="fill:var(--adopt-fg)">Adopter</text>
 <text x="60.0" y="965.2" text-anchor="start" class="tk" style="fill:var(--reject-fg)">Rejeter</text>
-<text x="450.0" y="698.4" text-anchor="middle" class="trg">Indifférent</text>
-<text x="557.2" y="341.5" class="tdeb">τ = 0,77</text>
-<text x="673.8" y="819.2" text-anchor="start" class="ts">δ = 0,55</text>
-<text x="226.2" y="819.2" text-anchor="end" class="ts">−δ</text>
+<text x="450.0" y="795.1" text-anchor="middle" class="ts" style="font-weight:700">Indifférent</text>
+<text x="663.9" y="526.4" class="tdeb">τ = 0,48</text>
+<text x="541.5" y="819.2" text-anchor="start" class="ts">δ = 0,20</text>
+<text x="358.5" y="819.2" text-anchor="end" class="ts">−δ</text>
 <circle cx="461.4" cy="262.7" r="17" fill="var(--card)" stroke="var(--ink)" stroke-width="7"/>
 <line x1="481.4" y1="262.7" x2="888.0" y2="370.0" stroke="var(--ink)" stroke-width="4" marker-end="url(#fl)"/>
 <rect x="900" y="250" width="510" height="560" rx="10" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
@@ -380,7 +369,7 @@ ul.pl{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
 <!-- ============================ RANGÉE 3 ============================ -->
 <div class="row">
 <section class="blk ">
-  <h2><span class="n">7</span> Régler les seuils par des budgets</h2>
+  <h2><span class="n">6</span> Régler les seuils par des budgets</h2>
   <div class="bd">
     <ul class="pl sm">
       <li><b><math><mrow><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub></mrow></math> débats</b> possibles dans le temps imparti → <math><mrow><mi>τ</mi><mo stretchy="false">=</mo><msub><mrow><mi>w</mi></mrow><mrow><mrow><mi>D</mi><mo stretchy="false">,</mo><mo stretchy="false">(</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">)</mo></mrow></mrow></msub></mrow></math>, le <math><mrow><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub></mrow></math>-ième plus grand <math><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi>D</mi></mrow></msub></mrow></math>.</li>
@@ -388,27 +377,26 @@ ul.pl{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
       <li><b><math><mrow><msub><mrow><mi>N</mi></mrow><mrow><mi>A</mi></mrow></msub></mrow></math> propositions</b> applicables → <math><mrow><mi>δ</mi><mo stretchy="false">=</mo><msub><mrow><mi>e</mi></mrow><mrow><mo stretchy="false">(</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>A</mi></mrow></msub><mo stretchy="false">)</mo></mrow></msub><mspace width=".35em"/><mtext>sur</mtext><mspace width=".35em"/><mo stretchy="false">{</mo><msub><mrow><mi>w</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false"><</mo><mi>τ</mi><mo stretchy="false">,</mo><mi>g</mi><mo stretchy="false">≤</mo><mi>α</mi><mo stretchy="false">}</mo></mrow></math>.</li>
     </ul>
     <div class="eqb"><math display="block"><mrow><mi mathvariant="normal">classe</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo stretchy="false">=</mo><mrow><mo>{</mo><mtable columnalign="left left"><mtr><mtd><mi mathvariant="normal">Débattre</mi></mtd><mtd><msub><mrow><mi>w</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">≥</mo><mi>τ</mi></mtd></mtr><mtr><mtd><mi mathvariant="normal">Adopter</mi></mtd><mtd><mi>e</mi><mo stretchy="false">≥</mo><mi>δ</mi><mo stretchy="false">,</mo><mi>g</mi><mo stretchy="false">≤</mo><mi>α</mi></mtd></mtr><mtr><mtd><mi mathvariant="normal">Rejeter</mi></mtd><mtd><mi>e</mi><mo stretchy="false">≤</mo><mo stretchy="false">−</mo><mi>δ</mi><mo stretchy="false">,</mo><mi>f</mi><mo stretchy="false">≤</mo><mi>α</mi></mtd></mtr><mtr><mtd><mi mathvariant="normal">Indifférent</mi></mtd><mtd><mtext>sinon</mtext></mtd></mtr></mtable></mrow></mrow></math></div>
-    <figure><img src="figures/p7_seuils.png" alt="Sur 60 propositions synthétiques : budget de 8 débats donnant tau = 0,77, budget de 12 adoptions parmi les éligibles donnant delta = 0,55"></figure>
-    <p class="sm">60 propositions synthétiques, <math><mrow><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">=</mo><mn>8</mn><mo stretchy="false">,</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>A</mi></mrow></msub><mo stretchy="false">=</mo><mn>12</mn><mo stretchy="false">,</mo><mi>α</mi><mo stretchy="false">=</mo><mn>0,25</mn></mrow></math> : 8 débats, 12 adoptions, 6 rejets, 34 indifférents. Variantes : <math><mrow><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">=</mo><mo stretchy="false">⌊</mo><mi>T</mi><mo stretchy="false">/</mo><mi>θ</mi><mo stretchy="false">⌋</mo></mrow></math> (séance T, débat θ) ; budget B : max <math><mrow><mo stretchy="false">∑</mo><msub><mrow><mi>e</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math> sous <math><mrow><mo stretchy="false">∑</mo><msub><mrow><mi>c</mi></mrow><mrow><mi>i</mi></mrow></msub><mo stretchy="false">≤</mo><mi>B</mi></mrow></math>.</p>
+    <figure><img src="figures/p7_seuils.png" alt="Sur 60 propositions synthétiques : budget de 12 débats donnant tau = 0,48, budget de 25 adoptions parmi les éligibles donnant delta = 0,20"></figure>
+    <p class="sm">60 propositions synthétiques, <math><mrow><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">=</mo><mn>12</mn><mo stretchy="false">,</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>A</mi></mrow></msub><mo stretchy="false">=</mo><mn>25</mn><mo stretchy="false">,</mo><mi>α</mi><mo stretchy="false">=</mo><mn>0,35</mn></mrow></math> : 12 débats, 25 adoptions, 13 rejets, 10 indifférents. Variantes : <math><mrow><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">=</mo><mo stretchy="false">⌊</mo><mi>T</mi><mo stretchy="false">/</mo><mi>θ</mi><mo stretchy="false">⌋</mo></mrow></math> (séance T, débat θ) ; budget B : max <math><mrow><mo stretchy="false">∑</mo><msub><mrow><mi>e</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math> sous <math><mrow><mo stretchy="false">∑</mo><msub><mrow><mi>c</mi></mrow><mrow><mi>i</mi></mrow></msub><mo stretchy="false">≤</mo><mi>B</mi></mrow></math>.</p>
   </div>
 </section>
 <section class="blk ">
-  <h2><span class="n">8</span> L’algorithme, de l’histogramme à la classe</h2>
+  <h2><span class="n">7</span> L’algorithme, de l’histogramme à la classe</h2>
   <div class="bd">
     <div class="pipe">
       <div class="st"><i>1</i><div><b>Entrée</b><div class="f"><math><mrow><mi>n</mi><mo stretchy="false">=</mo><mo stretchy="false">(</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>1</mn></mrow></msub><mo stretchy="false">,</mo><mo stretchy="false">…</mo><mo stretchy="false">,</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>K</mi></mrow></msub><mo stretchy="false">)</mo></mrow></math>, mesure m, budgets <math><mrow><mo stretchy="false">(</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">,</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>A</mi></mrow></msub><mo stretchy="false">,</mo><mi>α</mi><mo stretchy="false">)</mo></mrow></math></div><div class="exv">n = (156, 33, 16, 41, 166)</div></div></div>
       <div class="st"><i>2</i><div><b>Proportions</b><div class="f"><math><mrow><msub><mrow><mi>p</mi></mrow><mrow><mi>k</mi></mrow></msub><mo stretchy="false">=</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></msub><mo stretchy="false">/</mo><munder><mrow><mo largeop="true" movablelimits="false">∑</mo></mrow><mrow><mi>k</mi></mrow></munder><msub><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></msub><mo stretchy="false">,</mo><mspace width=".3em"/><msub><mrow><mi>F</mi></mrow><mrow><mi>c</mi></mrow></msub><mo stretchy="false">=</mo><munder><mrow><mo largeop="true" movablelimits="false">∑</mo></mrow><mrow><mi>k</mi><mo stretchy="false">≤</mo><mi>c</mi></mrow></munder><msub><mrow><mi>p</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></math></div><div class="exv">p = (0,38 ; 0,08 ; 0,04 ; 0,10 ; 0,40)</div></div></div>
-      <div class="st"><i>3</i><div><b>Placer le point</b><div class="f"><math><mrow><mi>t</mi><mo stretchy="false">=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mi>K</mi><mo stretchy="false">−</mo><mn>1</mn></mrow></mrow></mfrac><munder><mrow><mo largeop="true" movablelimits="false">∑</mo></mrow><mrow><mi>k</mi></mrow></munder><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">−</mo><mn>1</mn><mo stretchy="false">)</mo><msub><mrow><mi>p</mi></mrow><mrow><mi>k</mi></mrow></msub><mo stretchy="false">,</mo><mi>d</mi><mo stretchy="false">=</mo><msub><mrow><mi>d</mi></mrow><mrow><mi>m</mi></mrow></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow></math></div><div class="exv">t = 0,515, d = 0,87</div></div></div>
-      <div class="st"><i>4</i><div><b>Transformer</b><div class="f"><math><mrow><mi>d</mi><mo stretchy="false">′</mo><mo stretchy="false">=</mo><mn>2</mn><mi>min</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">,</mo><mn>1</mn><mo stretchy="false">−</mo><mi>t</mi><mo stretchy="false">)</mo><mfrac><mrow><mrow><mi>d</mi><mo stretchy="false">−</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>m</mi></mrow></msub></mrow></mrow><mrow><mrow><msub><mrow><mi>u</mi></mrow><mrow><mi>m</mi></mrow></msub><mo stretchy="false">−</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>m</mi></mrow></msub></mrow></mrow></mfrac><mo stretchy="false">,</mo><mi>w</mi></mrow></math></div><div class="exv">d′ = 0,97 × 0,84 / 0,94 = 0,87</div></div></div>
-      <div class="st"><i>5</i><div><b>Seuils</b><div class="f"><math><mrow><mi>τ</mi><mo stretchy="false">,</mo><mi>δ</mi></mrow></math> depuis <math><mrow><mo stretchy="false">(</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">,</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>A</mi></mrow></msub><mo stretchy="false">,</mo><mi>α</mi><mo stretchy="false">)</mo></mrow></math> sur toutes les propositions</div><div class="exv">τ = 0,77, δ = 0,55</div></div></div>
-      <div class="st"><i>6</i><div><b>Classe</b><div class="f"><math><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">≥</mo><mi>τ</mi><mo stretchy="false">→</mo><mi mathvariant="normal">Débattre</mi><mo stretchy="false">;</mo><mi>e</mi><mo stretchy="false">≥</mo><mi>δ</mi><mo stretchy="false">,</mo><mi>g</mi><mo stretchy="false">≤</mo><mi>α</mi><mo stretchy="false">→</mo><mi mathvariant="normal">Adopter</mi><mo stretchy="false">;</mo><mi>e</mi><mo stretchy="false">≤</mo><mo stretchy="false">−</mo><mi>δ</mi><mo stretchy="false">,</mo><mi>f</mi><mo stretchy="false">≤</mo><mi>α</mi><mo stretchy="false">→</mo><mi mathvariant="normal">Rejeter</mi></mrow></math></div><div class="exv">w_D = 0,87 ≥ τ → Débattre</div></div></div>
+      <div class="st"><i>3</i><div><b>Placer le point selon la mesure <span class='v'>m</span></b><div class="f"><math><mrow><mi>t</mi><mo stretchy="false">=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mi>K</mi><mo stretchy="false">−</mo><mn>1</mn></mrow></mrow></mfrac><munder><mrow><mo largeop="true" movablelimits="false">∑</mo></mrow><mrow><mi>k</mi></mrow></munder><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">−</mo><mn>1</mn><mo stretchy="false">)</mo><msub><mrow><mi>p</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></math> commun ; <math><mrow><mi>d</mi><mo stretchy="false">=</mo><msub><mrow><mi>d</mi></mrow><mrow><mi>m</mi></mrow></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow></math> dépend de <math><mrow><mi>m</mi></mrow></math> : <math><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>L</mi></mrow></msub></mrow></math>, <math><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>G</mi></mrow></msub></mrow></math>, <math><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi mathvariant="normal">TW</mi></mrow></msub></mrow></math> ou <math><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi mathvariant="normal">vdE</mi></mrow></msub></mrow></math> (bloc 1)</div><div class="exv">Leik : t = 0,515, d = 0,87</div></div></div>
+      <div class="st"><i>4</i><div><b>Transformer avec les bornes de <span class='v'>m</span></b><div class="f"><math><mrow><mi>d</mi><mo stretchy="false">′</mo><mo stretchy="false">=</mo><mn>2</mn><mi>min</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">,</mo><mn>1</mn><mo stretchy="false">−</mo><mi>t</mi><mo stretchy="false">)</mo><mfrac><mrow><mrow><mi>d</mi><mo stretchy="false">−</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>m</mi></mrow></msub></mrow></mrow><mrow><mrow><msub><mrow><mi>u</mi></mrow><mrow><mi>m</mi></mrow></msub><mo stretchy="false">−</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>m</mi></mrow></msub></mrow></mrow></mfrac><mo stretchy="false">,</mo><mi>w</mi></mrow></math> ; <math><mrow><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>m</mi></mrow></msub><mo stretchy="false">,</mo><msub><mrow><mi>u</mi></mrow><mrow><mi>m</mi></mrow></msub></mrow></math> propres à <math><mrow><mi>m</mi></mrow></math> (bloc 4)</div><div class="exv">Leik : d′ = 0,97 × 0,84 / 0,94 = 0,87</div></div></div>
+      <div class="st"><i>5</i><div><b>Seuils</b><div class="f"><math><mrow><mi>τ</mi><mo stretchy="false">,</mo><mi>δ</mi></mrow></math> depuis <math><mrow><mo stretchy="false">(</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">,</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>A</mi></mrow></msub><mo stretchy="false">,</mo><mi>α</mi><mo stretchy="false">)</mo></mrow></math> sur toutes les propositions</div><div class="exv">τ = 0,48, δ = 0,20</div></div></div>
+      <div class="st"><i>6</i><div><b>Classe</b><div class="f"><math><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">≥</mo><mi>τ</mi><mo stretchy="false">→</mo><mi mathvariant="normal">Débattre</mi></mrow></math> ; <math><mrow><mi>e</mi><mo stretchy="false">≥</mo><mi>δ</mi><mo stretchy="false">,</mo><mi>g</mi><mo stretchy="false">≤</mo><mi>α</mi><mo stretchy="false">→</mo><mi mathvariant="normal">Adopter</mi></mrow></math> ; <math><mrow><mi>e</mi><mo stretchy="false">≤</mo><mo stretchy="false">−</mo><mi>δ</mi><mo stretchy="false">,</mo><mi>f</mi><mo stretchy="false">≤</mo><mi>α</mi><mo stretchy="false">→</mo><mi mathvariant="normal">Rejeter</mi></mrow></math> ; sinon Indifférent</div><div class="exv">w_D = 0,87 ≥ τ → Débattre</div></div></div>
     </div>
-    <p class="xs mute">En gris : la proposition n° 17 du bloc 6.</p>
-    <p class="joke">Lemme du perroquet mort (Bonisseur de La Bath, 1955, non publié). Toute variété de Likert munie d’une connexion de Lévi-Civita à l’apéritif admet un filtre de Kalman dont le noyau, convolé par une loi de Dirichlet suffisamment vexée, converge presque sûrement vers un consensus stable au sens de Lyapunov, sauf le mardi. Démonstration : triviale, pour qui a le bon goût de ne pas la demander.</p>
+    <p class="xs mute">En gris : la proposition n° 17 du bloc 5, avec Leik.</p>
   </div>
 </section>
 <section class="blk s2 empty">
-  <h2><span class="n">9</span> À venir</h2>
+  <h2><span class="n">8</span> À venir</h2>
   <div class="bd">
     <p class="md mute">Bloc réservé.</p>
   </div>

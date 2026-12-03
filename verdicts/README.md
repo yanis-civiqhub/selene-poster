@@ -29,7 +29,7 @@ Les constantes vivent dans `scripts/geom.py` et dans le bloc CSS de `scripts/bui
 | --- | --- |
 | `poster.html` | Poster autonome (A0 paysage, 1189 × 841 mm, grille de 5945 × 4205 px), thème clair et sombre |
 | `poster.pdf` | Export A0, une page |
-| `figures/p1_…`, `p2_…`, `p3_…`, `p5_…`, `p7_…` | Les figures du poster (PNG 200 dpi + SVG) |
+| `figures/p2_…`, `p3_…`, `p5_…`, `p7_…` | Les figures du poster (PNG 200 dpi + SVG) |
 | `figures/dossier/` | Figures du dossier mathématique (fig1 à fig9) |
 | `docs/dossier-mathematique.md` | Formules, démonstrations, résultats vérifiés, choix de modélisation |
 | `docs/resultats.txt` | Sorties numériques citées par le dossier (graine 20261203) |
@@ -38,15 +38,14 @@ Les constantes vivent dans `scripts/geom.py` et dans le bloc CSS de `scripts/bui
 
 Les neuf blocs du poster :
 
-1. **Le repère : position et dissensus** (deux colonnes) : `Φ_m : p ↦ (t(p), d_m(p))`, `t` = vote moyen ramené à [0, 1], `d_m` au choix ; Leik = coût du transport optimal (coût `c(i, j) = |i − j|`) vers le consensus le plus proche, schéma en 5 étapes (`p1`) ; Gini, Tastle–Wierman et van der Eijk écrits dans le même langage.
-2. **Quatre mesures, trois familles qui les séparent** : minorité à l'autre extrême, minorité voisine, deux camps qui s'écartent (`p2`).
-3. **Quelle mesure, pourquoi** : la choisir pour / l'éviter si, et Gini ≥ Leik (démontré).
-4. **Quatre histogrammes, quatre mesures, quatre formes** : domaines (t, d), avec une unanimité au coin (`p3`).
-5. **Redresser chaque domaine en triangle** : `d' = 2·min(t, 1 − t)·(d − ℓ_m)/(u_m − ℓ_m)`, purement graphique, pour toutes les mesures (`p5`).
-6. **Le triangle des verdicts** : régions en français, nuage gris de 60 propositions synthétiques, zoom sur la proposition n° 17 (SVG en ligne, `hero_svg.py`).
-7. **Régler les seuils par des budgets** : `N_D` débats, `N_A` adoptions, au plus `α` d'insatisfaits (`p7`).
-8. **L'algorithme**, de l'histogramme à la classe, avec la proposition n° 17 en exemple.
-9. Bloc vide, réservé.
+1. **Le repère : position et dissensus** (deux colonnes) : `Φ_m : p ↦ (t(p), d_m(p))`, `t` = vote moyen ramené à [0, 1], `d_m` au choix ; Leik = coût du transport optimal (coût `c(i, j) = |i − j|`) vers le consensus le plus proche ; Gini, Tastle–Wierman et van der Eijk écrits dans le même langage.
+2. **Quatre mesures de dissensus : à quoi sert chacune** (deux colonnes) : les quatre mesures sur six distributions (`p2`), ce que chacune mesure, la choisir pour / l'éviter si, Gini ≥ Leik (démontré).
+3. **Quatre histogrammes, quatre mesures, quatre formes** : domaines (t, d), avec une unanimité au coin (`p3`).
+4. **Redresser chaque domaine en triangle** : `d' = 2·min(t, 1 − t)·(d − ℓ_m)/(u_m − ℓ_m)`, purement graphique, pour toutes les mesures (`p5`).
+5. **Le triangle des verdicts** : régions en français, nuage gris de 60 propositions synthétiques, zoom sur la proposition n° 17 (SVG en ligne, `hero_svg.py`).
+6. **Régler les seuils par des budgets** : `N_D = 12` débats, `N_A = 25` adoptions, au plus `α = 0,35` d'insatisfaits, d'où τ = 0,48 et δ = 0,20 (`p7`).
+7. **L'algorithme**, de l'histogramme à la classe ; le placement et le redressement dépendent de la mesure choisie.
+8. Bloc vide, réservé.
 
 Les formules sont en MathML (police Latin Modern Math, `fonts/latinmodern-math.otf`, licence GUST), écrites avec `scripts/mml.py` ;
 les rangées sont construites par `scripts/sections.py`. Le poster ne traite plus l'incertitude (état Incertain, certitude, a posteriori).
@@ -57,7 +56,7 @@ Python 3.11 ou plus, `numpy`, `scipy`, `matplotlib`. Graine de base : 20261203.
 
 ```bash
 cd verdicts/scripts
-python figures_poster.py        # figures p1, p2, p3, p5, p7  (ou : python figures_poster.py p3)
+python figures_poster.py        # figures p2, p3, p5, p7  (ou : python figures_poster.py p3)
 python build_poster.py          # écrit ../poster.html
 python run_all.py               # dossier : docs/resultats.txt et figures/dossier/ (environ une minute)
 ```

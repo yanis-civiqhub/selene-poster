@@ -1,6 +1,6 @@
 """Figures du poster v2 « triangle des verdicts » (données synthétiques, graine 20261203).
 
-p1 Leik comme transport optimal en 5 étapes · p2 trois familles qui séparent les mesures · p3 quatre domaines (t, d)
+p2 quatre mesures sur six distributions · p3 quatre domaines (t, d)
 p5 redressement générique sur les quatre écrans · p7 seuils par budgets (données synthétiques). Taille de police pensée pour l'affichage : une figure d'une colonne
 (8,6 in) occupe ~1300 px du canevas A0, une figure de deux colonnes (17,6 in) ~2700 px.
 Usage : python figures_poster.py [p1 p2 ...]  (sans argument : tout)."""
@@ -51,110 +51,41 @@ def fr(x, n=2):
 MEAS = [("leik", "Leik", LEIK_C), ("gini", "Gini", G.GINI_C), ("tw", "Tastle–Wierman", "#C08A10"), ("vde", "van der Eijk", "#6E8B3D")]
 
 
-# ------------------------------------------------------------------ p1 : Leik = transport optimal vers le consensus le plus proche
-EX1 = np.array([.10, .20, .15, .30, .25])
-
-
-def p1():
-    p = EX1.copy()
-    med = int(np.argmax(np.cumsum(p) >= .5))          # indice 0..4 -> niveau 4
-    moves = [(0, 1), (1, 2), (2, 3), (4, 3)]          # transport monotone : 1->2->3->4 et 5->4
-    states, costs = [p.copy()], []
-    q = p.copy()
-    for a, b in moves:
-        m = q[a]; q[b] += m; q[a] = 0; states.append(q.copy()); costs.append(m)
-    assert med == 3 and abs(sum(costs) - 1.10) < 1e-9 and abs(states[-1][3] - 1) < 1e-9
-    fig = plt.figure(figsize=(17.4, 2.27))
-    x = np.arange(1, 6)
-    titles = ["① histogramme p", "② 1 → 2", "③ 2 → 3", "④ 3 → 4", "⑤ 5 → 4 : consensus δ₄"]
-    cum = np.cumsum([0] + costs)
-    for s in range(5):
-        ax = fig.add_axes([.012 + s * .199, .2, .17, .6])
-        cur = states[s]
-        if s == 0:
-            ax.bar(x, cur, width=.78, color=LK, edgecolor=INK, lw=1.2, zorder=3)
-        else:
-            a, b = moves[s - 1]
-            prev = states[s - 1]
-            m = prev[a]
-            base = cur.copy(); base[b] -= m
-            ax.bar(x, base, width=.78, color=LK, edgecolor=INK, lw=1.2, zorder=3)
-            ax.bar([b + 1], [m], bottom=[base[b]], width=.78, color=LK[a], edgecolor=INK, lw=1.2, hatch="///", zorder=3)
-            ax.bar([a + 1], [m], width=.78, color="none", edgecolor=MUTED, lw=1.6, ls=(0, (4, 3)), zorder=2)
-            ax.annotate("", (b + 1 + (-.3 if b > a else .32), base[b] + m + .08), xytext=(a + 1, m + .04),
-                        arrowprops=dict(arrowstyle="-|>", color=INK, lw=2.6, mutation_scale=20,
-                                        connectionstyle=f"arc3,rad={-.4 if b > a else .4}"), zorder=6)
-            ax.text(.02, .97, f"+{fr(m)} × 1 cran", transform=ax.transAxes, ha="left", va="top", fontsize=14.5,
-                    fontweight="bold", color=INK)
-        for k in range(5):
-            if cur[k] > 0:
-                ax.text(k + 1, cur[k] + .025, f"{cur[k]*100:.0f}", ha="center", va="bottom", fontsize=13.5,
-                        color=INK, fontweight="semibold", zorder=5)
-        ax.set_xticks(x); ax.set_xticklabels([str(k) for k in x], fontsize=14)
-        ax.set_xlim(.35, 5.65); ax.set_ylim(0, 1.12)
-        ax.set_yticks([])
-        for sp in ("top", "right", "left"):
-            ax.spines[sp].set_visible(False)
-        ax.tick_params(length=0)
-        ax.set_title(titles[s], loc="left", fontsize=17, pad=8)
-        if s == 0:
-            ax.annotate("médiane", (4, .42), xytext=(4.0, .68), ha="center", fontsize=14, fontweight="bold",
-                        arrowprops=dict(arrowstyle="-|>", color=INK, lw=2, mutation_scale=16))
-        ax.text(.5, -.17, "coût cumulé " + fr(cum[s]), transform=ax.transAxes, ha="center", va="top", fontsize=15,
-                fontweight="bold" if s == 4 else "normal", color=INK if s == 4 else MUTED)
-    save(fig, "p1_transport")
-
-
-# ------------------------------------------------------------------ p2 : trois familles qui séparent les mesures
-LW = {"leik": 6.5, "gini": 3, "tw": 3, "vde": 3}
-LS = {"leik": "-", "gini": "-", "tw": "-", "vde": (0, (4, 2))}
-Z = {"leik": 2, "gini": 4, "tw": 4, "vde": 5}
+# ------------------------------------------------------------------ p2 : quatre mesures de dissensus, six distributions
+MESURES = [("Leik", G.leik_d, LEIK_C), ("Gini", G.gini_d, G.GINI_C),
+           ("Tastle–Wierman", G.tw_d, "#C08A10"), ("van der Eijk", lambda p: G.dissensus(p, "vde")[0], "#6E8B3D")]
+DIST6 = [("Uniforme", [20, 20, 20, 20, 20]), ("Centre + extrêmes", [25, 0, 50, 0, 25]), ("Clivage 2–4", [0, 50, 0, 50, 0]),
+         ("Neutre + pour", [0, 0, 50, 20, 30]), ("Voisins 3–4", [0, 0, 50, 50, 0]), ("10 % à 4, 90 % à 5", [0, 0, 0, 10, 90])]
 
 
 def p2():
-    fams = [("① Une minorité à l'autre bout", "p = (ε, 0, 0, 0, 1−ε)", lambda e: [e, 0, 0, 0, 1 - e], np.linspace(0, .5, 101), "ε"),
-            ("② Une minorité voisine", "p = (0, 0, 0, ε, 1−ε)", lambda e: [0, 0, 0, e, 1 - e], np.linspace(0, .5, 101), "ε"),
-            ("③ Deux camps qui s'écartent", "50 % / 50 % à g crans d'écart", None, np.array([1, 2, 3, 4]), "g")]
-    fig = plt.figure(figsize=(8.6, 4.9))
-    pos = [[.09, .63, .38, .25], [.6, .63, .38, .25], [.09, .1, .38, .25]]
-    for i, (ti, sub, fam, xs, xl) in enumerate(fams):
-        a = fig.add_axes(pos[i])
-        for key, nm, col in MEAS:
-            if fam is None:
-                ys = []
-                for g_ in xs:
-                    q = np.zeros(5); q[2 - g_ // 2] = q[2 - g_ // 2 + g_] = .5
-                    ys.append(float(G.dissensus(q, key)[0]))
-                a.plot(xs, ys, color=col, lw=LW[key], ls=LS[key], marker="o", ms=8 if key != "leik" else 13, label=nm, zorder=Z[key])
+    fig = plt.figure(figsize=(8.6, 4.1))
+    for m, (nm, _, col) in enumerate(MESURES):
+        fig.patches.append(Rectangle((.03 + m * .245, .948), .022, .036, transform=fig.transFigure, color=col, figure=fig))
+        fig.text(.058 + m * .245, .966, nm, ha="left", va="center", fontsize=14.5, fontweight="bold")
+    for j, (nm, pct) in enumerate(DIST6):
+        r, c = divmod(j, 3)
+        x0, y0 = .03 + c * .33, .455 - r * .455
+        p = np.array(pct, float) / 100
+        ax = fig.add_axes([x0, y0 + .27, .29, .095])
+        bars(ax, p, w=.86)
+        ax.set_xticks([]); ax.set_ylim(0, 1)
+        ax.set_title(nm, fontsize=14.5, loc="left", pad=4, fontweight="semibold")
+        bx = fig.add_axes([x0, y0, .29, .26])
+        vals = [float(f(p)) for _, f, _ in MESURES]
+        ys = np.arange(4)[::-1]
+        bx.barh(ys, vals, color=[mc for *_, mc in MESURES], height=.72, edgecolor="white", lw=1)
+        for y, v in zip(ys, vals):
+            if v > .7:
+                bx.text(v - .03, y, fr(v), ha="right", va="center", fontsize=13, fontweight="bold", color="white")
             else:
-                ys = [float(G.dissensus(np.array(fam(e), float), key)[0]) for e in xs]
-                a.plot(xs, ys, color=col, lw=LW[key], ls=LS[key], label=nm, zorder=Z[key])
-        if i == 1:
-            a.set_ylim(0, .3); a.set_yticks([0, .1, .2, .3]); a.set_yticklabels(["0", "0,1", "0,2", "0,3"], fontsize=13)
-        else:
-            a.set_ylim(0, 1.04); a.set_yticks([0, .5, 1]); a.set_yticklabels(["0", "½", "1"], fontsize=13)
-        if fam is None:
-            a.set_xticks(xs); a.set_xlim(.8, 4.2)
-        else:
-            a.set_xlim(0, .5); a.set_xticks([0, .1, .25, .5]); a.set_xticklabels(["0", "0,1", "¼", "½"], fontsize=13)
-        a.set_xlabel(xl, fontsize=15, labelpad=1)
-        a.grid(color=GRID, zorder=0)
-        a.set_title(ti, loc="left", fontsize=15.5, pad=28)
-        a.text(0, 1.03, sub, transform=a.transAxes, ha="left", va="bottom", fontsize=13, color=MUTED)
-        if i == 1:
-            a.annotate("ε = 10 % : Gini 0,09 · Leik 0,05", (.1, .09), xytext=(.015, .262), fontsize=12.5,
-                       arrowprops=dict(arrowstyle="-", color=MUTED, lw=1.2))
-        if i == 0:
-            a.set_ylabel("d", fontsize=15)
-            a.annotate("ε = 10 % : T–W 0,47 · Gini 0,36\nLeik = vdE = 2ε = 0,20", (.1, .47), xytext=(.19, .05), fontsize=12.5,
-                       arrowprops=dict(arrowstyle="-", color=MUTED, lw=1.2), linespacing=1.2)
-        if i == 2:
-            a.set_ylabel("d", fontsize=15)
-            a.annotate("voisins : vdE 0,125 ; Leik = Gini", (1, .125), xytext=(1.45, .05), fontsize=12.5,
-                       arrowprops=dict(arrowstyle="-", color=MUTED, lw=1.2))
-    h, l = a.get_legend_handles_labels()
-    fig.legend(h, l, loc="center", bbox_to_anchor=(.79, .26), frameon=False, fontsize=15, handlelength=1.8, labelspacing=.7)
-    save(fig, "p2_familles")
+                bx.text(v + .03, y, fr(v), ha="left", va="center", fontsize=13, fontweight="bold", color=INK)
+        bx.set_xlim(0, 1); bx.set_ylim(-.6, 3.6)
+        bx.set_yticks([]); bx.set_xticks([0, .5, 1]); bx.set_xticklabels([])
+        bx.grid(axis="x", color=GRID, zorder=0)
+        for s in ("top", "right", "left"):
+            bx.spines[s].set_visible(False)
+    save(fig, "p2_mesures")
 
 
 # ------------------------------------------------------------------ quatre histogrammes de référence (p3, p5)
@@ -190,7 +121,7 @@ EXACT = {"leik": (True, True), "gini": (True, True), "tw": (True, False), "vde":
 
 def p3():
     t = G.tmean(EX_P)
-    fig = plt.figure(figsize=(17.4, 5.38))
+    fig = plt.figure(figsize=(17.4, 7.0))
     mini_hists(fig, .8, .13, fs=18)
     ts = np.linspace(0, 1, 1601)
     for i, (key, nm, col) in enumerate(MEAS):
@@ -234,7 +165,7 @@ def synth_props(n=60, seed=G.SEED):
     return np.array(out)
 
 
-ND, NA, ALPHA = 8, 12, .25
+ND, NA, ALPHA = 12, 25, .35
 
 
 def thresholds(P, nd=ND, na=NA, alpha=ALPHA, measure="leik"):
@@ -256,7 +187,7 @@ def thresholds(P, nd=ND, na=NA, alpha=ALPHA, measure="leik"):
 def p5():
     Pg = np.random.default_rng(G.SEED).dirichlet(np.full(5, .6), 4000)   # nuage d'illustration : couverture, pas densité
     tg = G.tmean(Pg)
-    fig = plt.figure(figsize=(8.6, 2.1))
+    fig = plt.figure(figsize=(8.6, 2.4))
     for i, (key, nm, col) in enumerate(MEAS):
         ax = fig.add_axes([.005 + i * .25, .0, .24, .86])
         Wg = G.to_screen(tg, G.dissensus(Pg, key), key)
@@ -266,7 +197,7 @@ def p5():
         W = G.to_screen(G.tmean(EX_P), G.dissensus(EX_P, key), key)
         X = G.xy(W)
         for j in range(4):
-            num_marker(ax, *X[j], EXAMPLES[j][0], s=200, fs=9.5, color=col)
+            num_marker(ax, *X[j], EXAMPLES[j][0], s=230, fs=10, color=col)
         ax.text(.5, H + .09, nm, ha="center", va="bottom", fontsize=14, fontweight="bold", color=INK)
         ax.set_ylim(-.08, H + .26)
     save(fig, "p5_ecrans")
@@ -276,7 +207,7 @@ def p5():
 def p7():
     P = synth_props()
     tau, delta, W, wd, e, contre, pour, elig, cls = thresholds(P)
-    fig = plt.figure(figsize=(8.6, 2.32))
+    fig = plt.figure(figsize=(8.6, 4.3))
     a = fig.add_axes([.085, .21, .5, .6])
     o = np.argsort(wd)[::-1]
     a.bar(np.arange(1, len(o) + 1), wd[o], color=[G.DEBATE_FILL if wd[k] >= tau else "#C9C9C9" for k in o], width=.82, zorder=3)
@@ -293,7 +224,7 @@ def p7():
     c.bar(np.arange(1, len(es) + 1), es, color=[G.ADOPT if v >= delta else "#C9C9C9" for v in es], width=.8, zorder=3)
     c.axvline(NA + .5, color=G.ADOPT_TXT, lw=2, zorder=4)
     c.axhline(delta, color=INK, lw=2.2, ls=(0, (5, 3)), zorder=4)
-    c.text(NA + 1, delta + .05, f"$N_A$ = {NA}\n⇒ δ = {fr(delta)}", fontsize=13.5, fontweight="bold", va="bottom", linespacing=1.15)
+    c.text(len(es) * .42, .8, f"$N_A$ = {NA}  ⇒  δ = {fr(delta)}", fontsize=13.5, fontweight="bold", va="bottom", ha="center")
     c.set_xlim(0, len(es) + 1); c.set_ylim(0, 1)
     c.set_yticks([0, .5, 1]); c.set_yticklabels(["0", "½", "1"], fontsize=12); c.tick_params(labelsize=12)
     c.set_xlabel("éligibles (g ≤ α), par e", fontsize=13, labelpad=1)
@@ -305,7 +236,7 @@ def p7():
     return tau, delta, {k: int((cls == k).sum()) for k in ("debate", "adopt", "reject", "indifferent")}
 
 
-FIGS = {"p1": p1, "p2": p2, "p3": p3, "p5": p5, "p7": p7}
+FIGS = {"p2": p2, "p3": p3, "p5": p5, "p7": p7}
 if __name__ == "__main__":
     for k in (sys.argv[1:] or FIGS):
         r = FIGS[k]()
