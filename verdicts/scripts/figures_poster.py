@@ -1,6 +1,6 @@
 """Figures du poster v2 « triangle des verdicts » (données synthétiques, graine 20261203).
 
-p1 le repère (t, d) par le transport · p2 quatre mesures de dissensus sur six distributions · p3 quatre histogrammes placés en (t, d) et sur l'écran · p4 les mêmes sur les trois écrans
+p1 le repère (t, d) par le transport · p2 quatre mesures de dissensus sur six distributions · p3 quatre histogrammes dans les quatre domaines (t, d) · p4 les mêmes sur les trois écrans
 p5 halos bayésiens · p6 auto-configuration. Taille de police pensée pour l'affichage : une figure d'une colonne
 (8,6 in) occupe ~1300 px du canevas A0, une figure de deux colonnes (17,6 in) ~2700 px.
 Usage : python figures_poster.py [p1 p2 ...]  (sans argument : tout)."""
@@ -185,50 +185,56 @@ def mini_hists(fig, y0, h, x0=.035, step=.245, w=.2):
         ax.set_title(f"{num}  {nm}", loc="left", fontsize=17, pad=8)
 
 
-# ------------------------------------------------------------------ p3 : quatre histogrammes, quatre places
-def p3():
-    t, dL = G.tmean(EX_P), G.leik_d(EX_P)
-    Wl, Wb = G.leik_w(EX_P), G.B_w(EX_P)
-    code = G.classify_code(Wb, TAU, DELTA)
-    fig = plt.figure(figsize=(17.4, 4.85))
-    mini_hists(fig, .75, .15)
-    # (t, d) : bords exacts, aucune densité
-    a = fig.add_axes([.055, .1, .40, .5])
-    xs = np.linspace(0, 1, 801)
-    a.plot(xs, 2 * np.minimum(xs, 1 - xs), color=LEIK_C, lw=3.2, zorder=4, label="bord haut : d = 2·min(t, 1−t)")
-    a.fill([], [], fc="white", ec=MUTED, hatch="////", label="encoches inatteignables")
+# ------------------------------------------------------------------ p3 : quatre histogrammes, quatre domaines
+def _adjacent(dfun, n=60):
+    """Bord bas : mélanges de deux niveaux voisins (une seule part cumulée fractionnaire)."""
+    ts, ds = [], []
     for k in range(4):
-        tri = [(k / 4, 0), ((2 * k + 1) / 8, .25), ((k + 1) / 4, 0)]
-        a.add_patch(Polygon(tri, closed=True, fc="white", ec=MUTED, hatch="////", lw=1.0, zorder=3))
-    off = {0: (-.055, 0), 1: (-.055, 0), 2: (0, .11), 3: (-.065, 0)}
-    for j in range(4):
-        a.scatter([t[j]], [dL[j]], s=170, color=LEIK_C, edgecolor="white", lw=1.5, zorder=6)
-        dx, dy = off[j]
-        a.text(t[j] + dx, dL[j] + dy, EXAMPLES[j][0], ha="center", va="center", fontsize=17, fontweight="bold", color=INK, zorder=7)
-    a.set_xlim(0, 1); a.set_ylim(0, 1.16)
-    a.set_xticks([0, .25, .5, .75, 1]); a.set_xticklabels(["0", "¼", "½", "¾", "1"])
-    a.set_yticks([0, .5, 1]); a.set_yticklabels(["0", "½", "1"])
-    a.set_xlabel("t : rejeter → adopter", fontsize=15)
-    a.set_ylabel("d : dissensus", fontsize=15)
-    a.grid(color=GRID, zorder=0)
-    a.legend(loc="lower left", bbox_to_anchor=(-.01, 1.0), frameon=False, ncol=2, fontsize=13.5, handlelength=2.0, columnspacing=1.2)
-    # écran : Leik brut (creux) -> B (plein, couleur du verdict)
-    b = fig.add_axes([.50, .0, .50, .67])
-    G.draw_frame(b, labels=True, rail=True, lw=2.4, fs=16, lab_y=-.05)
-    q1, q2 = tau_line(b)
-    b.text(q1[0] + .03, q1[1], "τ = 0,40", ha="left", va="center", fontsize=13.5, fontweight="bold", color=INK)
-    Xl, Xb = G.xy(Wl), G.xy(Wb)
-    for j in range(4):
-        moved = np.hypot(*(Xb[j] - Xl[j])) > .08
-        if moved:
-            marker(b, *Xl[j], EXAMPLES[j][0], None, s=380, fs=12, hollow=True)
-            b.annotate("", Xb[j], xytext=Xl[j], arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=2.2, shrinkA=11, shrinkB=14,
-                                                                 mutation_scale=22), zorder=8)
-        marker(b, *Xb[j], EXAMPLES[j][0], G.VCOL[VNAMES[int(code[j])]])
-    b.set_xlim(-.1, 1.45); b.set_ylim(-.14, H + .1)
-    b.text(1.45, H - .02, "creux : Leik brut\nplein : B, couleur\ndu verdict",
-           ha="right", va="top", fontsize=13, color=MUTED, linespacing=1.3)
-    save(fig, "p3_exemples")
+        for x in np.linspace(0, 1, n):
+            p = np.zeros(5); p[k], p[k + 1] = 1 - x, x
+            ts.append((k + x) / 4); ds.append(float(dfun(p[None, :])[0]) if dfun is not G.vde_d else float(dfun(p)))
+    return np.array(ts), np.array(ds)
+
+
+def _entropy(x):
+    x = np.clip(x, 1e-12, 1 - 1e-12)
+    return -(x * np.log2(x) + (1 - x) * np.log2(1 - x))
+
+
+DOMAINES = [("Leik", "triangle, encoches de ¼", G.leik_d, LEIK_C, lambda u: 2 * np.minimum(u, 1 - u), True, True),
+            ("Gini", "cloche 4t(1−t), arches de ¼", G.gini_d, G.GINI_C, lambda u: 4 * u * (1 - u), True, True),
+            ("Tastle–Wierman", "cloche d'entropie H(t)", G.tw_d, "#C08A10", _entropy, True, False),
+            ("van der Eijk", "triangle, encoches de ⅛", G.vde_d, "#6E8B3D", lambda u: 2 * np.minimum(u, 1 - u), False, False)]
+
+
+def p3():
+    t = G.tmean(EX_P)
+    fig = plt.figure(figsize=(17.4, 4.55))
+    mini_hists(fig, .75, .15)
+    xs = np.linspace(0, 1, 801)
+    for i, (nm, sub, f, col, up, up_exact, lo_exact) in enumerate(DOMAINES):
+        a = fig.add_axes([.045 + i * .245, .1, .215, .48])
+        tl, dl = _adjacent(f)
+        order = np.argsort(tl)
+        tl, dl = tl[order], dl[order]
+        upl = up(tl)
+        a.fill_between(tl, dl, upl, color=col, alpha=.16, lw=0, zorder=1)
+        a.plot(xs, up(xs), color=col, lw=3, ls="-" if up_exact else (0, (5, 3)), zorder=3)
+        a.plot(tl, dl, color=col, lw=2.2, ls="-" if lo_exact else (0, (5, 3)), zorder=3)
+        d = np.array([float(f(p[None, :])[0]) if f is not G.vde_d else float(f(p)) for p in EX_P])
+        for j in range(4):
+            a.scatter([t[j]], [d[j]], s=330, color=INK, edgecolor="white", lw=1.6, zorder=6)
+            a.text(t[j], d[j], EXAMPLES[j][0], ha="center", va="center", fontsize=13, fontweight="bold", color="white", zorder=7)
+        a.set_xlim(-.02, 1.02); a.set_ylim(0, 1.09)
+        a.set_xticks([0, .5, 1]); a.set_xticklabels(["0", "½", "1"], fontsize=13)
+        a.set_yticks([0, .5, 1]); a.set_yticklabels(["0", "½", "1"] if i == 0 else [], fontsize=13)
+        a.grid(color=GRID, zorder=0)
+        a.set_title(nm, loc="left", fontsize=17, pad=26, color=INK)
+        a.text(0, 1.035, sub, transform=a.transAxes, ha="left", va="bottom", fontsize=13.5, color=MUTED)
+        a.set_xlabel("t : rejeter → adopter", fontsize=13.5, labelpad=2)
+        if i == 0:
+            a.set_ylabel("d : dissensus", fontsize=14)
+    save(fig, "p3_domaines")
 
 
 # ------------------------------------------------------------------ p4 : les mêmes quatre histogrammes sur chaque écran

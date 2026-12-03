@@ -78,7 +78,7 @@ def tw_d(p):
     mu = (p * x).sum(-1, keepdims=True)
     with np.errstate(divide="ignore", invalid="ignore"):
         lg = np.log2(1 - np.abs(x - mu) / (K - 1))
-    return -np.where(p > 0, p * lg, 0.0).sum(-1)
+        return -np.where(p > 0, p * lg, 0.0).sum(-1)
 
 
 def _vde_layer(V):

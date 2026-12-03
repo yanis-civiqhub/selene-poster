@@ -177,15 +177,15 @@ BODY = r"""
 </section>
 
 <section class="blk s2">
-  <h2><span class="n">3</span> Quatre histogrammes, quatre places</h2>
+  <h2><span class="n">3</span> Quatre histogrammes, quatre mesures, quatre formes</h2>
   <div class="bd">
-    <figure><img src="figures/p3_exemples.png" alt="Quatre histogrammes de référence : consensus pour adopter, consensus de rejet tiède, dissensus à deux camps, dissensus uniforme ; leurs points dans le plan (t, d), et leur place sur le triangle avant et après redressement B"></figure>
+    <figure><img src="figures/p3_domaines.png" alt="Quatre histogrammes de référence placés dans le plan (t, d) de chaque mesure : Leik forme un triangle à encoches de un quart, Gini une cloche 4t(1−t) à arches de un quart, Tastle–Wierman une cloche d'entropie, van der Eijk un triangle à encoches de un huitième"></figure>
     <div class="three sm">
-      <div><b>Lire la hauteur.</b> ③ et ④ sont <b>To debate</b> à deux hauteurs : deux camps (d = 0,95), opinions éclatées (d = 0,60). <span class="b num">vérifié</span></div>
-      <div><b>Lire w<sub>A</sub> et w<sub>R</sub>.</b> ② a 10 % de « pour » mais w<sub>A</sub> = 0,23 avec B (0,10 avec A) : les poids comptent des crans, pas des votants. <span class="b num">vérifié</span></div>
-      <div><b>Lire la flèche.</b> Des votes sur deux niveaux voisins ne sont pas un débat : B les ramène vers la base. ① (65 % à 5, 25 % à 4) passe de w<sub>A</sub> = 0,74 à 0,99. <span class="b num">vérifié</span></div>
+      <div><b>Quatre formes.</b> Bord haut : 2·min(<span class="v">t</span>, 1−<span class="v">t</span>) pour Leik, 4<span class="v">t</span>(1−<span class="v">t</span>) pour Gini (Jensen), l’entropie H(<span class="v">t</span>) pour Tastle–Wierman (coût convexe : le pire est un partage entre 1 et 5). Bord bas de Leik et Gini : les mélanges de deux niveaux voisins. <span class="b dem">démontré</span></div>
+      <div><b>Lire la hauteur.</b> Écart entre ③ deux camps et ④ uniforme : 0,35 (Leik), 0,20 (Gini), 0,38 (Tastle–Wierman), 0,41 (van der Eijk). Van der Eijk sépare le mieux les camps de l’éparpillement, Gini le moins. <span class="b num">vérifié</span></div>
+      <div><b>Un écran par forme.</b> Le triangle de Leik se redresse en triangle de verdict (bloc 5). Van der Eijk a le même bord haut, avec des encoches de ⅛ : le redressement B s’adapte en remplaçant ¼ par ⅛. Les cloches de Gini et Tastle–Wierman demandent leur propre redressement.</div>
     </div>
-    <p class="xs mute"><b>Exemples choisis, pas tirés</b> : la fréquence de chaque cas dépend de la population de questions. Un tirage uniforme n’est pas neutre : P(un niveau ≥ 80 %) = 0,8 %.</p>
+    <p class="xs mute"><b>Exemples choisis, pas tirés.</b> Trait plein : borne démontrée. Pointillé : borne vérifiée sur les 135 751 histogrammes de la grille au pas de 1/40.</p>
   </div>
 </section>
 

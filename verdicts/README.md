@@ -40,7 +40,7 @@ Les neuf blocs du poster :
 
 1. **Le repère : position et dissensus** : `t = W₁(p, tous à 1)/4 = (moyenne − 1)/4` (la moyenne est la distance au rejet unanime, démontré), `d = ½ min_j W₁(p, tous à j)` (Leik par défaut, consensus le moins cher = médiane) et `d ≤ 2·min(t, 1 − t)` (`p1`).
 2. **Quatre mesures de dissensus, en option** : Leik (défaut), Gini, Tastle–Wierman, van der Eijk sur six distributions, et ce que chacune mesure, ce à quoi elle réagit, ce qu'elle cache (`p2`).
-3. **Quatre histogrammes, quatre places** : consensus pour adopter, rejet tiède, dissensus à deux camps, dissensus uniforme ; leurs points dans le plan (t, d), bords exacts sans densité, et leur place sur l'écran avant et après redressement B (`p3`).
+3. **Quatre histogrammes, quatre mesures, quatre formes** : le domaine (t, d) de chaque mesure (Leik triangle à encoches de ¼, Gini cloche 4t(1−t), Tastle–Wierman cloche d'entropie H(t), van der Eijk triangle à encoches de ⅛) avec les quatre histogrammes de référence ; bornes démontrées en trait plein, vérifiées sur la grille au pas de 1/40 en pointillé (`p3`).
 4. **Quelle mesure pour quoi** : raisons de choisir chaque mesure, ce qui les sépare (Gini ≥ Leik démontré), un τ par mesure.
 5. **Du triangle de Leik à l'écran** : les mêmes quatre histogrammes sur Leik brut, A (camps) et B (Leik redressé) (`p4`).
 6. **Règle de décision** : régions τ et δ, rail du consensus, un point Uncertain et son nuage a posteriori (SVG en ligne, `hero_svg.py`).
