@@ -8,6 +8,21 @@ Il est distinct du poster LaTeX « co-clustering » de la racine du dépôt (`po
 pas tranché ; le poster présente les deux avec leurs formules exactes et une recommandation à valider.
 Données synthétiques uniquement, aucune appartenance individuelle.
 
+## Orientation et palette
+
+Convention d'interface (décision du 3 décembre 2026) : **pyramide verticale**, To debate au sommet, To reject
+en bas à gauche, To adopt en bas à droite ; l'axe Likert (rail du consensus, de 1 à 5) est la base, à l'horizontale.
+
+| Rôle | Couleur |
+| --- | --- |
+| To debate | violet `#9B5DE5` (trait `#7F45CC`, texte `#6B3AB8`) |
+| To reject | orange `#D97858`, le même que « Pas du tout d'accord » (Likert 1) |
+| To adopt | bleu `#285786`, le même que « Tout à fait d'accord » (Likert 5) |
+| Mesures | variance gris, Gini turquoise `#2A8A9B`, Leik graphite `#2F3542` ; Uncertain gris neutre |
+
+Le violet est une nuance choisie ici (la marque n'en a pas) ; les trois teintes de verdict ne servent qu'aux verdicts.
+Les constantes vivent dans `scripts/geom.py` et dans le bloc CSS de `scripts/build_poster.py`.
+
 ## Contenu
 
 | Chemin | Rôle |

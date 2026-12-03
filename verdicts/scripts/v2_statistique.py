@@ -109,14 +109,14 @@ fig, axes = plt.subplots(1, 2, figsize=(15, 6.2), sharey=True)
 for ax, tn in zip(axes, TRANS):
     x = np.array(NS)
     ax.plot(x, [RES[(tn, n)]["err_plain"] for n in NS], "-o", color=G.INK, ms=9, label="sans Incertain")
-    ax.plot(x, [RES[(tn, n)]["dir05"]["err_shown"] for n in NS], "-o", color=G.DEBATE, ms=9,
+    ax.plot(x, [RES[(tn, n)]["dir05"]["err_shown"] for n in NS], "-o", color=G.GINI_C, ms=9,
             label="avec Incertain, Dirichlet α=½")
     ax.plot(x, [RES[(tn, n)]["boot"]["err_shown"] for n in NS], "--s", color=G.MUTED, ms=8,
             label="avec Incertain, bootstrap")
     for n in NS:
         u = 1 - RES[(tn, n)]["dir05"]["cov"]
         ax.annotate(f"{u:.0%}\nincertains", (n, RES[(tn, n)]["dir05"]["err_shown"]), textcoords="offset points",
-                    xytext=(0, -46), ha="center", fontsize=13, color=G.DEBATE)
+                    xytext=(0, -46), ha="center", fontsize=13, color="#1F6E7D")
     ax.set_xscale("log"); ax.set_xticks(x); ax.set_xticklabels([str(v) for v in x]); ax.minorticks_off()
     ax.set_xlabel("votants par proposition (n)")
     ax.set_title({"A": "A · camps pour / neutre / contre", "B": "B · Leik redressé"}[tn], loc="left")
@@ -129,7 +129,7 @@ G.save(fig, "fig5_erreur_vs_n")
 
 fig, axes = plt.subplots(1, 2, figsize=(14, 6.4), sharey=True)
 for ax, tn in zip(axes, TRANS):
-    for meth, col, lab, ls in (("dir05", G.DEBATE, "Dirichlet α=½", "-"), ("dir1", G.ADOPT, "Dirichlet α=1", "-"),
+    for meth, col, lab, ls in (("dir05", G.GINI_C, "Dirichlet α=½", "-"), ("dir1", G.ISO_D, "Dirichlet α=1", "-"),
                                ("boot", G.MUTED, "bootstrap", "--")):
         c, ok = CAL[(tn, 15)][meth]
         edges = np.linspace(0, 1, 11)

@@ -156,21 +156,22 @@ for sgn in (-1, 1):
     e_ = sgn * DELTA
     p0 = G.xy(G.w_of_td((1 + e_) / 2, 0)); p1 = G.xy(G.w_of_td((1 + e_) / 2, TAU))
     ax.plot([p0[0], p1[0]], [p0[1], p1[1]], color=G.INK, lw=2, ls=(0, (5, 3)))
-ax.annotate("w_debate = τ", G.xy(np.array([0, TAU, 1 - TAU])), xytext=(0, 14), textcoords="offset points",
-            color=G.DEBATE, fontsize=16, fontweight="semibold", ha="center")
-ax.annotate("|w_adopt − w_reject| < δ", G.xy(G.w_of_td(0.5 + DELTA / 2, TAU * .55)), xytext=(60, -150),
+ax.annotate("w_debate = τ", G.xy(np.array([0, TAU, 1 - TAU])), xytext=(12, 0), textcoords="offset points",
+            color=G.DEBATE_TXT, fontsize=16, fontweight="semibold", ha="left", va="center")
+ax.annotate("|w_adopt − w_reject| < δ", G.xy(G.w_of_td(0.5 + DELTA / 2, TAU * .55)), xytext=(240, 40),
             textcoords="offset points", fontsize=15, color=G.INK, arrowprops=dict(arrowstyle="-", color=G.MUTED))
-txt = {"To debate": (G.xy(np.array([.12, .73, .15])), G.DEBATE, f"{(1-TAU)**2:.0%} de l'aire"),
-       "To adopt": (G.xy(np.array([.1, .12, .78])), G.ADOPT, f"{(1-(1-TAU)**2-2*DELTA*TAU)/2:.0%}"),
-       "To reject": (G.xy(np.array([.72, .2, .08])), G.REJECT, f"{(1-(1-TAU)**2-2*DELTA*TAU)/2:.0%}"),
+txt = {"To debate": (G.xy(np.array([.24, .52, .24])), G.DEBATE_TXT, f"{(1-TAU)**2:.0%} de l'aire"),
+       "To adopt": (G.xy(np.array([.1, .12, .78])), G.ADOPT_TXT, f"{(1-(1-TAU)**2-2*DELTA*TAU)/2:.0%}"),
+       "To reject": (G.xy(np.array([.72, .2, .08])), G.REJECT_TXT, f"{(1-(1-TAU)**2-2*DELTA*TAU)/2:.0%}"),
        "Indifferent": (G.xy(G.w_of_td(.5, TAU * .35)), "#5E5858", f"{2*DELTA*TAU:.0%}")}
 for k, (pt, col, sub) in txt.items():
     if k != "Indifferent":
         ax.text(pt[0], pt[1], f"{sub}", ha="center", va="center", fontsize=15, color=col, fontweight="semibold")
 ax.text(*G.xy(G.w_of_td(.5, TAU * .28)), f"Indiff.\n{2*DELTA*TAU:.0%}", ha="center", va="center", fontsize=13, color="#4A4545")
 ax.set_title(f"Régions de décision · τ = {TAU}, δ = {DELTA}", loc="left")
-ax.text(-.06, -.12, "Sous A : débat ⇔ camp minoritaire ≥ τ/2 = 20 % ;\nindifférent ⇒ neutres > 1 − τ − δ = 45 %.",
+ax.text(-.1, -.3, "Sous A : débat ⇔ camp minoritaire ≥ τ/2 = 20 % ;\nindifférent ⇒ neutres > 1 − τ − δ = 45 %.",
         fontsize=14, color=G.MUTED, va="top")
+ax.set_ylim(-.46, G.H + .17)
 G.save(fig, "fig6_regions_decision")
 
 fig, axes = plt.subplots(1, 3, figsize=(21, 6.4), gridspec_kw=dict(width_ratios=[1.25, 1, 1.1]))
@@ -205,7 +206,7 @@ bb = np.array(s["blurByN"])
 ax.scatter(ns, blur, s=50, color=G.MUTED, alpha=.6, label="flou de chaque proposition")
 ax.plot(bb[:, 0], bb[:, 1], "-o", color=G.INK, ms=9, label="médiane par palier n")
 ax.axhline(s["delta"], color=G.INDIFF, lw=2.5, ls="--"); ax.text(420, s["delta"] + .006, "δ", fontsize=16)
-ax.axvline(s["minN"], color=G.DEBATE, lw=2.5); ax.text(s["minN"] * 1.06, .035, f"minimum = {s['minN']} votes", color=G.DEBATE, fontsize=14)
+ax.axvline(s["minN"], color=G.GINI_C, lw=2.5); ax.text(s["minN"] * 1.06, .035, f"minimum = {s['minN']} votes", color="#1F6E7D", fontsize=14)
 ax.set_xscale("log"); ax.set_xticks([15, 40, 100, 400]); ax.set_xticklabels(["15", "40", "100", "400"]); ax.minorticks_off()
 ax.set_xlabel("votes par proposition"); ax.set_ylabel("flou = 2·√λmax (écran)")
 ax.set_title("3 · minimum de votes", loc="left"); ax.legend(frameon=False, fontsize=13, loc="upper right")

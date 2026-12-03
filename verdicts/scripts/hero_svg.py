@@ -3,12 +3,12 @@ point Uncertain avec son nuage a posteriori. Projection A (camps) pour les exemp
 import math
 import random
 
-L = 880
+L = 770                                  # côté du triangle (pyramide : To debate au sommet)
 H = L * math.sqrt(3) / 2
-OX, OY = 150, 168
-D = (OX, OY)
-A = (OX + L, OY)
-R = (OX + L / 2, OY + H)
+OX, OY = 330, 193                        # coin bas gauche = To reject ; base y = OY + H
+D = (OX + L / 2, OY)
+R = (OX, OY + H)
+A = (OX + L, OY + H)
 TAU, DL = 0.40, 0.15
 
 
@@ -51,44 +51,41 @@ def build():
     for s in (-1, 1):
         a, b = Pe(TAU, s * DL), Pe(0, s * DL)
         o.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="var(--mute)" stroke-width="4" stroke-dasharray="12 9"/>')
-    # rail
-    nx, ny, off = 0.866, 0.5, 34
-    r0 = (R[0] + nx * off, R[1] + ny * off)
-    a0 = (A[0] + nx * off, A[1] + ny * off)
+    # rail des consensus = axe Likert, sous la base, de gauche (1) à droite (5)
+    off = 34
+    r0 = (R[0], R[1] + off)
+    a0 = (A[0], A[1] + off)
     o.append(f'<line x1="{r0[0]:.1f}" y1="{r0[1]:.1f}" x2="{a0[0]:.1f}" y2="{a0[1]:.1f}" stroke="url(#rail)" stroke-width="20" stroke-linecap="round"/>')
     for i in range(5):
         f = i / 4
         x = r0[0] + (a0[0] - r0[0]) * f
-        y = r0[1] + (a0[1] - r0[1]) * f
+        y = r0[1]
         o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="13" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>')
-        o.append(f'<text x="{x + nx * 40:.1f}" y="{y + ny * 40 + 11:.1f}" class="tl">{i + 1}</text>')
-    mx, my = (r0[0] + a0[0]) / 2 + nx * 96, (r0[1] + a0[1]) / 2 + ny * 96
-    ang = math.degrees(math.atan2(a0[1] - r0[1], a0[0] - r0[0]))
-    o.append(f'<text transform="translate({mx:.1f},{my:.1f}) rotate({ang:.1f})" text-anchor="middle" class="tc">rail du consensus</text>')
+        o.append(f'<text x="{x:.1f}" y="{y + 52:.1f}" text-anchor="middle" class="tl">{i + 1}</text>')
+    o.append(f'<text x="{(r0[0] + a0[0]) / 2:.1f}" y="{r0[1] + 100:.1f}" text-anchor="middle" class="tc">rail du consensus : axe Likert, 1 « pas du tout d’accord » … 5 « tout à fait d’accord »</text>')
 
     def lab(p, txt, sub, cls="trg"):
         o.append(f'<text x="{p[0]:.1f}" y="{p[1]:.1f}" text-anchor="middle" class="{cls}">{txt}</text>')
         if sub:
             o.append(f'<text x="{p[0]:.1f}" y="{p[1] + 36:.1f}" text-anchor="middle" class="ts">{sub}</text>')
 
-    lab(Pe(0.58, -0.22), "w<tspan baseline-shift=\"sub\" font-size=\"70%\">D</tspan> ≥ τ", "aire 36 %")
-    lab(Pe(0.2, 0.42), "e ≥ δ", "aire 26 %")
-    lab(Pe(0.26, -0.37), "e ≤ −δ", "aire 26 %")
-    bp = Pe(0.19, 0)
-    o.append(f'<text x="{bp[0]:.1f}" y="{bp[1] + 11:.1f}" text-anchor="middle" class="ts">|e| &lt; δ</text>')
+    lab(Pe(0.56, -0.08), "w<tspan baseline-shift=\"sub\" font-size=\"70%\">D</tspan> ≥ τ", "aire 36 %")
+    lab(Pe(0.09, 0.44), "e ≥ δ", "aire 26 %")
+    lab(Pe(0.09, -0.44), "e ≤ −δ", "aire 26 %")
+    bp = Pe(0.14, 0)
+    o.append(f'<text x="{bp[0]:.1f}" y="{bp[1] - 16:.1f}" text-anchor="middle" class="ts">|e| &lt; δ</text>')
+    o.append(f'<text x="{bp[0]:.1f}" y="{bp[1] + 18:.1f}" text-anchor="middle" class="tx">δ = 0,15</text>')
     tl = Pe(TAU, -(1 - TAU))
     o.append(f'<text x="{tl[0] - 20:.1f}" y="{tl[1] + 12:.1f}" text-anchor="end" class="tdeb">τ = 0,40</text>')
-    dl_ = Pe(0.0, -DL)
-    o.append(f'<text x="{dl_[0] - 22:.1f}" y="{dl_[1] + 12:.1f}" text-anchor="end" class="tx">δ = 0,15</text>')
 
     # sommets (noms de l'interface)
-    o.append(f'<text x="{D[0] - 10:.1f}" y="{D[1] - 62:.1f}" class="tk" style="fill:var(--debate-fg)">To debate</text>')
-    o.append(f'<text x="{D[0] - 10:.1f}" y="{D[1] - 24:.1f}" class="ts">camp minoritaire ≥ τ/2</text>')
-    o.append(f'<text x="{A[0] + 10:.1f}" y="{A[1] - 62:.1f}" text-anchor="end" class="tk" style="fill:var(--adopt-fg)">To adopt</text>')
-    o.append(f'<text x="{A[0] + 10:.1f}" y="{A[1] - 24:.1f}" text-anchor="end" class="ts">consensus pour</text>')
-    o.append(f'<text x="{R[0] - 60:.1f}" y="{R[1] + 40:.1f}" text-anchor="end" class="tk" style="fill:var(--reject-fg)">To reject</text>')
-    o.append(f'<text x="{R[0] - 60:.1f}" y="{R[1] + 76:.1f}" text-anchor="end" class="ts">consensus contre :</text>')
-    o.append(f'<text x="{R[0] - 60:.1f}" y="{R[1] + 108:.1f}" text-anchor="end" class="ts">rejeter est un accord</text>')
+    o.append(f'<text x="{D[0]:.1f}" y="{D[1] - 70:.1f}" text-anchor="middle" class="tk" style="fill:var(--debate-fg)">To debate</text>')
+    o.append(f'<text x="{D[0]:.1f}" y="{D[1] - 30:.1f}" text-anchor="middle" class="ts">camp minoritaire ≥ τ/2</text>')
+    o.append(f'<text x="{A[0] + 30:.1f}" y="{A[1] - 20:.1f}" class="tk" style="fill:var(--adopt-fg)">To adopt</text>')
+    o.append(f'<text x="{A[0] + 30:.1f}" y="{A[1] + 16:.1f}" class="ts">consensus pour</text>')
+    o.append(f'<text x="{R[0] - 30:.1f}" y="{R[1] - 20:.1f}" text-anchor="end" class="tk" style="fill:var(--reject-fg)">To reject</text>')
+    o.append(f'<text x="{R[0] - 30:.1f}" y="{R[1] + 16:.1f}" text-anchor="end" class="ts">consensus contre :</text>')
+    o.append(f'<text x="{R[0] - 30:.1f}" y="{R[1] + 48:.1f}" text-anchor="end" class="ts">rejeter est un accord</text>')
 
     # exemples (projection A)
     ex = [((.05, .05, .1, .4, .4), "adopt"), ((.05, .1, .7, .1, .05), "mute"), ((.3, .2, .1, .2, .2), "debate"),
@@ -107,8 +104,8 @@ def build():
         x, y = P(*a_map([v / s for v in g]))
         o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="var(--unsure)" opacity=".8"/>')
     o.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="16" fill="var(--card)" stroke="var(--unsure)" stroke-width="6" stroke-dasharray="7 5"/>')
-    ux, uy = 600, 44
-    o.append(f'<line x1="{cx - 6:.1f}" y1="{cy - 18:.1f}" x2="{ux + 70:.1f}" y2="{uy + 40:.1f}" stroke="var(--mute)" stroke-width="3"/>')
+    ux, uy = 1235, 330
+    o.append(f'<line x1="{cx + 14:.1f}" y1="{cy - 14:.1f}" x2="{ux - 40:.1f}" y2="{uy + 50:.1f}" stroke="var(--mute)" stroke-width="3"/>')
     o.append(f'<text x="{ux:.1f}" y="{uy:.1f}" text-anchor="middle" class="tu">Uncertain</text>')
     o.append(f'<text x="{ux:.1f}" y="{uy + 32:.1f}" text-anchor="middle" class="ts">n = 15 : certitude 67 %</text>')
     o.append("</svg>")

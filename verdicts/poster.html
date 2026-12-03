@@ -11,12 +11,13 @@
 --page:light-dark(#DCDCD8,#0B0B0B);--paper:light-dark(#EFEFED,#161616);--card:light-dark(#FFFFFF,#202020);--soft:light-dark(#F3F3F1,#2A2A2A);
 --ink:light-dark(#171717,#ECECEA);--ink2:light-dark(#3A3A3A,#C9C9C6);--mute:light-dark(#5F5F5F,#A3A3A0);--hair:light-dark(#D4D4D1,#3A3A3A);
 --carbon:#171717;--onc:#FFFFFF;--hbar:light-dark(#171717,#333331);
---debate:#FD5074;--debate-fg:light-dark(#992F45,#FE90A6);
---adopt:#589874;--adopt-fg:light-dark(#3C6A4C,#74D69F);
---reject:#D97858;--reject-fg:light-dark(#861D14,#F0A58C);
---indiff:light-dark(#E3DEDE,#4A4444);--unsure:light-dark(#7C6F8E,#B7A9CC);
+--debate:#9B5DE5;--debate-fg:light-dark(#6B3AB8,#C4A3F5);
+--adopt:light-dark(#285786,#4794DF);--adopt-fg:light-dark(#285786,#7FB0EA);
+--reject:#D97858;--reject-fg:light-dark(#A9482C,#F0A58C);
+--indiff:light-dark(#E3DEDE,#4A4444);--unsure:light-dark(#5E6674,#A9B0BD);
+--okc:light-dark(#3F7A58,#74D69F);--koc:light-dark(#C23B6E,#F08AAE);
 --lk1:#D97858;--lk2:#FFA67C;--lk3:light-dark(#E3DEDE,#8A8282);--lk4:#4794DF;--lk5:light-dark(#285786,#4A6EC0);
---b-dem:light-dark(#171717,#ECECEA);--b-num:light-dark(#285786,#7FB0EA);--b-cho:light-dark(#7A5A00,#E0B850);--b-hyp:light-dark(#B4532A,#F08A5D);
+--b-dem:light-dark(#171717,#ECECEA);--b-num:light-dark(#1F6E7D,#6FC3D2);--b-cho:light-dark(#7A5A00,#E0B850);--b-hyp:light-dark(#3A3A3A,#C9C9C6);
 --code:light-dark(#F3F3F1,#1A1A1A);--figbg:#fff}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -39,11 +40,11 @@ body{background:var(--page);color:var(--ink);font:16px/1.5 Inter,"Inter Display"
 .tband .sub b{color:#fff;font-weight:600}
 .tmeta{text-align:right;font-size:32px;line-height:1.35;color:#D8D8D6}
 .tmeta b{color:#fff;font-size:40px}
-.draft{display:inline-block;margin-top:10px;padding:4px 16px;border:3px dashed #F08A5D;color:#F6B08F;border-radius:8px;font-weight:700;font-size:28px}
+.draft{display:inline-block;margin-top:10px;padding:4px 16px;border:3px dashed #C4A3F5;color:#DCC8FA;border-radius:8px;font-weight:700;font-size:28px}
 .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;min-height:0}
 .blk{background:var(--card);display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .blk>h2{margin:0;background:var(--hbar);color:var(--onc);font-size:44px;line-height:1.1;font-weight:700;letter-spacing:-.01em;padding:14px 28px;display:flex;align-items:baseline;gap:16px;flex:none}
-.blk>h2 .n{font-weight:800;color:#F08A5D}
+.blk>h2 .n{font-weight:800;color:#C4A3F5}
 .bd{padding:18px 26px 20px;display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
 .bd>*{margin:0}
 .s2{grid-column:span 2}.s3{grid-column:span 3}
@@ -70,7 +71,6 @@ sub,sup{font-size:.66em;line-height:0}
 .b.cho{border:2.5px solid var(--b-cho);color:var(--b-cho);padding:3px 8px 2px}
 .b.hyp{border:2.5px dashed var(--b-hyp);color:var(--b-hyp);padding:3px 8px 2px}
 .b.pro{border:2.5px solid var(--mute);color:var(--mute);padding:3px 8px 2px}
-.b.ex{background:var(--adopt);color:#fff}
 figure{margin:0;background:var(--figbg);border:1px solid var(--hair);flex:none}
 figure img{display:block;width:100%;height:auto}
 .hero svg{width:100%;height:auto;display:block;background:var(--card)}
@@ -88,10 +88,10 @@ ol.prior li::before{content:counter(p);font:800 40px/1 Inter,sans-serif;backgrou
 ol.prior li b{display:block;font-size:37px;line-height:1.2}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .card{border:3px solid var(--hair);padding:12px 20px;background:var(--card)}
-.card.A{border-top:12px solid var(--ink)}.card.B{border-top:12px solid var(--lk4)}
+.card.A{border-top:12px solid var(--ink)}.card.B{border-top:12px solid var(--mute)}
 .card h3{margin:0 0 6px;font-size:38px;line-height:1.15}
 .card .f{font-family:"STIX Two Text","Cambria Math",serif;font-size:36px;line-height:1.25}
-.ok{color:var(--adopt-fg);font-weight:700}.ko{color:var(--reject-fg);font-weight:700}
+.ok,.ko{font-weight:700}.ok::before,.ko::before{font-weight:800;margin-right:.25em}.ok::before{content:"✓";color:var(--okc)}.ko::before{content:"✗";color:var(--koc)}
 .reco{border:5px solid var(--b-cho);background:color-mix(in srgb,var(--b-cho) 8%,var(--card));padding:10px 22px}
 .reco b{color:var(--b-cho)}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
@@ -197,7 +197,7 @@ ol.prior li b{display:block;font-size:37px;line-height:1.2}
       <thead><tr><th>Mesure</th><th>a priori qualitatif</th><th>à l’écran</th></tr></thead>
       <tbody>
         <tr><td><b>Variance</b></td><td>niveaux équidistants, écart au carré</td><td>cloche centrée</td></tr>
-        <tr><td><b>Gini</b></td><td>minorités gonflées (quadratique)</td><td>cloche haute : 96 % en Débattre</td></tr>
+        <tr><td><b>Gini</b></td><td>minorités gonflées (quadratique)</td><td>cloche haute : 95 % en Débattre</td></tr>
         <tr class="sel"><td><b>Leik</b></td><td>coût linéaire, ancré sur la médiane</td><td>triangle à 4 encoches : 75 %</td></tr>
       </tbody>
     </table>
@@ -230,100 +230,100 @@ ol.prior li b{display:block;font-size:37px;line-height:1.2}
   <h2><span class="n">6</span> Le triangle et sa règle de décision</h2>
   <div class="bd" style="padding:6px 8px 12px;gap:10px">
     <svg viewBox="0 0 1431 1050" role="img" aria-label="Triangle des verdicts : régions To debate, To adopt, To reject, bande indifférente, rail de consensus et un point Uncertain" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="rail" gradientUnits="userSpaceOnUse" x1="590.0" y1="930.1" x2="1030.0" y2="168.0"><stop offset="0" stop-color="var(--lk1)"/><stop offset="0.2" stop-color="var(--lk1)"/><stop offset="0.2" stop-color="var(--lk2)"/><stop offset="0.4" stop-color="var(--lk2)"/><stop offset="0.4" stop-color="var(--lk3)"/><stop offset="0.6" stop-color="var(--lk3)"/><stop offset="0.6" stop-color="var(--lk4)"/><stop offset="0.8" stop-color="var(--lk4)"/><stop offset="0.8" stop-color="var(--lk5)"/><stop offset="1" stop-color="var(--lk5)"/></linearGradient></defs>
-<polygon points="150.0,168.0 414.0,625.3 678.0,168.0" fill="var(--debate)" fill-opacity=".14"/>
-<polygon points="579.0,339.5 678.0,168.0 1030.0,168.0 843.0,491.9" fill="var(--adopt)" fill-opacity=".18"/>
-<polygon points="513.0,453.8 414.0,625.3 590.0,930.1 777.0,606.2" fill="var(--reject)" fill-opacity=".17"/>
-<polygon points="513.0,453.8 579.0,339.5 843.0,491.9 777.0,606.2" fill="var(--indiff)" fill-opacity=".75"/>
-<polygon points="150.0,168.0 1030.0,168.0 590.0,930.1" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
-<line x1="414.0" y1="625.3" x2="678.0" y2="168.0" stroke="var(--debate-fg)" stroke-width="5" stroke-dasharray="16 9"/>
-<line x1="513.0" y1="453.8" x2="777.0" y2="606.2" stroke="var(--mute)" stroke-width="4" stroke-dasharray="12 9"/>
-<line x1="579.0" y1="339.5" x2="843.0" y2="491.9" stroke="var(--mute)" stroke-width="4" stroke-dasharray="12 9"/>
-<line x1="619.4" y1="947.1" x2="1059.4" y2="185.0" stroke="url(#rail)" stroke-width="20" stroke-linecap="round"/>
-<circle cx="619.4" cy="947.1" r="13" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
-<text x="654.1" y="978.1" class="tl">1</text>
-<circle cx="729.4" cy="756.6" r="13" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
-<text x="764.1" y="787.6" class="tl">2</text>
-<circle cx="839.4" cy="566.1" r="13" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
-<text x="874.1" y="597.1" class="tl">3</text>
-<circle cx="949.4" cy="375.5" r="13" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
-<text x="984.1" y="406.5" class="tl">4</text>
-<circle cx="1059.4" cy="185.0" r="13" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
-<text x="1094.1" y="216.0" class="tl">5</text>
-<text transform="translate(922.6,614.1) rotate(-60.0)" text-anchor="middle" class="tc">rail du consensus</text>
-<text x="378.8" y="411.9" text-anchor="middle" class="trg">w<tspan baseline-shift="sub" font-size="70%">D</tspan> ≥ τ</text>
-<text x="378.8" y="447.9" text-anchor="middle" class="ts">aire 36 %</text>
-<text x="770.4" y="312.8" text-anchor="middle" class="trg">e ≥ δ</text>
-<text x="770.4" y="348.8" text-anchor="middle" class="ts">aire 26 %</text>
-<text x="557.0" y="591.0" text-anchor="middle" class="trg">e ≤ −δ</text>
-<text x="557.0" y="627.0" text-anchor="middle" class="ts">aire 26 %</text>
-<text x="684.6" y="487.7" text-anchor="middle" class="ts">|e| &lt; δ</text>
-<text x="394.0" y="637.3" text-anchor="end" class="tdeb">τ = 0,40</text>
-<text x="755.0" y="618.2" text-anchor="end" class="tx">δ = 0,15</text>
-<text x="140.0" y="106.0" class="tk" style="fill:var(--debate-fg)">To debate</text>
-<text x="140.0" y="144.0" class="ts">camp minoritaire ≥ τ/2</text>
-<text x="1040.0" y="106.0" text-anchor="end" class="tk" style="fill:var(--adopt-fg)">To adopt</text>
-<text x="1040.0" y="144.0" text-anchor="end" class="ts">consensus pour</text>
-<text x="530.0" y="970.1" text-anchor="end" class="tk" style="fill:var(--reject-fg)">To reject</text>
-<text x="530.0" y="1006.1" text-anchor="end" class="ts">consensus contre :</text>
-<text x="530.0" y="1038.1" text-anchor="end" class="ts">rejeter est un accord</text>
-<circle cx="832.0" cy="206.1" r="16" fill="var(--card)" stroke="var(--adopt)" stroke-width="9"/>
-<circle cx="612.0" cy="434.7" r="16" fill="var(--card)" stroke="var(--mute)" stroke-width="9"/>
-<circle cx="260.0" cy="282.3" r="16" fill="var(--card)" stroke="var(--debate)" stroke-width="9"/>
-<circle cx="524.0" cy="739.6" r="16" fill="var(--card)" stroke="var(--reject)" stroke-width="9"/>
-<circle cx="282.0" cy="244.2" r="16" fill="var(--card)" stroke="var(--debate)" stroke-width="9"/>
-<circle cx="711.0" cy="263.3" r="16" fill="var(--card)" stroke="var(--adopt)" stroke-width="9"/>
-<circle cx="535.0" cy="720.5" r="16" fill="var(--card)" stroke="var(--reject)" stroke-width="9"/>
-<circle cx="915.7" cy="208.6" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="404.8" cy="258.0" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="870.7" cy="270.5" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="793.0" cy="224.2" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="917.8" cy="282.2" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="889.5" cy="253.0" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="934.6" cy="211.7" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="694.0" cy="203.0" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="732.7" cy="216.2" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="329.1" cy="301.9" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="838.2" cy="233.4" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="858.3" cy="242.9" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="670.5" cy="211.2" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="797.0" cy="257.7" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="529.7" cy="269.9" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="736.3" cy="246.1" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="370.7" cy="249.9" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="654.8" cy="244.9" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="698.7" cy="256.1" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="525.9" cy="196.9" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="726.5" cy="228.1" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="810.7" cy="224.0" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="843.3" cy="238.7" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="893.5" cy="242.3" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="555.7" cy="206.1" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="560.3" cy="179.8" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="696.0" cy="202.6" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="801.2" cy="267.4" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="675.7" cy="219.3" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="669.3" cy="272.5" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="606.9" cy="215.5" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="746.9" cy="229.1" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="259.1" cy="211.2" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="803.8" cy="351.4" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="311.0" cy="219.6" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="481.7" cy="282.7" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="841.9" cy="219.5" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="889.0" cy="246.9" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="857.0" cy="225.2" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="794.9" cy="196.0" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="870.4" cy="209.5" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="470.8" cy="233.0" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="782.6" cy="298.4" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="708.6" cy="246.7" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="551.1" cy="261.3" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="655.7" cy="227.1" r="5.5" fill="var(--unsure)" opacity=".8"/>
-<circle cx="751.3" cy="244.2" r="16" fill="var(--card)" stroke="var(--unsure)" stroke-width="6" stroke-dasharray="7 5"/>
-<line x1="745.3" y1="226.2" x2="670.0" y2="84.0" stroke="var(--mute)" stroke-width="3"/>
-<text x="600.0" y="44.0" text-anchor="middle" class="tu">Uncertain</text>
-<text x="600.0" y="76.0" text-anchor="middle" class="ts">n = 15 : certitude 67 %</text>
+<defs><linearGradient id="rail" gradientUnits="userSpaceOnUse" x1="330.0" y1="859.8" x2="1100.0" y2="859.8"><stop offset="0" stop-color="var(--lk1)"/><stop offset="0.2" stop-color="var(--lk1)"/><stop offset="0.2" stop-color="var(--lk2)"/><stop offset="0.4" stop-color="var(--lk2)"/><stop offset="0.4" stop-color="var(--lk3)"/><stop offset="0.6" stop-color="var(--lk3)"/><stop offset="0.6" stop-color="var(--lk4)"/><stop offset="0.8" stop-color="var(--lk4)"/><stop offset="0.8" stop-color="var(--lk5)"/><stop offset="1" stop-color="var(--lk5)"/></linearGradient></defs>
+<polygon points="715.0,193.0 484.0,593.1 946.0,593.1" fill="var(--debate)" fill-opacity=".14"/>
+<polygon points="772.8,593.1 946.0,593.1 1100.0,859.8 772.8,859.8" fill="var(--adopt)" fill-opacity=".18"/>
+<polygon points="657.2,593.1 484.0,593.1 330.0,859.8 657.2,859.8" fill="var(--reject)" fill-opacity=".17"/>
+<polygon points="657.2,593.1 772.8,593.1 772.8,859.8 657.2,859.8" fill="var(--indiff)" fill-opacity=".75"/>
+<polygon points="715.0,193.0 1100.0,859.8 330.0,859.8" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+<line x1="484.0" y1="593.1" x2="946.0" y2="593.1" stroke="var(--debate-fg)" stroke-width="5" stroke-dasharray="16 9"/>
+<line x1="657.2" y1="593.1" x2="657.2" y2="859.8" stroke="var(--mute)" stroke-width="4" stroke-dasharray="12 9"/>
+<line x1="772.8" y1="593.1" x2="772.8" y2="859.8" stroke="var(--mute)" stroke-width="4" stroke-dasharray="12 9"/>
+<line x1="330.0" y1="893.8" x2="1100.0" y2="893.8" stroke="url(#rail)" stroke-width="20" stroke-linecap="round"/>
+<circle cx="330.0" cy="893.8" r="13" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
+<text x="330.0" y="945.8" text-anchor="middle" class="tl">1</text>
+<circle cx="522.5" cy="893.8" r="13" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
+<text x="522.5" y="945.8" text-anchor="middle" class="tl">2</text>
+<circle cx="715.0" cy="893.8" r="13" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
+<text x="715.0" y="945.8" text-anchor="middle" class="tl">3</text>
+<circle cx="907.5" cy="893.8" r="13" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
+<text x="907.5" y="945.8" text-anchor="middle" class="tl">4</text>
+<circle cx="1100.0" cy="893.8" r="13" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
+<text x="1100.0" y="945.8" text-anchor="middle" class="tl">5</text>
+<text x="715.0" y="993.8" text-anchor="middle" class="tc">rail du consensus : axe Likert, 1 « pas du tout d’accord » … 5 « tout à fait d’accord »</text>
+<text x="684.2" y="486.4" text-anchor="middle" class="trg">w<tspan baseline-shift="sub" font-size="70%">D</tspan> ≥ τ</text>
+<text x="684.2" y="522.4" text-anchor="middle" class="ts">aire 36 %</text>
+<text x="884.4" y="799.8" text-anchor="middle" class="trg">e ≥ δ</text>
+<text x="884.4" y="835.8" text-anchor="middle" class="ts">aire 26 %</text>
+<text x="545.6" y="799.8" text-anchor="middle" class="trg">e ≤ −δ</text>
+<text x="545.6" y="835.8" text-anchor="middle" class="ts">aire 26 %</text>
+<text x="715.0" y="750.5" text-anchor="middle" class="ts">|e| &lt; δ</text>
+<text x="715.0" y="784.5" text-anchor="middle" class="tx">δ = 0,15</text>
+<text x="464.0" y="605.1" text-anchor="end" class="tdeb">τ = 0,40</text>
+<text x="715.0" y="123.0" text-anchor="middle" class="tk" style="fill:var(--debate-fg)">To debate</text>
+<text x="715.0" y="163.0" text-anchor="middle" class="ts">camp minoritaire ≥ τ/2</text>
+<text x="1130.0" y="839.8" class="tk" style="fill:var(--adopt-fg)">To adopt</text>
+<text x="1130.0" y="875.8" class="ts">consensus pour</text>
+<text x="300.0" y="839.8" text-anchor="end" class="tk" style="fill:var(--reject-fg)">To reject</text>
+<text x="300.0" y="875.8" text-anchor="end" class="ts">consensus contre :</text>
+<text x="300.0" y="907.8" text-anchor="end" class="ts">rejeter est un accord</text>
+<circle cx="984.5" cy="726.5" r="16" fill="var(--card)" stroke="var(--adopt)" stroke-width="9"/>
+<circle cx="715.0" cy="659.8" r="16" fill="var(--card)" stroke="var(--mute)" stroke-width="9"/>
+<circle cx="676.5" cy="326.4" r="16" fill="var(--card)" stroke="var(--debate)" stroke-width="9"/>
+<circle cx="445.5" cy="726.5" r="16" fill="var(--card)" stroke="var(--reject)" stroke-width="9"/>
+<circle cx="715.0" cy="326.4" r="16" fill="var(--card)" stroke="var(--debate)" stroke-width="9"/>
+<circle cx="888.3" cy="659.8" r="16" fill="var(--card)" stroke="var(--adopt)" stroke-width="9"/>
+<circle cx="464.8" cy="726.5" r="16" fill="var(--card)" stroke="var(--reject)" stroke-width="9"/>
+<circle cx="1019.2" cy="791.0" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="758.2" cy="425.5" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="952.7" cy="784.0" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="953.7" cy="704.8" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="964.3" cy="824.8" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="974.1" cy="790.6" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="1025.2" cy="806.7" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="926.5" cy="620.6" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="933.4" cy="655.7" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="691.9" cy="387.3" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="966.5" cy="743.1" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="968.1" cy="762.5" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="910.0" cy="606.3" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="930.1" cy="722.5" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="803.9" cy="525.4" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="912.3" cy="671.4" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="749.5" cy="396.1" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="877.6" cy="609.2" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="888.3" cy="647.3" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="857.6" cy="490.5" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="921.6" cy="656.2" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="961.6" cy="718.2" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="964.8" cy="749.3" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="984.0" cy="788.9" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="863.6" cy="517.1" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="885.5" cy="509.1" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="927.7" cy="621.8" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="924.6" cy="729.9" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="906.1" cy="613.8" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="863.0" cy="632.2" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="878.9" cy="560.0" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="929.8" cy="672.0" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="730.0" cy="294.6" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="862.1" cy="768.7" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="746.3" cy="337.6" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="773.2" cy="494.5" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="978.7" cy="739.8" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="978.5" cy="787.5" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="981.0" cy="753.8" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="975.9" cy="693.9" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="998.7" cy="757.0" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="806.1" cy="464.5" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="892.9" cy="729.4" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="899.7" cy="650.7" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="819.8" cy="537.8" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="891.4" cy="602.1" r="5.5" fill="var(--unsure)" opacity=".8"/>
+<circle cx="920.3" cy="682.0" r="16" fill="var(--card)" stroke="var(--unsure)" stroke-width="6" stroke-dasharray="7 5"/>
+<line x1="934.3" y1="668.0" x2="1195.0" y2="380.0" stroke="var(--mute)" stroke-width="3"/>
+<text x="1235.0" y="330.0" text-anchor="middle" class="tu">Uncertain</text>
+<text x="1235.0" y="362.0" text-anchor="middle" class="ts">n = 15 : certitude 67 %</text>
 </svg>
     <div class="pseudo rule"><span class="k">si</span>    w<sub>D</sub> ≥ τ     → <b>To debate</b>
 <span class="k">sinon si</span> |e| &lt; δ     → indifférent
