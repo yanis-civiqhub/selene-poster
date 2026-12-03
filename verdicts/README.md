@@ -18,7 +18,7 @@ en bas à gauche, To adopt en bas à droite ; l'axe Likert (rail du consensus, d
 | To debate | violet `#9B5DE5` (trait `#7F45CC`, texte `#6B3AB8`) |
 | To reject | orange `#D97858`, le même que « Pas du tout d'accord » (Likert 1) |
 | To adopt | bleu `#285786`, le même que « Tout à fait d'accord » (Likert 5) |
-| Mesures | variance gris, Gini turquoise `#2A8A9B`, Leik graphite `#2F3542` ; Uncertain gris neutre |
+| Mesures | Leik graphite `#2F3542` ; Uncertain gris neutre |
 
 Le violet est une nuance choisie ici (la marque n'en a pas) ; les trois teintes de verdict ne servent qu'aux verdicts.
 Les constantes vivent dans `scripts/geom.py` et dans le bloc CSS de `scripts/build_poster.py`.
@@ -38,11 +38,11 @@ Les constantes vivent dans `scripts/geom.py` et dans le bloc CSS de `scripts/bui
 
 Les neuf blocs du poster :
 
-1. **Transport ordinal** : `W₁(p, q) = Σ |F_c(p) − F_c(q)|` et Leik comme distance à l'unanimité (`p1`).
-2. **Leik ou Gini** : une recette, deux courbes φ (`p2`).
-3. **Quatre histogrammes, quatre places** : consensus pour adopter, rejet tiède, dissensus à deux camps, dissensus uniforme ; leurs points Leik et Gini dans le plan (t, d), bords exacts sans densité, et leur place sur l'écran avant et après redressement B (`p3`).
-4. **A priori qualitatif de Leik** : quatre hypothèses et comparaison avec variance et Gini.
-5. **Du triangle de Leik à l'écran** : les mêmes quatre histogrammes sur Gini par seuils, Leik brut, A (camps) et B (Leik redressé) (`p4`).
+1. **Le repère : position et dissensus** : `t = W₁(p, tous à 1)/4 = (moyenne − 1)/4` (la moyenne est la distance au rejet unanime, démontré), `d = ½ min_j W₁(p, tous à j)` (Leik, consensus le moins cher = médiane) et `d ≤ 2·min(t, 1 − t)` (`p1`).
+2. **Chaque seuil, un vote binaire** : débat 2·min(F, 1 − F), consensus net |1 − 2F| ; leur moyenne sur les 4 seuils donne (w_R, w_D, w_A) (`p2`).
+3. **Quatre histogrammes, quatre places** : consensus pour adopter, rejet tiède, dissensus à deux camps, dissensus uniforme ; leurs points dans le plan (t, d), bords exacts sans densité, et leur place sur l'écran avant et après redressement B (`p3`).
+4. **A priori qualitatif de Leik** : quatre hypothèses.
+5. **Du triangle de Leik à l'écran** : les mêmes quatre histogrammes sur Leik brut, A (camps) et B (Leik redressé) (`p4`).
 6. **Règle de décision** : régions τ et δ, rail du consensus, un point Uncertain et son nuage a posteriori (SVG en ligne, `hero_svg.py`).
 7. **Auto-configuration** de τ, δ, du minimum de votes et de la certitude, et sa limite d'instabilité (`p6`).
 8. **Fréquentiste ou bayésien** : nuages a posteriori, certitude, erreur selon n (`p5`).
@@ -67,8 +67,9 @@ fonds imprimés, marges nulles. La feuille de style d'impression met le poster �
 Les blocs 3 à 5 ne montrent plus de densités ni de pourcentages calculés sur un tirage uniforme des histogrammes
 (Dirichlet(1)). Ce tirage n'est pas une référence neutre : il ne produit presque jamais de consensus
 (P(un niveau ≥ 80 %) = 0,8 %), alors qu'une vraie consultation en compte beaucoup. Les quatre histogrammes de
-référence sont définis dans `EXAMPLES` (`scripts/figures_poster.py`). L'écart entre Gini et Leik est énoncé sans
-tirage : d_G ≥ d_L pour tout histogramme.
+référence sont définis dans `EXAMPLES` (`scripts/figures_poster.py`).
+
+Le poster ne présente que Leik : Gini et la variance n'y apparaissent plus.
 
 ## Étiquettes
 
@@ -79,5 +80,5 @@ Chaque énoncé du poster porte l'une des marques : **démontré**, **vérifié*
 
 - Les formules sont écrites en Unicode et en HTML, pas en LaTeX.
 - La bannière ne liste pas encore les auteurs.
-- `judge`, `leik`, `gini`, `camps` et `triangle_weights` sont des propositions d'API, pas du code livré.
+- `judge`, `leik`, `camps` et `triangle_weights` sont des propositions d'API, pas du code livré.
 - L'auto-configuration est instable (τ ∈ [0,32 ; 0,53] au rééchantillonnage) : ses sorties sont des suggestions.

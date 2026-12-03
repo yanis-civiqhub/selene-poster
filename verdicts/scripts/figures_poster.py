@@ -1,6 +1,6 @@
 """Figures du poster v2 « triangle des verdicts » (données synthétiques, graine 20261203).
 
-p1 transport ordinal · p2 Leik et Gini par seuil · p3 quatre histogrammes placés en (t, d) et sur l'écran · p4 les mêmes sur les quatre écrans
+p1 le repère (t, d) par le transport · p2 chaque seuil, un vote binaire · p3 quatre histogrammes placés en (t, d) et sur l'écran · p4 les mêmes sur les trois écrans
 p5 halos bayésiens · p6 auto-configuration. Taille de police pensée pour l'affichage : une figure d'une colonne
 (8,6 in) occupe ~1300 px du canevas A0, une figure de deux colonnes (17,6 in) ~2700 px.
 Usage : python figures_poster.py [p1 p2 ...]  (sans argument : tout)."""
@@ -44,71 +44,92 @@ def bars(ax, p, w=0.78, labels=True, fs=14, colors=LK):
         ax.spines[s].set_visible(False)
 
 
-# ------------------------------------------------------------------ p1 : le transport ordinal
+# ------------------------------------------------------------------ p1 : le repère (t, d) par le transport
+EX1 = np.array([.10, .20, .15, .30, .25])
+
+
+def fr(x, n=2):
+    return f"{x:.{n}f}".replace(".", ",")
+
+
 def p1():
-    p = np.array([.10, .20, .15, .30, .25])
+    p = EX1
     F = np.cumsum(p)[:-1]
+    mean = float((np.arange(1, 6) * p).sum())
     med = int(np.argmax(np.cumsum(p) >= .5)) + 1
-    u = (np.arange(1, 5) >= med).astype(float)
-    gap = np.abs(F - u)
-    mean_steps = float((p * np.abs(np.arange(1, 6) - med)).sum())
-    fig = plt.figure(figsize=(8.6, 3.62))
-    a = fig.add_axes([.02, .20, .46, .60])
-    b = fig.add_axes([.58, .20, .40, .60])
+    t, d = (mean - 1) / 4, float(np.minimum(F, 1 - F).sum()) / 2
+    fig = plt.figure(figsize=(8.6, 3.1))
+    # ① l'histogramme
+    a = fig.add_axes([.015, .22, .27, .56])
     bars(a, p)
-    a.set_ylim(0, .42)
+    a.set_ylim(0, .4)
     for k in range(5):
-        a.text(k + 1, p[k] + .015, f"{p[k]*100:.0f}", ha="center", va="bottom", fontsize=13.5, fontweight="semibold")
-        a.text(k + 1, -.04, f"{abs(k+1-med)}", ha="center", va="top", fontsize=19, fontweight="bold",
-               color=INK if abs(k + 1 - med) else MUTED, clip_on=False)
-    a.annotate("médiane", (med, .37), xytext=(med, .415), ha="center", fontsize=13.5, color=INK,
-               arrowprops=dict(arrowstyle="-|>", color=INK, lw=2))
-    a.set_xticks([])
-    a.text(3, -.155, "moyenne = " + f"{mean_steps:.2f}".replace(".", ",") + " cran", ha="center", va="top", fontsize=16,
-           color=INK, fontweight="bold", clip_on=False)
-    a.set_title("① crans jusqu'à la médiane", loc="left", pad=20, fontsize=17)
+        a.text(k + 1, p[k] + .012, f"{p[k]*100:.0f}", ha="center", va="bottom", fontsize=13.5, fontweight="semibold")
+    a.set_xticklabels([str(k) for k in range(1, 6)], fontsize=14)
+    a.annotate("", (mean, 0), xytext=(mean, -.105), arrowprops=dict(arrowstyle="-|>", color=INK, lw=2.4, mutation_scale=18),
+               annotation_clip=False)
+    a.text(mean, -.12, "moyenne " + fr(mean, 1), ha="center", va="top", fontsize=13.5, fontweight="bold", clip_on=False)
+    a.set_title("① les votes", loc="left", pad=12, fontsize=17)
+    # ② seuil par seuil : F_c (sous le seuil) et 1 - F_c (au-dessus), le moins cher en foncé
+    b = fig.add_axes([.355, .22, .29, .56])
     c = np.arange(1, 5)
-    b.bar(c, F, width=.72, color="#D9DDE3", edgecolor=INK, lw=1.2, zorder=2, label="$F_c$")
-    for i_ in range(4):
-        lo, hi = sorted([F[i_], u[i_]])
-        b.bar(c[i_], hi - lo, bottom=lo, width=.72, color="#5E6674", edgecolor=INK, lw=1.2, zorder=3, label="écart" if i_ == 0 else None)
-        b.text(c[i_], (lo + hi) / 2, f"{gap[i_]:.2f}".replace(".", ","), ha="center", va="center", fontsize=13,
-               fontweight="bold", color="white", zorder=5, rotation=0 if hi - lo > .12 else 0)
-        b.plot([c[i_] - .43, c[i_] + .43], [u[i_], u[i_]], color=INK, lw=3, ls=(0, (4, 2)), zorder=6,
-               label="unanimité" if i_ == 0 else None)
-    b.set_xlim(.4, 4.6); b.set_ylim(0, 1.02)
+    b.bar(c, F, width=.72, color="#F6D2C1", edgecolor=INK, lw=1.1, zorder=2)
+    b.bar(c, 1 - F, bottom=F, width=.72, color="#CFE1F4", edgecolor=INK, lw=1.1, zorder=2)
+    for i, f in enumerate(F):
+        lo, hi, col = (0, f, LK[0]) if f <= .5 else (f, 1, LK[4])
+        b.bar(c[i], hi - lo, bottom=lo, width=.72, color=col, edgecolor=INK, lw=1.1, zorder=3)
+        b.text(c[i], (lo + hi) / 2, fr(hi - lo), ha="center", va="center", fontsize=12.5, fontweight="bold", color="white", zorder=5)
+    b.axhline(.5, color=INK, lw=1.6, ls=(0, (4, 3)), zorder=4)
+    b.set_xlim(.4, 4.6); b.set_ylim(0, 1)
     b.set_xticks(c); b.set_xticklabels([f"{k}|{k+1}" for k in c], fontsize=13)
     b.set_yticks([0, .5, 1]); b.set_yticklabels(["0", "½", "1"], fontsize=13)
-    b.grid(axis="y", color=GRID, zorder=0)
-    b.set_title("② les cumulées $F_c$", loc="left", pad=20, fontsize=17)
-    b.text(.45, .93, "Σ écarts = " + f"{gap.sum():.2f}".replace(".", ","), ha="left", va="center", fontsize=16, fontweight="bold", zorder=8)
-    b.legend(loc="upper center", bbox_to_anchor=(.5, -.13), frameon=False, ncol=3, fontsize=12.5, handlelength=1.3, columnspacing=1.0)
-    save(fig, "p1_transport")
+    b.set_title("② les 4 seuils", loc="left", pad=12, fontsize=17)
+    b.text(2.5, -.2, "clair : F$_c$ sous le seuil, 1−F$_c$ au-dessus\nfoncé : min(F$_c$, 1−F$_c$)", ha="center", va="top",
+           fontsize=12, color=MUTED, linespacing=1.25, clip_on=False)
+    # ③ le point dans le repère
+    e = fig.add_axes([.715, .22, .28, .56])
+    e.plot([0, .5, 1], [0, 1, 0], color=LEIK_C, lw=2.6, zorder=3)
+    e.plot([0, 1], [0, 0], color=LEIK_C, lw=2.6, zorder=3)
+    e.scatter(np.arange(5) / 4, np.zeros(5), s=55, color=LK, edgecolor=INK, lw=1, zorder=5, clip_on=False)
+    e.plot([t, t], [0, d], color=MUTED, lw=1.4, ls=":", zorder=4)
+    e.plot([0, t], [d, d], color=MUTED, lw=1.4, ls=":", zorder=4)
+    e.scatter([t], [d], s=170, color=INK, edgecolor="white", lw=1.8, zorder=6)
+    e.text(t - .02, d - .1, f"t = {fr(t)}\nd = {fr(d)}", ha="center", va="top", fontsize=13.5, fontweight="bold", linespacing=1.2,
+           zorder=7, bbox=dict(fc="white", ec="none", pad=1.5))
+    e.text(.5, 1.04, "50/50 aux extrêmes", ha="center", va="bottom", fontsize=12, color=MUTED)
+    e.set_xlim(-.03, 1.03); e.set_ylim(0, 1.18)
+    e.set_xticks([0, .5, 1]); e.set_xticklabels(["0", "½", "1"], fontsize=13)
+    e.set_yticks([0, .5, 1]); e.set_yticklabels(["0", "½", "1"], fontsize=13)
+    e.set_xlabel("t : rejeter → adopter", fontsize=13.5, labelpad=4)
+    e.set_ylabel("d : dissensus", fontsize=13.5, labelpad=2)
+    e.grid(color=GRID, zorder=0)
+    e.set_title("③ le point (t, d)", loc="left", pad=12, fontsize=17)
+    assert abs(t - .60) < 1e-9 and abs(d - .55) < 1e-9 and med == 4
+    save(fig, "p1_repere")
 
 
-# ------------------------------------------------------------------ p2 : Leik et Gini seuil par seuil
+# ------------------------------------------------------------------ p2 : chaque seuil est un vote binaire
 def p2():
     F = np.linspace(0, 1, 401)
+    deb = 2 * np.minimum(F, 1 - F)
     ex = [("Large accord", [0, 0, .1, .3, .6]), ("10 % de dissidents", [.1, 0, 0, 0, .9]),
           ("Majorité nette", [.05, .1, .15, .3, .4]), ("Deux camps", [.45, 0, .1, 0, .45])]
-    fig = plt.figure(figsize=(8.6, 5.15))
-    gs = fig.add_gridspec(3, 4, height_ratios=[2.3, .85, .8], hspace=.42, wspace=.18, left=.08, right=.99, top=.95)
+    fig = plt.figure(figsize=(8.6, 4.85))
     a = fig.add_axes([.11, .585, .86, .335])
-    a.plot(F, 2 * np.minimum(F, 1 - F), color=LEIK_C, lw=4, label="Leik  φ = 2·min(F, 1−F)")
-    a.plot(F, 4 * F * (1 - F), color=G.GINI_C, lw=4, label="Gini  φ = 4·F·(1−F)")
-    a.fill_between(F, 2 * np.minimum(F, 1 - F), 4 * F * (1 - F), color=G.GINI_C, alpha=.12, lw=0)
-    for x0 in (.1, .25):
-        yl, yg = 2 * min(x0, 1 - x0), 4 * x0 * (1 - x0)
-        a.plot([x0, x0], [0, yg], color=MUTED, lw=1.2, ls=":")
-        a.scatter([x0, x0], [yl, yg], s=90, color=[LEIK_C, G.GINI_C], zorder=5, edgecolor="white", lw=1.5)
-    a.annotate("10 % en désaccord\nLeik : 20 %   Gini : 36 %", (.1, .36), xytext=(.31, .17), fontsize=15.5, fontweight="semibold",
-               arrowprops=dict(arrowstyle="-", color=MUTED), va="center")
-    a.set_xlim(0, 1); a.set_ylim(0, 1.05)
+    a.fill_between(F, 0, deb, color=G.DEBATE_FILL, alpha=.85, lw=0, label="débat  2·min(F, 1−F)")
+    a.fill_between(F, deb, 1, where=F <= .5, color=G.ADOPT, alpha=.8, lw=0, label="consensus adopter  1−2F")
+    a.fill_between(F, deb, 1, where=F >= .5, color=G.REJECT, alpha=.85, lw=0, label="consensus rejeter  2F−1")
+    a.plot(F, deb, color=INK, lw=2.6)
+    x0 = .1
+    a.plot([x0, x0], [0, 1], color="white", lw=1.6, ls=":")
+    a.annotate("10 % sous le seuil :\n20 % de débat, 80 % d'adoption", (x0, .2), xytext=(.3, .55), fontsize=14.5,
+               fontweight="semibold", color="white", arrowprops=dict(arrowstyle="-", color="white", lw=1.4), va="center")
+    a.set_xlim(0, 1); a.set_ylim(0, 1)
     a.set_xticks([0, .25, .5, .75, 1]); a.set_xticklabels(["0", "¼", "½", "¾", "1"])
-    a.set_xlabel("F : part des votes de l'autre côté du seuil", fontsize=15, labelpad=3)
-    a.set_ylabel("désaccord retenu φ(F)")
-    a.grid(color=GRID, zorder=0)
-    a.legend(loc="lower left", frameon=False, bbox_to_anchor=(-.02, 1.0), ncol=2, fontsize=15.5, handlelength=1.6, columnspacing=1.6)
+    a.set_xlabel("F : part des votes au niveau du seuil ou en dessous", fontsize=15, labelpad=3)
+    a.set_ylabel("part des votes")
+    a.set_yticks([0, .5, 1]); a.set_yticklabels(["0", "½", "1"])
+    a.legend(loc="lower left", frameon=False, bbox_to_anchor=(-.02, 1.0), ncol=3, fontsize=13, handlelength=1.2, columnspacing=1.0)
     for j, (nm, p) in enumerate(ex):
         p = np.array(p, float)
         ax = fig.add_axes([.11 + j * .225, .283, .2, .108])
@@ -116,23 +137,21 @@ def p2():
         ax.set_xticks([])
         ax.set_ylim(0, .95)
         ax.set_title(nm, fontsize=14.5, loc="center", pad=6, fontweight="semibold")
-        Fc = np.cumsum(p)[:-1]
-        dl, dg = G.leik_d(p), G.gini_d(p)
-        bx = fig.add_axes([.11 + j * .225, .085, .2, .16])
-        bx.barh([1, 0], [dl, dg], color=[LEIK_C, G.GINI_C], height=.7, edgecolor=INK, lw=1)
-        bx.set_xlim(0, 1.0); bx.set_ylim(-.6, 1.6)
-        bx.set_yticks([]); bx.set_xticks([0, 1]); bx.set_xticklabels(["0", "1"])
-        for y, v in ((1, dl), (0, dg)):
-            if v > .72:
-                bx.text(v - .04, y, f"{v:.2f}".replace(".", ","), va="center", ha="right", fontsize=15.5, fontweight="bold", color="white")
-            else:
-                bx.text(v + .04, y, f"{v:.2f}".replace(".", ","), va="center", ha="left", fontsize=15.5, fontweight="bold", color=INK)
-        for s in ("top", "right", "left"):
+        wr, wd, wa = G.leik_w(p[None, :])[0]
+        bx = fig.add_axes([.11 + j * .225, .1, .2, .13])
+        left = 0
+        for v, col in ((wr, G.REJECT), (wd, G.DEBATE_FILL), (wa, G.ADOPT)):
+            bx.barh([0], [v], left=left, color=col, height=.8, edgecolor="white", lw=1)
+            if v >= .19:
+                bx.text(left + v / 2, 0, fr(v), ha="center", va="center", fontsize=12, fontweight="bold", color="white")
+            left += v
+        bx.set_xlim(0, 1); bx.set_ylim(-.5, .5)
+        bx.set_yticks([]); bx.set_xticks([])
+        for s in ("top", "right", "left", "bottom"):
             bx.spines[s].set_visible(False)
-        if j == 0:
-            bx.set_yticks([1, 0]); bx.set_yticklabels(["Leik", "Gini"], fontsize=13)
-            bx.tick_params(axis="y", length=0)
-    save(fig, "p2_leik_gini")
+    fig.text(.54, .035, "barre : (w$_R$, w$_D$, w$_A$) = moyenne du découpage sur les 4 seuils", ha="center", va="center",
+             fontsize=13, color=MUTED)
+    save(fig, "p2_seuils")
 
 
 # ------------------------------------------------------------------ quatre histogrammes de référence (p3, p4)
@@ -177,7 +196,7 @@ def mini_hists(fig, y0, h, x0=.035, step=.245, w=.2):
 
 # ------------------------------------------------------------------ p3 : quatre histogrammes, quatre places
 def p3():
-    t, dL, dG = G.tmean(EX_P), G.leik_d(EX_P), G.gini_d(EX_P)
+    t, dL = G.tmean(EX_P), G.leik_d(EX_P)
     Wl, Wb = G.leik_w(EX_P), G.B_w(EX_P)
     code = G.classify_code(Wb, TAU, DELTA)
     fig = plt.figure(figsize=(17.4, 4.85))
@@ -185,23 +204,21 @@ def p3():
     # (t, d) : bords exacts, aucune densité
     a = fig.add_axes([.055, .1, .40, .5])
     xs = np.linspace(0, 1, 801)
-    a.plot(xs, 2 * np.minimum(xs, 1 - xs), color=LEIK_C, lw=3.2, zorder=4, label="Leik (point foncé) : bord haut 2·min(t, 1−t)")
-    a.plot(xs, 4 * xs * (1 - xs), color=G.GINI_C, lw=2.6, ls=(0, (6, 3)), zorder=4, label="Gini (point clair) : bord haut 4t(1−t)")
+    a.plot(xs, 2 * np.minimum(xs, 1 - xs), color=LEIK_C, lw=3.2, zorder=4, label="bord haut : d = 2·min(t, 1−t)")
+    a.fill([], [], fc="white", ec=MUTED, hatch="////", label="encoches inatteignables")
     for k in range(4):
         tri = [(k / 4, 0), ((2 * k + 1) / 8, .25), ((k + 1) / 4, 0)]
         a.add_patch(Polygon(tri, closed=True, fc="white", ec=MUTED, hatch="////", lw=1.0, zorder=3))
-    off = {0: (-.055, 0), 1: (-.055, 0), 2: (.0, .13), 3: (-.06, 0)}
+    off = {0: (-.055, 0), 1: (-.055, 0), 2: (0, .11), 3: (-.065, 0)}
     for j in range(4):
-        a.plot([t[j], t[j]], [dL[j], dG[j]], color=G.GINI_C, lw=2.4, zorder=5)
-        a.scatter([t[j]], [dG[j]], s=150, color=G.GINI_C, edgecolor="white", lw=1.5, zorder=6)
-        a.scatter([t[j]], [dL[j]], s=150, color=LEIK_C, edgecolor="white", lw=1.5, zorder=6)
+        a.scatter([t[j]], [dL[j]], s=170, color=LEIK_C, edgecolor="white", lw=1.5, zorder=6)
         dx, dy = off[j]
         a.text(t[j] + dx, dL[j] + dy, EXAMPLES[j][0], ha="center", va="center", fontsize=17, fontweight="bold", color=INK, zorder=7)
     a.set_xlim(0, 1); a.set_ylim(0, 1.16)
     a.set_xticks([0, .25, .5, .75, 1]); a.set_xticklabels(["0", "¼", "½", "¾", "1"])
     a.set_yticks([0, .5, 1]); a.set_yticklabels(["0", "½", "1"])
-    a.set_xlabel("position moyenne t", fontsize=15)
-    a.set_ylabel("dispersion d", fontsize=15)
+    a.set_xlabel("t : rejeter → adopter", fontsize=15)
+    a.set_ylabel("d : dissensus", fontsize=15)
     a.grid(color=GRID, zorder=0)
     a.legend(loc="lower left", bbox_to_anchor=(-.01, 1.0), frameon=False, ncol=2, fontsize=13.5, handlelength=2.0, columnspacing=1.2)
     # écran : Leik brut (creux) -> B (plein, couleur du verdict)
@@ -225,11 +242,10 @@ def p3():
 
 # ------------------------------------------------------------------ p4 : les mêmes quatre histogrammes sur chaque écran
 def p4():
-    panels = [("Gini par seuils", G.gini_w(EX_P), False, "② bascule en To debate"),
-              ("Leik brut", G.leik_w(EX_P), True, "4 encoches inatteignables"),
+    panels = [("Leik brut", G.leik_w(EX_P), True, "4 encoches inatteignables"),
               ("A · camps", G.A_w(EX_P), False, "4 et 5 confondus : ① à 0,88"),
               ("B · Leik redressé", G.B_w(EX_P), False, "① collé au sommet : 0,99")]
-    fig, axes = plt.subplots(1, 4, figsize=(17.4, 3.55), gridspec_kw=dict(wspace=.0))
+    fig, axes = plt.subplots(1, 3, figsize=(17.4, 3.45), gridspec_kw=dict(wspace=.12))
     for ax, (nm, W, nt, note) in zip(axes, panels):
         if nt:
             for k in range(4):
