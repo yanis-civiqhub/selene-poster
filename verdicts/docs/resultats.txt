@@ -1,0 +1,379 @@
+Dossier mathématique « triangle des verdicts » : sorties numériques
+Généré le 2026-12-03 · Python 3.13.18 · numpy 2.5.3 · scipy 1.18.1 · matplotlib 3.11.2 · graine de base 20261203
+Données synthétiques uniquement (aucune appartenance individuelle).
+
+
+######## v1_transformations.py (code retour 0)
+
+====================================================================================================
+V1.0  B vectorisé == straighten.py (original du prototype)
+====================================================================================================
+écart max |B_vectorisé - straighten.py| sur 5 000 lois Dirichlet(0.6) : 3.33e-16
+
+====================================================================================================
+V1.1  Mesures de dispersion aux points remarquables (K = 5)
+====================================================================================================
+loi                           t   Leik   Gini    IQV    Var     TW  1-A /2  ER1.6
+U1 (1,0,0,0,0)            0.000  0.000  0.000  0.000  0.000 -0.000   0.000  0.000
+U2                        0.250  0.000  0.000  0.000  0.000 -0.000   0.000  0.000
+U3 tout neutre            0.500  0.000  0.000  0.000  0.000 -0.000   0.000  0.000
+U4                        0.750  0.000  0.000  0.000  0.000 -0.000   0.000  0.000
+U5                        1.000  0.000  0.000  0.000  0.000 -0.000   0.000  0.000
+1/2 niveaux 1-2           0.125  0.250  0.250  0.625  0.062  0.193   0.125  0.250
+1/2 niveaux 2-3           0.375  0.250  0.250  0.625  0.062  0.193   0.125  0.250
+1/2 niveaux 3-4           0.625  0.250  0.250  0.625  0.062  0.193   0.125  0.250
+1/2 niveaux 4-5           0.875  0.250  0.250  0.625  0.062  0.193   0.125  0.250
+bipolaire 1/5             0.500  1.000  1.000  0.625  1.000  1.000   1.000  1.000
+bipolaire 2/4             0.500  0.500  0.500  0.625  0.250  0.415   0.417  0.500
+uniforme                  0.500  0.600  0.800  1.000  0.500  0.566   0.500  0.185
+87,5/12,5 aux pôles       0.125  0.250  0.438  0.273  0.438  0.544   0.250  0.559
+IQV nominal : IQV(bipolaire 2/4) = 0.625 = IQV(1/2 niveaux 4-5) = 0.625 (insensible à l'ordre ; Gini ordinal : 0.500 vs 0.250)
+
+====================================================================================================
+V1.2  Théorème d'image (Leik) : bornes, aire des encoches, masse sur le bord haut, biais Gini
+====================================================================================================
+min (d - borne basse) = -5.00e-16 ; min (2min(t,1-t) - d) = -6.66e-16
+part du triangle atteignable (MC uniforme, 2e6 pts) = 0.7495  (théorie 3/4) ; encoches = 0.2505
+Dirichlet(1) : part exactement sur le bord haut (médiane extrême) = 0.1245  (rapport : 0,126)
+P(dispersion > 1/2 | Dirichlet(1)) Gini           = 0.861
+P(dispersion > 1/2 | Dirichlet(1)) Leik           = 0.500
+P(dispersion > 1/2 | Dirichlet(1)) Variance       = 0.286
+P(dispersion > 1/2 | Dirichlet(1)) IQV (nominal)  = 0.983
+P(w_debate > 1/2 | Dirichlet(1)) A (2·min(f,g)) = 0.499  (théorie Beta(2,2) : 0,500)
+P(w_debate > 1/2 | Dirichlet(1)) B (Leik redressé) = 0.321
+
+====================================================================================================
+V1.3  Transformation B : pièces affines exactes (t', d') = M_i (t, d) + c_i, déterminants, monotonie
+====================================================================================================
+pièce 0 : triangle (D, S0, S1) -> (D, T0, T1) ; t' = 5/3·t + -1/6·d + -1/6 ; d' = 4/3·t + 2/3·d + -1/3 ; det = 4/3 ; dt'/dt le long de (1,±2) = 4/3, 2
+pièce 1 : triangle (D, S1, S2) -> (D, T1, T2) ; t' = 1·t + 0·d + 0 ; d' = -4·t + 2·d + 1 ; det = 2 ; dt'/dt le long de (1,±2) = 1, 1
+pièce 2 : triangle (D, S2, S3) -> (D, T2, T3) ; t' = 1·t + 0·d + 0 ; d' = 2·t + 1·d + -1 ; det = 1 ; dt'/dt le long de (1,±2) = 1, 1
+pièce 3 : triangle (D, S3, S4) -> (D, T3, T4) ; t' = 1·t + 0·d + 0 ; d' = -2·t + 1·d + 1 ; det = 1 ; dt'/dt le long de (1,±2) = 1, 1
+pièce 4 : triangle (D, S4, S5) -> (D, T4, T5) ; t' = 1·t + 0·d + 0 ; d' = 4·t + 2·d + -3 ; det = 2 ; dt'/dt le long de (1,±2) = 1, 1
+pièce 5 : triangle (D, S5, S6) -> (D, T5, T6) ; t' = 5/3·t + 1/6·d + -1/2 ; d' = -4/3·t + 2/3·d + 1 ; det = 4/3 ; dt'/dt le long de (1,±2) = 2, 4/3
+continuité : écart max entre pièces voisines sur les rayons partagés D-S_i = 7.8e-16
+
+====================================================================================================
+V1.4  Bijectivité / couverture (inverse explicite sur une grille du triangle)
+====================================================================================================
+A : min des coordonnées de l'inverse (g,n,f) = -2.22e-16 ; |(g+n+f) - 1| max = 2.2e-16 ; |A(A^-1(w)) - w| max = 1.1e-16  (80401 points)
+A : |A^-1(A(g,n,f)) - (g,n,f)| max sur 200 000 points de Delta^2 = 1.1e-16  => A : Delta^2 -> triangle bijective
+B : préimages dans la zone atteignable de Leik : 1.0000 ; |B(B^-1(x)) - x| max = 6.7e-16
+couverture empirique (900 000 lois Dirichlet 0,15 / 0,4 / 1 ; grille 60x60, centres de cellule dans le triangle) :
+  Leik brut 0.782 | A (camps, min) 1.000 | B (redressé) 1.000 | regime_camps 4fg (variante du rapport worker, 300 000 lois) 0.896
+
+====================================================================================================
+V1.5  Points remarquables : poids (w_reject, w_debate, w_adopt) sous Leik brut, A et B
+====================================================================================================
+loi                                     Leik brut                  A camps               B redressé
+U1 (1,0,0,0,0)                         [1. 0. 0.]               [1. 0. 0.]               [1. 0. 0.]
+U2                               [0.75 0.   0.25]               [1. 0. 0.]         [0.75 0.   0.25]
+U3 tout neutre                      [0.5 0.  0.5]            [0.5 0.  0.5]            [0.5 0.  0.5]
+U4                               [0.25 0.   0.75]               [0. 0. 1.]         [0.25 0.   0.75]
+U5                                     [0. 0. 1.]               [0. 0. 1.]               [0. 0. 1.]
+1/2 niveaux 1-2                  [0.75 0.25 0.  ]               [1. 0. 0.]               [1. 0. 0.]
+1/2 niveaux 2-3                  [0.5  0.25 0.25]         [0.75 0.   0.25]      [0.625 0.    0.375]
+1/2 niveaux 3-4                  [0.25 0.25 0.5 ]         [0.25 0.   0.75]      [0.375 0.    0.625]
+1/2 niveaux 4-5                  [0.   0.25 0.75]               [0. 0. 1.]               [0. 0. 1.]
+bipolaire 1/5                          [0. 1. 0.]               [0. 1. 0.]               [0. 1. 0.]
+bipolaire 2/4                    [0.25 0.5  0.25]               [0. 1. 0.]         [0.25 0.5  0.25]
+uniforme                            [0.2 0.6 0.2]            [0.1 0.8 0.1]            [0.2 0.6 0.2]
+87,5/12,5 aux pôles              [0.75 0.25 0.  ]         [0.75 0.25 0.  ]               [1. 0. 0.]
+
+====================================================================================================
+V1.6  Monotonie (dominance stochastique d'ordre 1) : on monte une masse eps d'un niveau k à k+1
+====================================================================================================
+Leik  : P(e baisse) par pas k->k+1 = [0. 0. 0. 0.] ; P(e inchangé) = [0. 0. 0. 0.] ; P(w_adopt baisse) = [0. 0. 0. 0.] ; P(w_reject monte) = [0. 0. 0. 0.]
+A     : P(e baisse) par pas k->k+1 = [0. 0. 0. 0.] ; P(e inchangé) = [1. 0. 0. 1.] ; P(w_adopt baisse) = [0.    0.    0.471 0.   ] ; P(w_reject monte) = [0.    0.523 0.    0.   ]
+B     : P(e baisse) par pas k->k+1 = [0. 0. 0. 0.] ; P(e inchangé) = [0.003 0.005 0.005 0.005] ; P(w_adopt baisse) = [0.    0.038 0.216 0.299] ; P(w_reject monte) = [0.316 0.243 0.067 0.   ]
+
+====================================================================================================
+V1.7  Intensité (±1 vs ±2) : déplacement quand on pousse toute l'intensité vers les extrêmes
+====================================================================================================
+Leik  : distance écran (côté = 1) médiane 0.133, max 0.422
+A     : distance écran (côté = 1) médiane 0.000, max 0.000
+B     : distance écran (côté = 1) médiane 0.156, max 0.426
+Leik  : unanimité 4 -> [0.25 0.   0.75], unanimité 5 -> [0. 0. 1.], distance 0.250
+A     : unanimité 4 -> [0. 0. 1.], unanimité 5 -> [0. 0. 1.], distance 0.000
+B     : unanimité 4 -> [0.25 0.   0.75], unanimité 5 -> [0. 0. 1.], distance 0.250
+
+====================================================================================================
+V1.8  Effondrements de B : masse Dirichlet envoyée exactement sur un sommet (moustaches) ou sur les côtés hauts
+====================================================================================================
+B : P(point = sommet Reject) = 0.0025 ; P(= sommet Adopt) = 0.0026 ; P(moustache gauche : médiane 1 et t <= 1/8) = 0.0025
+B : P(sur un côté haut, w_reject = 0 ou w_adopt = 0) = 0.1252
+A : P(point = un sommet) = 0.0000 ; P(sur un côté) = 0.0000
+exemples : 87,5 % « pas du tout » + 12,5 % « tout à fait » -> B [1. 0. 0.], A [0.75 0.25 0.  ] ; (.6,.3,0,0,.1) -> B [0.867 0.133 0.   ], A [0.8 0.2 0. ]
+
+====================================================================================================
+V1.9  Densités induites par Dirichlet(1) : formule fermée pour A, comparaison des parts par région
+====================================================================================================
+A : test KS de w_debate contre Beta(2,2) : stat 0.0018
+A : densité empirique vs 3 w_D (w_D + 2|e|), cellules intérieures : corrélation 0.9999, écart relatif médian 0.011
+Leik brut  sous Dirichlet(1), tau=0.4, delta=0.15 : debate 0.749 adopt 0.090 reject 0.090 indifferent 0.071
+A          sous Dirichlet(1), tau=0.4, delta=0.15 : debate 0.648 adopt 0.161 reject 0.161 indifferent 0.030
+B          sous Dirichlet(1), tau=0.4, delta=0.15 : debate 0.532 adopt 0.166 reject 0.166 indifferent 0.137
+aires (uniforme sur le triangle) : debate (1-tau)^2 = 0.360 ; indifferent 2·delta·tau = 0.120 ; adopt = reject = 0.260
+A : P(debate) théorique = 1 - 3tau^2 + 2tau^3 = 0.648
+Leik brut  population synthétique (probit 1-2 camps, 20 000 lois exactes) : debate 0.510 adopt 0.211 reject 0.203 indifferent 0.076
+A          population synthétique (probit 1-2 camps, 20 000 lois exactes) : debate 0.352 adopt 0.319 reject 0.313 indifferent 0.016
+B          population synthétique (probit 1-2 camps, 20 000 lois exactes) : debate 0.298 adopt 0.296 reject 0.286 indifferent 0.120
+
+====================================================================================================
+V1.10  Sensibilité : constantes de Lipschitz (écran, côté 1) et bruit d'échantillonnage multinomial
+====================================================================================================
+Leik  : rapport ‖Δécran‖ / W1(p,q), quantiles 50/95/max = 0.314 / 0.500 / 0.500
+A     : rapport ‖Δécran‖ / W1(p,q), quantiles 50/95/max = 0.523 / 0.975 / 1.743
+B     : rapport ‖Δécran‖ / W1(p,q), quantiles 50/95/max = 0.492 / 0.838 / 1.749
+bornes théoriques : Leik |Δt| <= W1/4, |Δd| <= W1/2 ; A : |Δ(g,n,f)|_1 <= 2·W1 (g = F2, n = F3 - F2, f = 1 - F3)
+    n              Leik brut                      A                      B   (écart-type de la position écran, médiane sur 300 lois ; ×sqrt(n) entre crochets)
+   15       0.1009 [0.391]       0.1697 [0.657]       0.1280 [0.496]
+   40       0.0630 [0.398]       0.1065 [0.674]       0.0827 [0.523]
+  100       0.0404 [0.404]       0.0684 [0.684]       0.0558 [0.558]
+  400       0.0202 [0.404]       0.0346 [0.692]       0.0297 [0.594]
+
+====================================================================================================
+V1.11  Batterie de cas types (comparaison.txt) : verdict à tau = 0,40, delta = 0,15
+====================================================================================================
+unanimité tout à fait d'accord   attendu adopt        | Leik brut ✓ adopt         | A ✓ adopt         | B ✓ adopt        
+unanimité pas du tout            attendu reject       | Leik brut ✓ reject        | A ✓ reject        | B ✓ reject       
+unanimité neutre                 attendu indifferent  | Leik brut ✓ indifferent   | A ✓ indifferent   | B ✓ indifferent  
+80 % pour, nuancé                attendu adopt        | Leik brut ✗ debate        | A ✓ adopt         | B ✓ adopt        
+82 % contre, nuancé              attendu reject       | Leik brut ✓ reject        | A ✓ reject        | B ✓ reject       
+tous pour, intensité partagée    attendu adopt        | Leik brut ✓ adopt         | A ✓ adopt         | B ✓ adopt        
+tous contre, intensité partagée  attendu reject       | Leik brut ✓ reject        | A ✓ reject        | B ✓ reject       
+90 % pour                        attendu adopt        | Leik brut ✓ adopt         | A ✓ adopt         | B ✓ adopt        
+accord modéré                    attendu adopt        | Leik brut ✓ adopt         | A ✓ adopt         | B ✓ adopt        
+rejet doux                       attendu reject       | Leik brut ✓ reject        | A ✓ reject        | B ✓ reject       
+bipolaire aux extrêmes           attendu debate       | Leik brut ✓ debate        | A ✓ debate        | B ✓ debate       
+bipolaire modéré                 attendu debate       | Leik brut ✓ debate        | A ✓ debate        | B ✓ debate       
+60/40 aux extrêmes               attendu debate       | Leik brut ✓ debate        | A ✓ debate        | B ✓ debate       
+uniforme                         attendu debate       | Leik brut ✓ debate        | A ✓ debate        | B ✓ debate       
+majorité neutre                  attendu indifferent  | Leik brut ✓ indifferent   | A ✗ debate        | B ✓ indifferent  
+trimodal 1-3-5                   attendu debate       | Leik brut ✓ debate        | A ✓ debate        | B ✓ debate       
+moitié neutre, moitié pour       attendu adopt        | Leik brut ✓ adopt         | A ✓ adopt         | B ✓ adopt        
+70 pour / 30 contre              attendu debate       | Leik brut ✓ debate        | A ✓ debate        | B ✓ debate       
+score : {'Leik brut': 17, 'A': 17, 'B': 18} sur 18
+
+====================================================================================================
+V1.12  Hybride exploratoire H : débat = 2·min(f,g) (A), position sur le rail = moyenne t ; w = ((1-D)(1-t), D, (1-D)t)
+====================================================================================================
+couverture empirique (même protocole que V1.4, 900 000 lois) : 0.793
+rail : positions atteintes avec w_debate = 0 couvrent [0.000, 1.000] (tout loi à un camp vide)
+   U1 (1,0,0,0,0)           H -> [1. 0. 0.]
+   U2                       H -> [0.75 0.   0.25]
+   U3 tout neutre           H -> [0.5 0.  0.5]
+   U4                       H -> [0.25 0.   0.75]
+   U5                       H -> [0. 0. 1.]
+   1/2 niveaux 1-2          H -> [0.875 0.    0.125]
+   1/2 niveaux 2-3          H -> [0.625 0.    0.375]
+   1/2 niveaux 3-4          H -> [0.375 0.    0.625]
+   1/2 niveaux 4-5          H -> [0.125 0.    0.875]
+   bipolaire 1/5            H -> [0. 1. 0.]
+   bipolaire 2/4            H -> [0. 1. 0.]
+   uniforme                 H -> [0.1 0.8 0.1]
+   87,5/12,5 aux pôles      H -> [0.656 0.25  0.094]
+H : pas 1->2 : P(e baisse) = 0.0000, baisse max = 0.0000
+H : pas 2->3 : P(e baisse) = 0.0154, baisse max = 0.0162
+H : pas 3->4 : P(e baisse) = 0.0155, baisse max = 0.0149
+H : pas 4->5 : P(e baisse) = 0.0000, baisse max = 0.0000
+H : distance unanimité 4 / unanimité 5 = 0.250
+H : majorité neutre attendu indifferent, obtenu debate
+H : score batterie 17/18
+H population synthétique : debate 0.365 adopt 0.290 reject 0.285 indifferent 0.061
+
+
+######## v2_statistique.py (code retour 0)
+
+====================================================================================================
+V2.1  Erreur de verdict (tau=0.4, delta=0.15, certitude=0.8) ; J=1500 lois vraies, 1 scrutin chacune, S=600 tirages
+====================================================================================================
+certitude(v) = part des S tirages (postérieurs ou bootstrap) dont le verdict égale le verdict plug-in v = classify(T(c/n))
+
+[A] n= 15 : erreur sans Incertain = 0.191
+      avec Incertain (Dirichlet α=½ ) : affichés 0.565 (Incertain 0.435) ; erreur parmi affichés 0.067 ; erreurs affichées / total 0.038 ; certitude moyenne 0.800
+      avec Incertain (Dirichlet α=1 ) : affichés 0.479 (Incertain 0.521) ; erreur parmi affichés 0.075 ; erreurs affichées / total 0.036 ; certitude moyenne 0.771
+      avec Incertain (bootstrap     ) : affichés 0.621 (Incertain 0.379) ; erreur parmi affichés 0.081 ; erreurs affichées / total 0.050 ; certitude moyenne 0.829
+      verdict MAP (α=½) : erreur sans Incertain 0.190 ; affichés 0.565 ; erreur parmi affichés 0.067 ; diffère du plug-in 0.007
+      bootstrap - Dirichlet(½) : |Δcertitude| moyen 0.032, Δ signé +0.029, décision affichée/Incertain différente 0.059 ; Dirichlet(1) - Dirichlet(½) Δ signé -0.029
+      déplacement médian plug-in -> moyenne a posteriori : α=½ 0.0787, α=1 0.1377 (écran, côté 1)
+
+[A] n= 40 : erreur sans Incertain = 0.121
+      avec Incertain (Dirichlet α=½ ) : affichés 0.728 (Incertain 0.272) ; erreur parmi affichés 0.039 ; erreurs affichées / total 0.029 ; certitude moyenne 0.873
+      avec Incertain (Dirichlet α=1 ) : affichés 0.718 (Incertain 0.282) ; erreur parmi affichés 0.037 ; erreurs affichées / total 0.027 ; certitude moyenne 0.865
+      avec Incertain (bootstrap     ) : affichés 0.725 (Incertain 0.275) ; erreur parmi affichés 0.040 ; erreurs affichées / total 0.029 ; certitude moyenne 0.877
+      verdict MAP (α=½) : erreur sans Incertain 0.122 ; affichés 0.728 ; erreur parmi affichés 0.039 ; diffère du plug-in 0.017
+      bootstrap - Dirichlet(½) : |Δcertitude| moyen 0.015, Δ signé +0.004, décision affichée/Incertain différente 0.029 ; Dirichlet(1) - Dirichlet(½) Δ signé -0.007
+      déplacement médian plug-in -> moyenne a posteriori : α=½ 0.0313, α=1 0.0591 (écran, côté 1)
+
+[A] n=100 : erreur sans Incertain = 0.079
+      avec Incertain (Dirichlet α=½ ) : affichés 0.831 (Incertain 0.169) ; erreur parmi affichés 0.023 ; erreurs affichées / total 0.019 ; certitude moyenne 0.921
+      avec Incertain (Dirichlet α=1 ) : affichés 0.830 (Incertain 0.170) ; erreur parmi affichés 0.025 ; erreurs affichées / total 0.021 ; certitude moyenne 0.919
+      avec Incertain (bootstrap     ) : affichés 0.835 (Incertain 0.165) ; erreur parmi affichés 0.027 ; erreurs affichées / total 0.023 ; certitude moyenne 0.924
+      verdict MAP (α=½) : erreur sans Incertain 0.079 ; affichés 0.831 ; erreur parmi affichés 0.023 ; diffère du plug-in 0.005
+      bootstrap - Dirichlet(½) : |Δcertitude| moyen 0.008, Δ signé +0.002, décision affichée/Incertain différente 0.020 ; Dirichlet(1) - Dirichlet(½) Δ signé -0.002
+      déplacement médian plug-in -> moyenne a posteriori : α=½ 0.0127, α=1 0.0248 (écran, côté 1)
+
+[A] n=400 : erreur sans Incertain = 0.040
+      avec Incertain (Dirichlet α=½ ) : affichés 0.920 (Incertain 0.080) ; erreur parmi affichés 0.011 ; erreurs affichées / total 0.010 ; certitude moyenne 0.961
+      avec Incertain (Dirichlet α=1 ) : affichés 0.919 (Incertain 0.081) ; erreur parmi affichés 0.012 ; erreurs affichées / total 0.011 ; certitude moyenne 0.961
+      avec Incertain (bootstrap     ) : affichés 0.916 (Incertain 0.084) ; erreur parmi affichés 0.012 ; erreurs affichées / total 0.011 ; certitude moyenne 0.962
+      verdict MAP (α=½) : erreur sans Incertain 0.041 ; affichés 0.920 ; erreur parmi affichés 0.011 ; diffère du plug-in 0.001
+      bootstrap - Dirichlet(½) : |Δcertitude| moyen 0.004, Δ signé +0.000, décision affichée/Incertain différente 0.007 ; Dirichlet(1) - Dirichlet(½) Δ signé -0.000
+      déplacement médian plug-in -> moyenne a posteriori : α=½ 0.0032, α=1 0.0064 (écran, côté 1)
+
+[B] n= 15 : erreur sans Incertain = 0.231
+      avec Incertain (Dirichlet α=½ ) : affichés 0.505 (Incertain 0.495) ; erreur parmi affichés 0.061 ; erreurs affichées / total 0.031 ; certitude moyenne 0.754
+      avec Incertain (Dirichlet α=1 ) : affichés 0.404 (Incertain 0.596) ; erreur parmi affichés 0.059 ; erreurs affichées / total 0.024 ; certitude moyenne 0.704
+      avec Incertain (bootstrap     ) : affichés 0.575 (Incertain 0.425) ; erreur parmi affichés 0.084 ; erreurs affichées / total 0.048 ; certitude moyenne 0.787
+      verdict MAP (α=½) : erreur sans Incertain 0.214 ; affichés 0.505 ; erreur parmi affichés 0.061 ; diffère du plug-in 0.092
+      bootstrap - Dirichlet(½) : |Δcertitude| moyen 0.076, Δ signé +0.033, décision affichée/Incertain différente 0.129 ; Dirichlet(1) - Dirichlet(½) Δ signé -0.050
+      déplacement médian plug-in -> moyenne a posteriori : α=½ 0.0562, α=1 0.1024 (écran, côté 1)
+
+[B] n= 40 : erreur sans Incertain = 0.169
+      avec Incertain (Dirichlet α=½ ) : affichés 0.649 (Incertain 0.351) ; erreur parmi affichés 0.042 ; erreurs affichées / total 0.027 ; certitude moyenne 0.828
+      avec Incertain (Dirichlet α=1 ) : affichés 0.635 (Incertain 0.365) ; erreur parmi affichés 0.045 ; erreurs affichées / total 0.029 ; certitude moyenne 0.814
+      avec Incertain (bootstrap     ) : affichés 0.662 (Incertain 0.338) ; erreur parmi affichés 0.043 ; erreurs affichées / total 0.029 ; certitude moyenne 0.836
+      verdict MAP (α=½) : erreur sans Incertain 0.165 ; affichés 0.649 ; erreur parmi affichés 0.042 ; diffère du plug-in 0.059
+      bootstrap - Dirichlet(½) : |Δcertitude| moyen 0.032, Δ signé +0.008, décision affichée/Incertain différente 0.061 ; Dirichlet(1) - Dirichlet(½) Δ signé -0.014
+      déplacement médian plug-in -> moyenne a posteriori : α=½ 0.0222, α=1 0.0427 (écran, côté 1)
+
+[B] n=100 : erreur sans Incertain = 0.116
+      avec Incertain (Dirichlet α=½ ) : affichés 0.760 (Incertain 0.240) ; erreur parmi affichés 0.024 ; erreurs affichées / total 0.018 ; certitude moyenne 0.880
+      avec Incertain (Dirichlet α=1 ) : affichés 0.747 (Incertain 0.253) ; erreur parmi affichés 0.024 ; erreurs affichées / total 0.018 ; certitude moyenne 0.876
+      avec Incertain (bootstrap     ) : affichés 0.759 (Incertain 0.241) ; erreur parmi affichés 0.024 ; erreurs affichées / total 0.018 ; certitude moyenne 0.882
+      verdict MAP (α=½) : erreur sans Incertain 0.110 ; affichés 0.760 ; erreur parmi affichés 0.024 ; diffère du plug-in 0.033
+      bootstrap - Dirichlet(½) : |Δcertitude| moyen 0.016, Δ signé +0.002, décision affichée/Incertain différente 0.030 ; Dirichlet(1) - Dirichlet(½) Δ signé -0.004
+      déplacement médian plug-in -> moyenne a posteriori : α=½ 0.0092, α=1 0.0183 (écran, côté 1)
+
+[B] n=400 : erreur sans Incertain = 0.063
+      avec Incertain (Dirichlet α=½ ) : affichés 0.875 (Incertain 0.125) ; erreur parmi affichés 0.020 ; erreurs affichées / total 0.017 ; certitude moyenne 0.940
+      avec Incertain (Dirichlet α=1 ) : affichés 0.869 (Incertain 0.131) ; erreur parmi affichés 0.018 ; erreurs affichées / total 0.016 ; certitude moyenne 0.939
+      avec Incertain (bootstrap     ) : affichés 0.879 (Incertain 0.121) ; erreur parmi affichés 0.021 ; erreurs affichées / total 0.019 ; certitude moyenne 0.940
+      verdict MAP (α=½) : erreur sans Incertain 0.062 ; affichés 0.875 ; erreur parmi affichés 0.020 ; diffère du plug-in 0.009
+      bootstrap - Dirichlet(½) : |Δcertitude| moyen 0.006, Δ signé -0.000, décision affichée/Incertain différente 0.016 ; Dirichlet(1) - Dirichlet(½) Δ signé -0.001
+      déplacement médian plug-in -> moyenne a posteriori : α=½ 0.0022, α=1 0.0044 (écran, côté 1)
+
+[H] n= 15 : erreur sans Incertain = 0.203
+      avec Incertain (Dirichlet α=½ ) : affichés 0.533 (Incertain 0.467) ; erreur parmi affichés 0.063 ; erreurs affichées / total 0.033 ; certitude moyenne 0.785
+      avec Incertain (Dirichlet α=1 ) : affichés 0.478 (Incertain 0.522) ; erreur parmi affichés 0.099 ; erreurs affichées / total 0.047 ; certitude moyenne 0.751
+      avec Incertain (bootstrap     ) : affichés 0.610 (Incertain 0.390) ; erreur parmi affichés 0.094 ; erreurs affichées / total 0.057 ; certitude moyenne 0.822
+      verdict MAP (α=½) : erreur sans Incertain 0.205 ; affichés 0.533 ; erreur parmi affichés 0.063 ; diffère du plug-in 0.021
+      bootstrap - Dirichlet(½) : |Δcertitude| moyen 0.043, Δ signé +0.037, décision affichée/Incertain différente 0.084 ; Dirichlet(1) - Dirichlet(½) Δ signé -0.033
+      déplacement médian plug-in -> moyenne a posteriori : α=½ 0.0801, α=1 0.1380 (écran, côté 1)
+
+[H] n= 40 : erreur sans Incertain = 0.139
+      avec Incertain (Dirichlet α=½ ) : affichés 0.710 (Incertain 0.290) ; erreur parmi affichés 0.047 ; erreurs affichées / total 0.033 ; certitude moyenne 0.860
+      avec Incertain (Dirichlet α=1 ) : affichés 0.695 (Incertain 0.305) ; erreur parmi affichés 0.046 ; erreurs affichées / total 0.032 ; certitude moyenne 0.848
+      avec Incertain (bootstrap     ) : affichés 0.715 (Incertain 0.285) ; erreur parmi affichés 0.044 ; erreurs affichées / total 0.031 ; certitude moyenne 0.867
+      verdict MAP (α=½) : erreur sans Incertain 0.144 ; affichés 0.710 ; erreur parmi affichés 0.047 ; diffère du plug-in 0.030
+      bootstrap - Dirichlet(½) : |Δcertitude| moyen 0.019, Δ signé +0.007, décision affichée/Incertain différente 0.041 ; Dirichlet(1) - Dirichlet(½) Δ signé -0.012
+      déplacement médian plug-in -> moyenne a posteriori : α=½ 0.0313, α=1 0.0589 (écran, côté 1)
+
+[H] n=100 : erreur sans Incertain = 0.075
+      avec Incertain (Dirichlet α=½ ) : affichés 0.815 (Incertain 0.185) ; erreur parmi affichés 0.015 ; erreurs affichées / total 0.012 ; certitude moyenne 0.913
+      avec Incertain (Dirichlet α=1 ) : affichés 0.817 (Incertain 0.183) ; erreur parmi affichés 0.016 ; erreurs affichées / total 0.013 ; certitude moyenne 0.911
+      avec Incertain (bootstrap     ) : affichés 0.821 (Incertain 0.179) ; erreur parmi affichés 0.016 ; erreurs affichées / total 0.013 ; certitude moyenne 0.916
+      verdict MAP (α=½) : erreur sans Incertain 0.073 ; affichés 0.815 ; erreur parmi affichés 0.015 ; diffère du plug-in 0.009
+      bootstrap - Dirichlet(½) : |Δcertitude| moyen 0.010, Δ signé +0.003, décision affichée/Incertain différente 0.021 ; Dirichlet(1) - Dirichlet(½) Δ signé -0.002
+      déplacement médian plug-in -> moyenne a posteriori : α=½ 0.0130, α=1 0.0254 (écran, côté 1)
+
+[H] n=400 : erreur sans Incertain = 0.049
+      avec Incertain (Dirichlet α=½ ) : affichés 0.906 (Incertain 0.094) ; erreur parmi affichés 0.010 ; erreurs affichées / total 0.009 ; certitude moyenne 0.954
+      avec Incertain (Dirichlet α=1 ) : affichés 0.905 (Incertain 0.095) ; erreur parmi affichés 0.010 ; erreurs affichées / total 0.009 ; certitude moyenne 0.953
+      avec Incertain (bootstrap     ) : affichés 0.907 (Incertain 0.093) ; erreur parmi affichés 0.009 ; erreurs affichées / total 0.008 ; certitude moyenne 0.954
+      verdict MAP (α=½) : erreur sans Incertain 0.049 ; affichés 0.906 ; erreur parmi affichés 0.010 ; diffère du plug-in 0.007
+      bootstrap - Dirichlet(½) : |Δcertitude| moyen 0.004, Δ signé +0.000, décision affichée/Incertain différente 0.007 ; Dirichlet(1) - Dirichlet(½) Δ signé -0.000
+      déplacement médian plug-in -> moyenne a posteriori : α=½ 0.0032, α=1 0.0064 (écran, côté 1)
+
+====================================================================================================
+V2.2  Calibration : précision réelle par tranche de certitude (n = 15 et 40)
+====================================================================================================
+[A] n=15 dir05 ECE=0.026 | [0.00,0.50) n=  43 cert 0.43 préc 0.49 | [0.50,0.60) n= 233 cert 0.56 préc 0.52 | [0.60,0.70) n= 210 cert 0.66 préc 0.74 | [0.70,0.80) n= 166 cert 0.76 préc 0.75 | [0.80,0.90) n= 327 cert 0.87 préc 0.87 | [0.90,0.95) n=  58 cert 0.92 préc 0.86 | [0.95,1.00) n= 463 cert 0.97 préc 0.98
+[A] n=15 dir1  ECE=0.067 | [0.00,0.50) n=  63 cert 0.43 préc 0.46 | [0.50,0.60) n= 203 cert 0.54 préc 0.69 | [0.60,0.70) n= 224 cert 0.66 préc 0.58 | [0.70,0.80) n= 291 cert 0.76 préc 0.85 | [0.80,0.90) n= 184 cert 0.85 préc 0.82 | [0.90,0.95) n= 470 cert 0.92 préc 0.96 | [0.95,1.00) n=  65 cert 0.97 préc 0.97
+[A] n=15 boot  ECE=0.024 | [0.00,0.50) n=  28 cert 0.42 préc 0.50 | [0.50,0.60) n= 165 cert 0.57 préc 0.56 | [0.60,0.70) n= 264 cert 0.65 préc 0.62 | [0.70,0.80) n= 112 cert 0.76 préc 0.77 | [0.80,0.90) n= 143 cert 0.84 préc 0.83 | [0.90,0.95) n= 311 cert 0.92 préc 0.86 | [0.95,1.00) n= 477 cert 1.00 préc 0.99
+[A] n=40 dir05 ECE=0.015 | [0.00,0.50) n=  40 cert 0.41 préc 0.50 | [0.50,0.60) n=  94 cert 0.55 préc 0.54 | [0.60,0.70) n= 114 cert 0.65 préc 0.70 | [0.70,0.80) n= 160 cert 0.75 préc 0.74 | [0.80,0.90) n= 208 cert 0.86 préc 0.88 | [0.90,0.95) n= 140 cert 0.93 préc 0.95 | [0.95,1.00) n= 744 cert 0.99 préc 0.99
+[A] n=40 dir1  ECE=0.031 | [0.00,0.50) n=  45 cert 0.38 préc 0.51 | [0.50,0.60) n=  82 cert 0.54 préc 0.67 | [0.60,0.70) n= 148 cert 0.65 préc 0.66 | [0.70,0.80) n= 148 cert 0.75 préc 0.72 | [0.80,0.90) n= 190 cert 0.85 préc 0.93 | [0.90,0.95) n= 140 cert 0.92 préc 0.88 | [0.95,1.00) n= 747 cert 0.99 préc 0.99
+[A] n=40 boot  ECE=0.017 | [0.00,0.50) n=  41 cert 0.42 préc 0.46 | [0.50,0.60) n=  77 cert 0.55 préc 0.49 | [0.60,0.70) n= 140 cert 0.65 préc 0.72 | [0.70,0.80) n= 155 cert 0.76 préc 0.76 | [0.80,0.90) n= 188 cert 0.87 préc 0.85 | [0.90,0.95) n= 100 cert 0.92 préc 0.95 | [0.95,1.00) n= 799 cert 0.99 préc 0.99
+[B] n=15 dir05 ECE=0.017 | [0.00,0.50) n= 222 cert 0.38 préc 0.37 | [0.50,0.60) n= 126 cert 0.55 préc 0.58 | [0.60,0.70) n= 205 cert 0.65 préc 0.68 | [0.70,0.80) n= 190 cert 0.75 préc 0.77 | [0.80,0.90) n= 245 cert 0.85 préc 0.85 | [0.90,0.95) n= 164 cert 0.93 préc 0.95 | [0.95,1.00) n= 348 cert 0.98 préc 1.00
+[B] n=15 dir1  ECE=0.065 | [0.00,0.50) n= 293 cert 0.37 préc 0.45 | [0.50,0.60) n= 159 cert 0.55 préc 0.69 | [0.60,0.70) n= 195 cert 0.65 préc 0.71 | [0.70,0.80) n= 247 cert 0.75 préc 0.83 | [0.80,0.90) n= 256 cert 0.85 préc 0.90 | [0.90,0.95) n= 194 cert 0.92 préc 0.96 | [0.95,1.00) n= 156 cert 0.97 préc 0.99
+[B] n=15 boot  ECE=0.031 | [0.00,0.50) n= 204 cert 0.38 préc 0.41 | [0.50,0.60) n= 156 cert 0.55 préc 0.57 | [0.60,0.70) n= 126 cert 0.65 préc 0.63 | [0.70,0.80) n= 152 cert 0.75 préc 0.74 | [0.80,0.90) n= 204 cert 0.85 préc 0.80 | [0.90,0.95) n=  99 cert 0.93 préc 0.87 | [0.95,1.00) n= 559 cert 0.99 préc 0.97
+[B] n=40 dir05 ECE=0.015 | [0.00,0.50) n= 133 cert 0.39 préc 0.41 | [0.50,0.60) n= 118 cert 0.55 préc 0.59 | [0.60,0.70) n= 126 cert 0.65 préc 0.65 | [0.70,0.80) n= 150 cert 0.75 préc 0.72 | [0.80,0.90) n= 171 cert 0.85 préc 0.83 | [0.90,0.95) n= 148 cert 0.93 préc 0.93 | [0.95,1.00) n= 654 cert 0.99 préc 1.00
+[B] n=40 dir1  ECE=0.031 | [0.00,0.50) n= 173 cert 0.39 préc 0.52 | [0.50,0.60) n=  97 cert 0.55 préc 0.49 | [0.60,0.70) n= 123 cert 0.66 préc 0.63 | [0.70,0.80) n= 155 cert 0.75 préc 0.79 | [0.80,0.90) n= 205 cert 0.85 préc 0.84 | [0.90,0.95) n= 143 cert 0.93 préc 0.94 | [0.95,1.00) n= 604 cert 0.99 préc 1.00
+[B] n=40 boot  ECE=0.018 | [0.00,0.50) n= 123 cert 0.38 préc 0.39 | [0.50,0.60) n= 118 cert 0.55 préc 0.63 | [0.60,0.70) n= 126 cert 0.65 préc 0.63 | [0.70,0.80) n= 140 cert 0.75 préc 0.68 | [0.80,0.90) n= 161 cert 0.85 préc 0.84 | [0.90,0.95) n= 120 cert 0.93 préc 0.91 | [0.95,1.00) n= 712 cert 0.99 préc 0.99
+
+figures : fig5_erreur_vs_n, fig9_calibration_n15
+
+
+######## v3_decision_autoconfig.py (code retour 0)
+
+====================================================================================================
+V3.1  Aires des régions de décision (mesure uniforme sur le triangle)
+====================================================================================================
+tau=0.4, delta=0.15 : MC debate 0.3601 adopt 0.2594 reject 0.2600 indiff 0.1204 | théorie debate (1-tau)^2 = 0.3600, indiff 2·delta·tau = 0.1200 (si delta <= 1-tau)
+tau=0.41, delta=0.17 : MC debate 0.3482 adopt 0.2564 reject 0.2559 indiff 0.1395 | théorie debate (1-tau)^2 = 0.3481, indiff 2·delta·tau = 0.1394 (si delta <= 1-tau)
+tau=0.45, delta=0.15 : MC debate 0.3017 adopt 0.2813 reject 0.2823 indiff 0.1347 | théorie debate (1-tau)^2 = 0.3025, indiff 2·delta·tau = 0.1350 (si delta <= 1-tau)
+Lecture sous A : debate <=> 2·min(f,g) >= tau <=> camp minoritaire >= tau/2 ; indifferent => neutres > 1 - tau - delta
+vérif. A : min(neutres) parmi les « indifferent » = 0.4520 (borne 1 - tau - delta = 0.45) ; debate <=> min(f,g) >= tau/2 : True
+
+====================================================================================================
+V3.2  autoconfig.suggest relancé sur data.json (variante B, poids redressés précalculés)
+====================================================================================================
+{'tau': 0.41, 'delta': 0.17, 'conf': 0.8, 'minN': 40, 'counts': {'debate': 7, 'adopt': 7, 'reject': 3, 'indifferent': 1, 'uncertain': 4}, 'meanCert': 0.909, 'blurByN': [[15, 0.215], [25, 0.215], [40, 0.144], [60, 0.11], [100, 0.161], [150, 0.092], [250, 0.094], [400, 0.074]]}
+identique à auto.json (tau, delta, conf, minN, counts, meanCert, blurByN) : True
+trous candidats pour tau (milieu, largeur), triés : [[0.411, 0.048], [0.528, 0.045], [0.329, 0.036], [0.372, 0.029]]
+trous candidats pour delta : [[0.17, 0.073], [0.1, 0.067], [0.228, 0.044], [0.058, 0.017]]
+marge entre 1er et 2e trou pour tau : 0.003 (milieux 0.411 et 0.528)
+
+====================================================================================================
+V3.3  Stabilité de la suggestion : (a) chaque point remplacé par un de ses 48 rééchantillons ; (b) retrait d'une proposition
+====================================================================================================
+(a) tau   : 0.32×1, 0.33×3, 0.34×2, 0.38×2, 0.39×4, 0.4×4, 0.41×6, 0.42×2, 0.44×1, 0.45×4, 0.46×1, 0.47×2, 0.48×3, 0.49×5, 0.5×2, 0.51×3, 0.52×1, 0.53×2
+(a) delta : 0.07×1, 0.08×3, 0.1×1, 0.11×5, 0.12×6, 0.13×2, 0.14×6, 0.15×5, 0.16×2, 0.17×3, 0.18×1, 0.19×5, 0.2×4, 0.21×3, 0.23×1
+(a) minN  : 0×1, 40×16, 150×27, 400×4
+(b) tau   : 0.4×1, 0.41×27, 0.42×1, 0.52×1
+(b) delta : 0.09×1, 0.14×1, 0.17×27, 0.19×1
+(b) minN  : 40×28, 150×1, 400×1
+
+====================================================================================================
+V3.4  Le « flou » : unités et couverture réelle
+====================================================================================================
+flou = 2·sqrt(lambda_max) (écran) : médiane 0.110 ; rayon empirique à 95 % des 48 échantillons : médiane 0.108
+rapport rayon95 / flou : médiane 0.95 (couverture d'un disque de rayon 2·sigma_max : entre 86,5 % (isotrope) et 95,4 % (dégénéré))
+unités : un écart delta sur e = w_adopt - w_reject déplace le point de delta/2 à l'écran (côté 1) ; demi-largeur 95 % de e : médiane 0.141 vs flou 0.110
+  n= 15 (4 prop.) : flou médian 0.215 ; demi-largeur95(e) médiane 0.280
+  n= 25 (4 prop.) : flou médian 0.215 ; demi-largeur95(e) médiane 0.254
+  n= 40 (3 prop.) : flou médian 0.144 ; demi-largeur95(e) médiane 0.188
+  n= 60 (4 prop.) : flou médian 0.110 ; demi-largeur95(e) médiane 0.109
+  n=100 (4 prop.) : flou médian 0.161 ; demi-largeur95(e) médiane 0.179
+  n=150 (3 prop.) : flou médian 0.092 ; demi-largeur95(e) médiane 0.111
+  n=250 (4 prop.) : flou médian 0.094 ; demi-largeur95(e) médiane 0.075
+  n=400 (4 prop.) : flou médian 0.074 ; demi-largeur95(e) médiane 0.071
+
+====================================================================================================
+V3.5  Variantes de réglage (proposées) sur le même jeu
+====================================================================================================
+Fisher–Jenks 2 classes sur w_debate (coupure dans [0,30 ; 0,55]) : tau = 0.372
+certitude moyenne max sur la grille : tau = 0.3, delta = 0.14 (certitude moyenne 0.912) ; aux défauts (0,40 ; 0,15) : 0.899 ; à la suggestion (0,41 ; 0,17) : 0.888
+attention : la certitude moyenne croît mécaniquement quand une région absorbe tout (tau -> 1) ; ce critère n'a de sens que borné (ici [0,30 ; 0,55]).
+
+====================================================================================================
+V3.6  Dépendance à la transformation : même algorithme sur les mêmes comptes, transformation A
+====================================================================================================
+A : {'tau': 0.35, 'delta': 0.12, 'conf': 0.8, 'minN': 150, 'counts': {'debate': 5, 'adopt': 4, 'reject': 2, 'indifferent': 0, 'uncertain': 0}, 'meanCert': 0.992, 'blurByN': [[15, 0.301], [25, 0.183], [40, 0.181], [60, 0.137], [100, 0.168], [150, 0.098], [250, 0.069], [400, 0.084]]}
+B : {'tau': 0.41, 'delta': 0.17, 'conf': 0.8, 'minN': 40, 'counts': {'debate': 7, 'adopt': 7, 'reject': 3, 'indifferent': 1, 'uncertain': 4}, 'meanCert': 0.909, 'blurByN': [[15, 0.215], [25, 0.215], [40, 0.144], [60, 0.11], [100, 0.161], [150, 0.092], [250, 0.094], [400, 0.074]]}
+accord des verdicts A vs B (chacun à sa suggestion, sans minN) : 0.77 ; désaccords :
+   [4, 30, 112, 67, 37] n=250 : A adopt / B uncertain
+   [0, 18, 2, 17, 3] n=40 : A debate / B uncertain
+   [6, 4, 43, 6, 1] n=60 : A uncertain / B indifferent
+   [5, 6, 12, 2, 0] n=25 : A reject / B uncertain
+   [0, 8, 17, 28, 7] n=60 : A uncertain / B adopt
+   [18, 182, 46, 134, 20] n=400 : A debate / B uncertain
+   [48, 29, 0, 11, 12] n=100 : A debate / B uncertain
+
+figures : fig6_regions_decision, fig7_autoconfig
+
+
+######## figures_geometrie.py (code retour 0)
+fig4 : part sur un côté / sur un sommet : {'Leik brut': (np.float64(0.1247), np.float64(0.0)), 'A · camps': (np.float64(0.0), np.float64(0.0)), 'B · Leik redressé': (np.float64(0.1247), np.float64(0.00518))}
+figures : fig1_leik_encoches, fig2_points_remarquables_A_B, fig3_deformation_B, fig4_densites_induites, fig8_halos_n40
