@@ -340,6 +340,10 @@ def xy(w):
     return w[..., 0:1] * V_R + w[..., 1:2] * V_D + w[..., 2:3] * V_A
 
 
+DISP = ["Bricolage Poster Bold", "Inter"]          # titres et sous-titres dans les figures (Bricolage Grotesque, repli Inter)
+DISPX = ["Bricolage Poster ExtraBold", "Inter"]
+
+
 def style():
     import matplotlib
     matplotlib.use("Agg")
@@ -347,6 +351,11 @@ def style():
     from matplotlib import font_manager
     for f in ("Inter-Regular.otf", "Inter-Medium.otf", "Inter-SemiBold.otf", "Inter-Bold.otf"):
         pth = os.path.join("/usr/share/fonts/opentype/inter", f)
+        if os.path.exists(pth):
+            font_manager.fontManager.addfont(pth)
+    ttf_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts", "ttf")
+    for f in ("BricolageGrotesque-Bold-opsz36.ttf", "BricolageGrotesque-ExtraBold-opsz36.ttf"):
+        pth = os.path.join(ttf_dir, f)
         if os.path.exists(pth):
             font_manager.fontManager.addfont(pth)
     fams = {f.name for f in font_manager.fontManager.ttflist}

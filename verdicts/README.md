@@ -23,17 +23,24 @@ en bas à gauche, To adopt en bas à droite ; l'axe Likert (rail du consensus, d
 Le violet est une nuance choisie ici (la marque n'en a pas) ; les trois teintes de verdict ne servent qu'aux verdicts.
 Les constantes vivent dans `scripts/geom.py` et dans le bloc CSS de `scripts/build_poster.py`.
 
+## Noms, logos et polices
+
+- En-tête : acronyme **SELENE** (_Semantic and Entropic Likert Embeddings across a Network of Entities_, nom canonique du dépôt `selene-web`), participants (Baptiste Vallée, Valentin Potié, Alexandre Noël, Basile Plus, Yanis Gomes), logo Adopt AI en haut à droite.
+- Logos des institutions (École polytechnique, HEC Paris, ENS Paris-Saclay, master MVA) en bas à droite, sur une plaque blanche pour rester lisibles en thème sombre. Fichiers recadrés dans `assets/logos/` ; le logo Adopt AI fait 250 × 250 px : prévoir un fichier plus grand pour l'impression.
+- Polices : **Bricolage Grotesque** pour les titres et sous-titres (poster et titres des figures), **Inter** pour tout le reste. Fichiers `woff2` dans `fonts/` (licence OFL, textes inclus), chargés par `@font-face` : le poster ne dépend plus de Google Fonts. Les figures matplotlib utilisent deux TTF statiques de `fonts/ttf/`, produits par `scripts/make_display_fonts.py` (`fonttools` et `brotli`).
+
 ## Contenu
 
 | Chemin | Rôle |
 | --- | --- |
-| `poster.html` | Poster autonome (A0 paysage, 1189 × 841 mm, grille de 5945 × 4205 px), thème clair et sombre |
+| `poster.html` | Poster (A0 paysage, 1189 × 841 mm, grille de 5945 × 4205 px), thème clair et sombre ; lit `fonts/`, `assets/logos/` et `figures/` |
 | `poster.pdf` | Export A0, une page |
 | `figures/p1_…` à `p6_…` | Les six figures du poster (PNG 200 dpi + SVG) |
 | `figures/dossier/` | Figures du dossier mathématique (fig1 à fig9) |
 | `docs/dossier-mathematique.md` | Formules, démonstrations, résultats vérifiés, choix de modélisation |
 | `docs/resultats.txt` | Sorties numériques citées par le dossier (graine 20261203) |
 | `docs/bibliographie.md`, `docs/references.bib` | 73 références, vérifiées en ligne sauf mention contraire (22 recommandées) |
+| `fonts/`, `assets/logos/` | Polices (Bricolage Grotesque, Inter) et logos de l'en-tête et du bas de page |
 | `scripts/` | Code qui produit tout ce qui précède |
 
 Les neuf blocs du poster :
@@ -54,6 +61,7 @@ Python 3.11 ou plus, `numpy`, `scipy`, `matplotlib`. Graine de base : 20261203.
 
 ```bash
 cd verdicts/scripts
+python make_display_fonts.py    # une fois : TTF des titres des figures
 python figures_poster.py        # figures p1 à p6  (ou : python figures_poster.py p3)
 python build_poster.py          # écrit ../poster.html
 python run_all.py               # dossier : docs/resultats.txt et figures/dossier/ (environ une minute)
@@ -70,6 +78,6 @@ Chaque énoncé du poster porte l'une des marques : **démontré**, **vérifié*
 ## Limites connues
 
 - Les formules sont écrites en Unicode et en HTML, pas en LaTeX.
-- La bannière ne liste pas encore les auteurs.
+- Les affiliations individuelles des participants ne sont pas indiquées ; seuls les logos des institutions figurent en bas à droite.
 - `judge`, `leik`, `gini`, `camps` et `triangle_weights` sont des propositions d'API, pas du code livré.
 - L'auto-configuration est instable (τ ∈ [0,32 ; 0,53] au rééchantillonnage) : ses sorties sont des suggestions.

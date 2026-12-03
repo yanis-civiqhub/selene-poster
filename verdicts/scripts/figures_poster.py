@@ -66,7 +66,7 @@ def p1():
     a.set_xticks([])
     a.text(3, -.155, "moyenne = " + f"{mean_steps:.2f}".replace(".", ",") + " cran", ha="center", va="top", fontsize=16,
            color=INK, fontweight="bold", clip_on=False)
-    a.set_title("① crans jusqu'à la médiane", loc="left", pad=20, fontsize=17)
+    a.set_title("① crans jusqu'à la médiane", loc="left", pad=20, fontsize=18, fontfamily=G.DISP, fontweight="bold")
     c = np.arange(1, 5)
     b.bar(c, F, width=.72, color="#D9DDE3", edgecolor=INK, lw=1.2, zorder=2, label="$F_c$")
     for i_ in range(4):
@@ -80,7 +80,7 @@ def p1():
     b.set_xticks(c); b.set_xticklabels([f"{k}|{k+1}" for k in c], fontsize=13)
     b.set_yticks([0, .5, 1]); b.set_yticklabels(["0", "½", "1"], fontsize=13)
     b.grid(axis="y", color=GRID, zorder=0)
-    b.set_title("② les cumulées $F_c$", loc="left", pad=20, fontsize=17)
+    b.set_title("② les cumulées $F_c$", loc="left", pad=20, fontsize=18, fontfamily=G.DISP, fontweight="bold")
     b.text(.45, .93, "Σ écarts = " + f"{gap.sum():.2f}".replace(".", ","), ha="left", va="center", fontsize=16, fontweight="bold", zorder=8)
     b.legend(loc="upper center", bbox_to_anchor=(.5, -.13), frameon=False, ncol=3, fontsize=12.5, handlelength=1.3, columnspacing=1.0)
     save(fig, "p1_transport")
@@ -147,7 +147,7 @@ def hexpanel(ax, t, d, upper, lower, title, sub, gridsize=(34, 22)):
     ax.set_xticks([0, .5, 1]); ax.set_xticklabels(["0", "½", "1"])
     ax.set_xlabel("position moyenne t", fontsize=15)
     ax.set_yticks([0, .5, 1]); ax.set_yticklabels(["0", "½", "1"])
-    ax.text(0, 1.2, title, transform=ax.transAxes, fontsize=24, fontweight="bold", va="bottom")
+    ax.text(0, 1.2, title, transform=ax.transAxes, fontsize=25, fontweight="bold", fontfamily=G.DISP, va="bottom")
     ax.text(0, 1.08, sub, transform=ax.transAxes, fontsize=14.5, color=INK, va="bottom")
 
 
@@ -216,7 +216,7 @@ def tri_hex(ax, W, title, notches=False, gridsize=26):
     wD = .40
     q1, q2 = G.xy(np.array([0, wD, 1 - wD])), G.xy(np.array([1 - wD, wD, 0]))
     ax.plot([q1[0], q2[0]], [q1[1], q2[1]], color=INK, lw=2.2, ls=(0, (5, 3)), zorder=7)
-    ax.text(-.04, H + .43, title, ha="left", va="bottom", fontsize=19, fontweight="bold")
+    ax.text(-.04, H + .415, title, ha="left", va="bottom", fontsize=20, fontweight="bold", fontfamily=G.DISP)
     ax.set_xlim(-.06, 1.08); ax.set_ylim(-.19, H + .54)
 
 
@@ -229,7 +229,7 @@ def p4():
     for ax, (nm, W, nt) in zip(axes, panels):
         sh = (W[:, 1] >= .4).mean()
         tri_hex(ax, W, nm, notches=nt)
-        ax.text(-.04, H + .31, f"{sh*100:.0f} %", ha="left", va="center", fontsize=26, fontweight="bold", color=G.DEBATE_TXT)
+        ax.text(-.04, H + .295, f"{sh*100:.0f} %", ha="left", va="center", fontsize=27, fontweight="bold", fontfamily=G.DISPX, color=G.DEBATE_TXT)
         ax.text(.47, H + .31, "en Débattre (τ = 0,40)", ha="left", va="center", fontsize=13.5, color=INK)
     save(fig, "p4_hexbin_ecrans")
 
@@ -324,7 +324,7 @@ def p6():
         ax.set_yticks([])
         for sp in ("left", "right", "top"):
             ax.spines[sp].set_visible(False)
-        ax.text(0, 1.2, ttl, transform=ax.transAxes, fontsize=21, fontweight="bold", va="bottom")
+        ax.text(0, 1.2, ttl, transform=ax.transAxes, fontsize=22, fontweight="bold", fontfamily=G.DISP, va="bottom")
         ax.text(0, 1.08, sub, transform=ax.transAxes, fontsize=14, color=MUTED, va="bottom")
 
     a1 = fig.add_subplot(gs[0, 0])
@@ -356,7 +356,7 @@ def p6():
     a3.set_ylim(0, .6)
     a3.set_yticks([0, .2, .4, .6]); a3.set_yticklabels(["0", "0,2", "0,4", "0,6"])
     a3.grid(axis="y", color=GRID, zorder=0)
-    a3.text(0, 1.2, "③ Minimum de votes", transform=a3.transAxes, fontsize=21, fontweight="bold", va="bottom")
+    a3.text(0, 1.2, "③ Minimum de votes", transform=a3.transAxes, fontsize=22, fontweight="bold", fontfamily=G.DISP, va="bottom")
     a3.text(0, 1.08, "flou du point ≤ δ à partir de n", transform=a3.transAxes, fontsize=14, color=MUTED, va="bottom")
     a3.set_ylabel("flou (rayon à 95 %)")
     a4 = fig.add_subplot(gs[0, 3])
@@ -370,7 +370,7 @@ def p6():
     a4.set_xlabel("τ suggéré")
     a4.set_ylabel("tirages sur 48")
     a4.grid(axis="y", color=GRID, zorder=0)
-    a4.text(0, 1.2, "④ Limite : τ est instable", transform=a4.transAxes, fontsize=21, fontweight="bold", va="bottom")
+    a4.text(0, 1.2, "④ Limite : τ est instable", transform=a4.transAxes, fontsize=22, fontweight="bold", fontfamily=G.DISP, va="bottom")
     a4.text(0, 1.08, "chaque point remplacé par un de ses rééchantillons", transform=a4.transAxes, fontsize=14, color=MUTED, va="bottom")
     a4.annotate(f"0,41 : seulement {int(cnt[list(np.round(vals,2)).index(tau)])} cas", (tau, cnt[list(np.round(vals, 2)).index(tau)]),
                 xytext=(.43, cnt.max() * .82), fontsize=14.5, fontweight="bold", arrowprops=dict(arrowstyle="-|>", color=INK, lw=2))
