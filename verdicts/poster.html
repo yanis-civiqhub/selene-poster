@@ -167,14 +167,15 @@ ol.prior li b{display:block;font-size:37px;line-height:1.2}
 </section>
 
 <section class="blk s2">
-  <h2><span class="n">3</span> Géométrie du biais : une cloche, une cloche, un triangle</h2>
+  <h2><span class="n">3</span> Quatre histogrammes, quatre places</h2>
   <div class="bd">
-    <figure><img src="figures/p3_hexbin_cartes.png" alt="Trois cartes hexbin de la position moyenne et de la dispersion de 600 000 histogrammes : cloche pour la variance, cloche pour Gini, triangle pour Leik"></figure>
+    <figure><img src="figures/p3_exemples.png" alt="Quatre histogrammes de référence : consensus pour adopter, consensus de rejet tiède, dissensus à deux camps, dissensus uniforme ; leurs points Leik et Gini dans le plan (t, d), et leur place sur le triangle avant et après redressement B"></figure>
     <div class="three sm">
-      <div><b>Variance</b> : la masse s’amasse au milieu (29 % au-dessus de ½) et suppose des intervalles égaux entre niveaux.</div>
-      <div><b>Gini</b> : la masse colle au sommet de la cloche (86 % au-dessus de ½) : <b>biais intrinsèque vers « Débattre »</b>. <span class="b dem">démontré</span></div>
-      <div><b>Leik</b> : bords droits, 50 % au-dessus de ½. L’image est un <b>triangle</b>, affine vers l’écran, avec 4 encoches inatteignables (25 % de l’aire). <span class="b dem">démontré</span></div>
+      <div><b>Lire la hauteur.</b> ③ et ④ sont <b>To debate</b> à deux hauteurs : deux camps (d = 0,95), opinions éclatées (d = 0,60). <span class="b num">vérifié</span></div>
+      <div><b>Lire w<sub>A</sub> et w<sub>R</sub>.</b> ② a 10 % de « pour » mais w<sub>A</sub> = 0,23 avec B (0,10 avec A) : les poids comptent des crans, pas des votants. B pousse ① au sommet (0,99). <span class="b num">vérifié</span></div>
+      <div><b>Gini est toujours au-dessus.</b> 4F(1−F) ≥ 2·min(F, 1−F), donc d<sub>G</sub> ≥ d<sub>L</sub> pour <b>tout</b> histogramme. ② passe en Débattre avec Gini (0,41 ≥ τ). <span class="b dem">démontré</span></div>
     </div>
+    <p class="xs mute"><b>Exemples choisis, pas tirés</b> : la fréquence de chaque cas dépend de la population de questions. Un tirage uniforme n’est pas neutre : P(un niveau ≥ 80 %) = 0,8 %.</p>
   </div>
 </section>
 
@@ -197,11 +198,11 @@ ol.prior li b{display:block;font-size:37px;line-height:1.2}
       <thead><tr><th>Mesure</th><th>a priori qualitatif</th><th>à l’écran</th></tr></thead>
       <tbody>
         <tr><td><b>Variance</b></td><td>niveaux équidistants, écart au carré</td><td>cloche centrée</td></tr>
-        <tr><td><b>Gini</b></td><td>minorités gonflées (quadratique)</td><td>cloche haute : 95 % en Débattre</td></tr>
-        <tr class="sel"><td><b>Leik</b></td><td>coût linéaire, ancré sur la médiane</td><td>triangle à 4 encoches : 75 %</td></tr>
+        <tr><td><b>Gini</b></td><td>minorités gonflées (quadratique)</td><td>cloche, toujours au-dessus de Leik</td></tr>
+        <tr class="sel"><td><b>Leik</b></td><td>coût linéaire, ancré sur la médiane</td><td>triangle à 4 encoches</td></tr>
       </tbody>
     </table>
-    <p class="md"><b>Le prix à l’écran.</b> Un triangle à 4 encoches, qu’il faut redresser (B) ou contourner (A). Et l’a priori uniforme n’est pas neutre : à τ = 0,40, 75 % des histogrammes aléatoires tombent en Débattre.</p>
+    <p class="md"><b>Le prix à l’écran.</b> Un triangle à 4 encoches, qu’il faut redresser (B) ou contourner (A). La part de propositions en Débattre dépend de la population de questions, pas seulement de la mesure : on ne la chiffre pas sur un tirage uniforme.</p>
     <p class="xs mute"><b>Vocabulaire.</b> Gini ordinal = écart moyen de Gini = IOV de Berry–Mielke. À ne pas confondre avec l’IQV de Gini–Simpson, nominal, qui ignore l’ordre.</p>
   </div>
 </section>
@@ -209,7 +210,7 @@ ol.prior li b{display:block;font-size:37px;line-height:1.2}
 <section class="blk s2">
   <h2><span class="n">5</span> Du triangle de Leik à l’écran : deux transformations candidates</h2>
   <div class="bd">
-    <figure><img src="figures/p4_hexbin_ecrans.png" alt="Quatre hexbins sur le triangle : Gini par seuils, Leik brut avec encoches, A camps, B Leik redressé, avec la part des histogrammes en Débattre"></figure>
+    <figure><img src="figures/p4_exemples_ecrans.png" alt="Les quatre histogrammes de référence placés sur quatre écrans : Gini par seuils, Leik brut avec encoches, A camps, B Leik redressé, avec le verdict de chacun"></figure>
     <div class="cards">
       <div class="card A">
         <h3>A · camps pour / neutre / contre</h3>
@@ -219,7 +220,7 @@ ol.prior li b{display:block;font-size:37px;line-height:1.2}
       <div class="card B">
         <h3>B · Leik redressé</h3>
         <div class="f"><span class="v">t</span> = Σ(<span class="v">k</span>−1)p<sub><span class="v">k</span></sub>/4, <span class="v">d</span> = d<sub>L</sub> ; σ affine par morceaux sur 6 triangles (D, S<sub><span class="v">i</span></sub>, S<sub><span class="v">i</span>+1</sub>) → (D, T<sub><span class="v">i</span></sub>, T<sub><span class="v">i</span>+1</sub>)</div>
-        <p class="sm"><span class="ok">Garde l’intensité</span>, 5 repères. <span class="ko">0,52 % de la masse</span> tombe exactement sur un sommet : ½ 4|5 s’affiche comme l’unanimité 5. <span class="b dem">démontré</span></p>
+        <p class="sm"><span class="ok">Garde l’intensité</span>, 5 repères. <span class="ko">Écrase le bord</span> : ½ 4|5 s’affiche exactement comme l’unanimité 5, et ① presque (w<sub>A</sub> = 0,99). <span class="b dem">démontré</span></p>
       </div>
     </div>
     <div class="reco sm"><b>Recommandation, à valider.</b> A pour la position et le verdict (réglage en mots : camp minoritaire ≥ τ/2), l’intensité encodée à part. Erreur à n = 15 sans Incertain : 0,19 (A) contre 0,23 (B). <span class="b cho">choix de modélisation</span></div>

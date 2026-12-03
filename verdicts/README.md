@@ -40,9 +40,9 @@ Les neuf blocs du poster :
 
 1. **Transport ordinal** : `W₁(p, q) = Σ |F_c(p) − F_c(q)|` et Leik comme distance à l'unanimité (`p1`).
 2. **Leik ou Gini** : une recette, deux courbes φ (`p2`).
-3. **Géométrie du biais** : hexbin de 600 000 histogrammes tirés uniformément, cloche (variance), cloche (Gini), triangle (Leik) (`p3`).
+3. **Quatre histogrammes, quatre places** : consensus pour adopter, rejet tiède, dissensus à deux camps, dissensus uniforme ; leurs points Leik et Gini dans le plan (t, d), bords exacts sans densité, et leur place sur l'écran avant et après redressement B (`p3`).
 4. **A priori qualitatif de Leik** : quatre hypothèses et comparaison avec variance et Gini.
-5. **Du triangle de Leik à l'écran** : hexbin sur les écrans, transformations A (camps) et B (Leik redressé) (`p4`).
+5. **Du triangle de Leik à l'écran** : les mêmes quatre histogrammes sur Gini par seuils, Leik brut, A (camps) et B (Leik redressé) (`p4`).
 6. **Règle de décision** : régions τ et δ, rail du consensus, un point Uncertain et son nuage a posteriori (SVG en ligne, `hero_svg.py`).
 7. **Auto-configuration** de τ, δ, du minimum de votes et de la certitude, et sa limite d'instabilité (`p6`).
 8. **Fréquentiste ou bayésien** : nuages a posteriori, certitude, erreur selon n (`p5`).
@@ -61,6 +61,14 @@ python run_all.py               # dossier : docs/resultats.txt et figures/dossie
 
 Export PDF A0 (Playwright, Chromium) : ouvrir `poster.html` avec le média `print`, format 1189 × 841 mm,
 fonds imprimés, marges nulles. La feuille de style d'impression met le poster à l'échelle.
+
+## Exemples plutôt que tirage uniforme
+
+Les blocs 3 à 5 ne montrent plus de densités ni de pourcentages calculés sur un tirage uniforme des histogrammes
+(Dirichlet(1)). Ce tirage n'est pas une référence neutre : il ne produit presque jamais de consensus
+(P(un niveau ≥ 80 %) = 0,8 %), alors qu'une vraie consultation en compte beaucoup. Les quatre histogrammes de
+référence sont définis dans `EXAMPLES` (`scripts/figures_poster.py`). L'écart entre Gini et Leik est énoncé sans
+tirage : d_G ≥ d_L pour tout histogramme.
 
 ## Étiquettes
 

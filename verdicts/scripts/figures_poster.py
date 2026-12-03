@@ -1,6 +1,6 @@
 """Figures du poster v2 « triangle des verdicts » (données synthétiques, graine 20261203).
 
-p1 transport ordinal · p2 Leik et Gini par seuil · p3 hexbin des trois cartes (t, d) · p4 hexbin sur les écrans
+p1 transport ordinal · p2 Leik et Gini par seuil · p3 quatre histogrammes placés en (t, d) et sur l'écran · p4 les mêmes sur les quatre écrans
 p5 halos bayésiens · p6 auto-configuration. Taille de police pensée pour l'affichage : une figure d'une colonne
 (8,6 in) occupe ~1300 px du canevas A0, une figure de deux colonnes (17,6 in) ~2700 px.
 Usage : python figures_poster.py [p1 p2 ...]  (sans argument : tout)."""
@@ -135,103 +135,119 @@ def p2():
     save(fig, "p2_leik_gini")
 
 
-# ------------------------------------------------------------------ p3 : trois cartes (t, d) en hexbin
-def hexpanel(ax, t, d, upper, lower, title, sub, gridsize=(34, 22)):
-    hb = ax.hexbin(t, d, gridsize=gridsize, extent=(0, 1, 0, 1), cmap=DENS, mincnt=1, linewidths=.2, edgecolors="none")
-    xs = np.linspace(0, 1, 800)
-    hb.set_clip_path(Polygon(np.c_[np.r_[xs, 1, 0], np.r_[upper(xs), 0, 0]], closed=True, transform=ax.transData))
-    ax.plot(xs, upper(xs), color=INK, lw=3.2, zorder=5)
-    ax.plot(xs, lower(xs), color=INK, lw=1.6, zorder=5, ls=(0, (4, 2)))
-    ax.set_xlim(0, 1); ax.set_ylim(0, 1.03)
-    ax.set_aspect("auto")
-    ax.set_xticks([0, .5, 1]); ax.set_xticklabels(["0", "½", "1"])
-    ax.set_xlabel("position moyenne t", fontsize=15)
-    ax.set_yticks([0, .5, 1]); ax.set_yticklabels(["0", "½", "1"])
-    ax.text(0, 1.2, title, transform=ax.transAxes, fontsize=24, fontweight="bold", va="bottom")
-    ax.text(0, 1.08, sub, transform=ax.transAxes, fontsize=14.5, color=INK, va="bottom")
+# ------------------------------------------------------------------ quatre histogrammes de référence (p3, p4)
+# Placés à la main, pas tirés : la répartition réelle des propositions dépend de la population de questions,
+# et un tirage uniforme sur le simplexe ne produit presque jamais de consensus (P(un niveau >= 80 %) = 0,8 %).
+EXAMPLES = [("①", "Consensus : adopter", [2, 3, 5, 25, 65]),
+            ("②", "Consensus : rejet tiède", [10, 60, 20, 8, 2]),
+            ("③", "Dissensus : deux camps", [45, 5, 0, 5, 45]),
+            ("④", "Dissensus : uniforme", [20, 20, 20, 20, 20])]
+EX_P = np.array([e[2] for e in EXAMPLES], float) / 100
+TAU, DELTA = .40, .15
+VNAMES = {0: "debate", 1: "adopt", 2: "reject", 3: "indifferent"}
 
 
+def marker(ax, x, y, num, fill, s=620, fs=15, z=9, hollow=False):
+    if hollow:
+        ax.scatter([x], [y], s=s, facecolor="white", edgecolor=MUTED, lw=2.4, zorder=z)
+        ax.text(x, y, num, ha="center", va="center", fontsize=fs, fontweight="bold", color=MUTED, zorder=z + 1)
+    else:
+        ax.scatter([x], [y], s=s, color=fill, edgecolor="white", lw=2.0, zorder=z)
+        light = fill in (G.INDIFF, G.UNCERTAIN, "#E3DEDE")
+        ax.text(x, y, num, ha="center", va="center", fontsize=fs, fontweight="bold", color=INK if light else "white", zorder=z + 1)
+
+
+def tau_line(ax, lw=2.2):
+    q1, q2 = G.xy(np.array([0, TAU, 1 - TAU])), G.xy(np.array([1 - TAU, TAU, 0]))
+    ax.plot([q1[0], q2[0]], [q1[1], q2[1]], color=INK, lw=lw, ls=(0, (5, 3)), zorder=7)
+    return q1, q2
+
+
+def mini_hists(fig, y0, h, x0=.035, step=.245, w=.2):
+    for j, (num, nm, pct) in enumerate(EXAMPLES):
+        ax = fig.add_axes([x0 + j * step, y0, w, h])
+        p = np.array(pct, float) / 100
+        bars(ax, p, w=.82)
+        ax.set_ylim(0, .8)
+        ax.set_xticks([])
+        for k in range(5):
+            ax.text(k + 1, p[k] + .03, f"{pct[k]}", ha="center", va="bottom", fontsize=13, color=INK)
+        ax.set_title(f"{num}  {nm}", loc="left", fontsize=17, pad=8)
+
+
+# ------------------------------------------------------------------ p3 : quatre histogrammes, quatre places
 def p3():
-    N = 600_000
-    P = RNG.dirichlet(np.ones(5), N)
-    t = G.tmean(P)
-    d_var, d_gin, d_lei = G.var_norm(P), G.gini_d(P), G.leik_d(P)
-    dome = lambda x: 4 * x * (1 - x)
-    tent = lambda x: 2 * np.minimum(x, 1 - x)
-    arch_g = lambda x: (lambda u: u * (1 - u))(np.mod(4 * (1 - x), 1))
-    arch_v = lambda x: (lambda u: u * (1 - u) / 4)(np.mod(4 * (1 - x), 1))
-    arch_l = G.leik_lower
-    fig = plt.figure(figsize=(17.4, 5.55))
-    gs = fig.add_gridspec(2, 3, height_ratios=[2.7, 1], hspace=1.25, wspace=.12, left=.05, right=.99, top=.78, bottom=.23)
-    specs = [("Variance", "cloche : bord haut 4t(1−t)", d_var, dome, arch_v),
-             ("Gini", "cloche : bord haut 4t(1−t)", d_gin, dome, arch_g),
-             ("Leik", "triangle : bord haut 2·min(t, 1−t)", d_lei, tent, arch_l)]
-    for j, (nm, sub, d, up, lo) in enumerate(specs):
-        ax = fig.add_subplot(gs[0, j])
-        hexpanel(ax, t, d, up, lo, nm, sub)
-        if j == 0:
-            ax.set_ylabel("dispersion d")
-        if nm == "Leik":
-            for k in range(4):
-                a_, b_, c_ = [(k / 4, 0), ((2 * k + 1) / 8, .25), ((k + 1) / 4, 0)]
-                ax.add_patch(Polygon([a_, b_, c_], closed=True, fc="white", ec=MUTED, hatch="////", lw=1.0, zorder=4))
-        mb = fig.add_subplot(gs[1, j])
-        bins = np.linspace(0, 1, 41)
-        h, _ = np.histogram(d, bins=bins, density=True)
-        col = G.GINI_C if nm == "Gini" else (LEIK_C if nm == "Leik" else G.VAR_C)
-        mb.fill_between((bins[1:] + bins[:-1]) / 2, h, color=col, alpha=.9, lw=0)
-        mb.axvline(.5, color=INK, lw=2, ls=":")
-        mb.set_ylim(0, h.max() * 1.08)
-        share = (d > .5).mean()
-        mb.text(0.0, 1.12, f"{share*100:.0f} % des histogrammes ont d > ½", transform=mb.transAxes, fontsize=17,
-                fontweight="bold", ha="left", va="bottom", color=INK)
-        mb.set_xlim(0, 1); mb.set_yticks([])
-        mb.set_xticks([0, .5, 1]); mb.set_xticklabels(["0", "½", "1"])
-        mb.set_xlabel("dispersion d", fontsize=15)
-        for sp in ("top", "right", "left"):
-            mb.spines[sp].set_visible(False)
-    cax = fig.add_axes([.05, .04, .15, .022])
-    cb = fig.colorbar(plt.cm.ScalarMappable(cmap=DENS), cax=cax, orientation="horizontal", ticks=[0, 1])
-    cb.ax.set_xticklabels(["rare", "dense"], fontsize=13)
-    cb.outline.set_visible(False)
-    fig.text(.22, .035, "600 000 histogrammes de 5 niveaux tirés uniformément (aucune information a priori) · hexagones = nombre d'histogrammes",
-             fontsize=13.5, color=MUTED, va="bottom")
-    save(fig, "p3_hexbin_cartes")
+    t, dL, dG = G.tmean(EX_P), G.leik_d(EX_P), G.gini_d(EX_P)
+    Wl, Wb = G.leik_w(EX_P), G.B_w(EX_P)
+    code = G.classify_code(Wb, TAU, DELTA)
+    fig = plt.figure(figsize=(17.4, 4.85))
+    mini_hists(fig, .75, .15)
+    # (t, d) : bords exacts, aucune densité
+    a = fig.add_axes([.055, .1, .40, .5])
+    xs = np.linspace(0, 1, 801)
+    a.plot(xs, 2 * np.minimum(xs, 1 - xs), color=LEIK_C, lw=3.2, zorder=4, label="Leik (point foncé) : bord haut 2·min(t, 1−t)")
+    a.plot(xs, 4 * xs * (1 - xs), color=G.GINI_C, lw=2.6, ls=(0, (6, 3)), zorder=4, label="Gini (point clair) : bord haut 4t(1−t)")
+    for k in range(4):
+        tri = [(k / 4, 0), ((2 * k + 1) / 8, .25), ((k + 1) / 4, 0)]
+        a.add_patch(Polygon(tri, closed=True, fc="white", ec=MUTED, hatch="////", lw=1.0, zorder=3))
+    off = {0: (-.055, 0), 1: (-.055, 0), 2: (.0, .13), 3: (-.06, 0)}
+    for j in range(4):
+        a.plot([t[j], t[j]], [dL[j], dG[j]], color=G.GINI_C, lw=2.4, zorder=5)
+        a.scatter([t[j]], [dG[j]], s=150, color=G.GINI_C, edgecolor="white", lw=1.5, zorder=6)
+        a.scatter([t[j]], [dL[j]], s=150, color=LEIK_C, edgecolor="white", lw=1.5, zorder=6)
+        dx, dy = off[j]
+        a.text(t[j] + dx, dL[j] + dy, EXAMPLES[j][0], ha="center", va="center", fontsize=17, fontweight="bold", color=INK, zorder=7)
+    a.set_xlim(0, 1); a.set_ylim(0, 1.16)
+    a.set_xticks([0, .25, .5, .75, 1]); a.set_xticklabels(["0", "¼", "½", "¾", "1"])
+    a.set_yticks([0, .5, 1]); a.set_yticklabels(["0", "½", "1"])
+    a.set_xlabel("position moyenne t", fontsize=15)
+    a.set_ylabel("dispersion d", fontsize=15)
+    a.grid(color=GRID, zorder=0)
+    a.legend(loc="lower left", bbox_to_anchor=(-.01, 1.0), frameon=False, ncol=2, fontsize=13.5, handlelength=2.0, columnspacing=1.2)
+    # écran : Leik brut (creux) -> B (plein, couleur du verdict)
+    b = fig.add_axes([.50, .0, .50, .67])
+    G.draw_frame(b, labels=True, rail=True, lw=2.4, fs=16, lab_y=-.05)
+    q1, q2 = tau_line(b)
+    b.text(q1[0] + .03, q1[1], "τ = 0,40", ha="left", va="center", fontsize=13.5, fontweight="bold", color=INK)
+    Xl, Xb = G.xy(Wl), G.xy(Wb)
+    for j in range(4):
+        moved = np.hypot(*(Xb[j] - Xl[j])) > .08
+        if moved:
+            marker(b, *Xl[j], EXAMPLES[j][0], None, s=380, fs=12, hollow=True)
+            b.annotate("", Xb[j], xytext=Xl[j], arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=2.2, shrinkA=11, shrinkB=14,
+                                                                 mutation_scale=22), zorder=8)
+        marker(b, *Xb[j], EXAMPLES[j][0], G.VCOL[VNAMES[int(code[j])]])
+    b.set_xlim(-.1, 1.45); b.set_ylim(-.14, H + .1)
+    b.text(1.45, H - .02, "creux : Leik brut\nplein : B, couleur\ndu verdict",
+           ha="right", va="top", fontsize=13, color=MUTED, linespacing=1.3)
+    save(fig, "p3_exemples")
 
 
-# ------------------------------------------------------------------ p4 : concentration sur l'écran (triangle)
-def tri_hex(ax, W, title, notches=False, gridsize=26):
-    X = G.xy(W)
-    tri = Polygon([G.V_D, G.V_A, G.V_R], closed=True, transform=ax.transData)
-    hb = ax.hexbin(X[:, 0], X[:, 1], gridsize=gridsize, extent=(0, 1, 0, H), cmap=DENS, mincnt=1, linewidths=.1, edgecolors="none")
-    hb.set_clip_path(tri)
-    if notches:
-        for k in range(4):
-            a_, b_, c_ = [G.xy(G.w_of_td(x, y)) for x, y in ((k / 4, 0), ((2 * k + 1) / 8, .25), ((k + 1) / 4, 0))]
-            ax.add_patch(Polygon([a_, b_, c_], closed=True, fc="white", ec=MUTED, hatch="////", lw=1, zorder=4))
-    G.draw_frame(ax, labels=False, rail=True, lw=2.4)
-    ax.text(G.V_D[0], G.V_D[1] + .04, "To debate", ha="center", va="bottom", color=G.DEBATE_TXT, fontsize=15, fontweight="bold")
-    ax.text(G.V_A[0] + .02, -.075, "To adopt", ha="right", va="top", color=G.ADOPT_TXT, fontsize=15, fontweight="bold")
-    ax.text(G.V_R[0] - .02, -.075, "To reject", ha="left", va="top", color=G.REJECT_TXT, fontsize=15, fontweight="bold")
-    wD = .40
-    q1, q2 = G.xy(np.array([0, wD, 1 - wD])), G.xy(np.array([1 - wD, wD, 0]))
-    ax.plot([q1[0], q2[0]], [q1[1], q2[1]], color=INK, lw=2.2, ls=(0, (5, 3)), zorder=7)
-    ax.text(-.04, H + .43, title, ha="left", va="bottom", fontsize=19, fontweight="bold")
-    ax.set_xlim(-.06, 1.08); ax.set_ylim(-.19, H + .54)
-
-
+# ------------------------------------------------------------------ p4 : les mêmes quatre histogrammes sur chaque écran
 def p4():
-    N = 150_000
-    P = RNG.dirichlet(np.ones(5), N)
-    panels = [("Gini par seuils", G.gini_w(P), False),
-              ("Leik brut", G.leik_w(P), True), ("A · camps", G.A_w(P), False), ("B · Leik redressé", G.B_w(P[:60000]), False)]
-    fig, axes = plt.subplots(1, 4, figsize=(17.4, 4.0), gridspec_kw=dict(wspace=.02))
-    for ax, (nm, W, nt) in zip(axes, panels):
-        sh = (W[:, 1] >= .4).mean()
-        tri_hex(ax, W, nm, notches=nt)
-        ax.text(-.04, H + .31, f"{sh*100:.0f} %", ha="left", va="center", fontsize=26, fontweight="bold", color=G.DEBATE_TXT)
-        ax.text(.47, H + .31, "en Débattre (τ = 0,40)", ha="left", va="center", fontsize=13.5, color=INK)
-    save(fig, "p4_hexbin_ecrans")
+    panels = [("Gini par seuils", G.gini_w(EX_P), False, "② bascule en To debate"),
+              ("Leik brut", G.leik_w(EX_P), True, "4 encoches inatteignables"),
+              ("A · camps", G.A_w(EX_P), False, "4 et 5 confondus : ① à 0,88"),
+              ("B · Leik redressé", G.B_w(EX_P), False, "① collé au sommet : 0,99")]
+    fig, axes = plt.subplots(1, 4, figsize=(17.4, 3.55), gridspec_kw=dict(wspace=.0))
+    for ax, (nm, W, nt, note) in zip(axes, panels):
+        if nt:
+            for k in range(4):
+                a_, b_, c_ = [G.xy(G.w_of_td(x, y)) for x, y in ((k / 4, 0), ((2 * k + 1) / 8, .25), ((k + 1) / 4, 0))]
+                ax.add_patch(Polygon([a_, b_, c_], closed=True, fc="white", ec=MUTED, hatch="////", lw=1, zorder=4))
+        G.draw_frame(ax, labels=False, rail=True, lw=2.4)
+        ax.text(G.V_D[0], G.V_D[1] + .075, "To debate", ha="center", va="bottom", color=G.DEBATE_TXT, fontsize=13.5, fontweight="bold")
+        ax.text(G.V_A[0] + .02, -.075, "To adopt", ha="right", va="top", color=G.ADOPT_TXT, fontsize=12.5, fontweight="bold")
+        ax.text(G.V_R[0] - .02, -.075, "To reject", ha="left", va="top", color=G.REJECT_TXT, fontsize=12.5, fontweight="bold")
+        tau_line(ax)
+        code = G.classify_code(W, TAU, DELTA)
+        X = G.xy(W)
+        for j in range(4):
+            marker(ax, *X[j], EXAMPLES[j][0], G.VCOL[VNAMES[int(code[j])]], s=400, fs=12.5)
+        ax.text(-.04, H + .36, nm, ha="left", va="bottom", fontsize=19, fontweight="bold")
+        ax.text(-.04, H + .27, note, ha="left", va="center", fontsize=14, color=INK)
+        ax.set_xlim(-.06, 1.08); ax.set_ylim(-.15, H + .48)
+    save(fig, "p4_exemples_ecrans")
 
 
 # ------------------------------------------------------------------ p5 : halos bayésiens et erreur vs n
