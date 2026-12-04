@@ -48,6 +48,19 @@ def fr(x, n=2):
     return f"{x:.{n}f}".replace(".", ",")
 
 
+def luminance(h):
+    """Luminance relative (WCAG) d'une couleur #RRGGBB : choisit l'encre d'une étiquette posée sur un aplat."""
+    c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    r, g, b = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in c]
+    return .2126 * r + .7152 * g + .0722 * b
+
+
+def swatch(ax, x, y, col, s=210, transform=None):
+    """Pastille carrée d'une mesure : sa nuance, cernée de carbone, à côté de son nom (blocs 2, 3 et 4)."""
+    ax.scatter([x], [y], s=s, marker="s", color=col, edgecolor=G.MEAS_EDGE, lw=1.1, zorder=9, clip_on=False,
+               **({} if transform is None else {"transform": transform}))
+
+
 MEAS = [("leik", "Leik", LEIK_C), ("gini", "Gini", G.GINI_C), ("tw", "Tastle–Wierman", G.TW_C), ("vde", "van der Eijk", G.VDE_C)]
 
 
@@ -61,7 +74,7 @@ DIST6 = [("Uniforme", [20, 20, 20, 20, 20]), ("Centre + extrêmes", [25, 0, 50, 
 def p2():
     fig = plt.figure(figsize=(8.6, 4.1))
     for m, (nm, _, col) in enumerate(MESURES):
-        fig.patches.append(Rectangle((.03 + m * .245, .948), .022, .036, transform=fig.transFigure, color=col, figure=fig))
+        fig.patches.append(Rectangle((.03 + m * .245, .948), .022, .036, transform=fig.transFigure, fc=col, ec=G.MEAS_EDGE, lw=.9, figure=fig))
         fig.text(.058 + m * .245, .966, nm, ha="left", va="center", fontsize=14.5, fontweight="bold")
     for j, (nm, pct) in enumerate(DIST6):
         r, c = divmod(j, 3)
@@ -74,12 +87,13 @@ def p2():
         bx = fig.add_axes([x0, y0, .29, .26])
         vals = [float(f(p)) for _, f, _ in MESURES]
         ys = np.arange(4)[::-1]
-        bx.barh(ys, vals, color=[mc for *_, mc in MESURES], height=.72, edgecolor="white", lw=1)
-        for y, v in zip(ys, vals):
+        bx.barh(ys, vals, color=[mc for *_, mc in MESURES], height=.7, edgecolor=G.MEAS_EDGE, lw=.9, zorder=3)
+        for y, v, (*_, mc) in zip(ys, vals, MESURES):
             if v > .7:
-                bx.text(v - .03, y, fr(v), ha="right", va="center", fontsize=13, fontweight="bold", color="white")
+                bx.text(v - .03, y, fr(v), ha="right", va="center", fontsize=13, fontweight="bold", zorder=4,
+                        color="white" if luminance(mc) < .4 else INK)
             else:
-                bx.text(v + .03, y, fr(v), ha="left", va="center", fontsize=13, fontweight="bold", color=INK)
+                bx.text(v + .03, y, fr(v), ha="left", va="center", fontsize=13, fontweight="bold", color=INK, zorder=4)
         bx.set_xlim(0, 1); bx.set_ylim(-.6, 3.6)
         bx.set_yticks([]); bx.set_xticks([0, .5, 1]); bx.set_xticklabels([])
         bx.grid(axis="x", color=GRID, zorder=0)
@@ -138,8 +152,9 @@ def hist_cards(fig, y0, h, x0=.012, step=.2467, w=.236, fs=18):
 DOM_SUB = {"leik": "triangle, encoches de ¼", "gini": "cloche 4t(1−t), arches de ¼",
            "tw": "cloche d'entropie H(t)", "vde": "triangle, encoches de ⅛"}
 EXACT = {"leik": (True, True), "gini": (True, True), "tw": (True, False), "vde": (False, False)}
-SOFT = "#F0F4FD"                                           # blue-50
+SOFT = "#F5F5F5"                                           # neutral-100
 P3_SIZE = (17.4, 6.58)
+DOM_FILL = "#EBEBEB"                                       # intérieur des domaines : carbone à 8 %
 
 
 def p3():
@@ -153,9 +168,9 @@ def p3():
         a = fig.add_axes([.052 + i * .2467, .075, .196, .36])
         lo, up = G.bounds(key, ts)
         ue, le = EXACT[key]
-        a.fill_between(ts, lo, up, color=col, alpha=.15, lw=0, zorder=1)
-        a.plot(ts, up, color=col, lw=3.2, ls="-" if ue else (0, (5, 3)), zorder=3)
-        a.plot(ts, lo, color=col, lw=2.4, ls="-" if le else (0, (5, 3)), zorder=3)
+        a.fill_between(ts, lo, up, color=DOM_FILL, lw=0, zorder=1)
+        a.plot(ts, up, color=G.CARBON, lw=3.2, ls="-" if ue else (0, (5, 3)), zorder=3)
+        a.plot(ts, lo, color=G.CARBON, lw=2.4, ls="-" if le else (0, (5, 3)), zorder=3)
         d = G.dissensus(EX_P, key)
         for j in range(4):
             shape_marker(a, t[j], d[j], j, s=560, fs=14.5)
@@ -164,7 +179,8 @@ def p3():
         a.set_yticks([0, .5, 1]); a.set_yticklabels(["0", "½", "1"] if i == 0 else [], fontsize=14.5)
         a.tick_params(axis="x", pad=11)
         a.grid(color=GRID, zorder=0)
-        a.text(0, 1.13, nm, transform=a.transAxes, ha="left", va="bottom", fontsize=20, color=INK, fontfamily=G.DISP)
+        swatch(a, .03, 1.185, col, s=230, transform=a.transAxes)
+        a.text(.085, 1.13, nm, transform=a.transAxes, ha="left", va="bottom", fontsize=20, color=INK, fontfamily=G.DISP)
         a.text(0, 1.035, DOM_SUB[key], transform=a.transAxes, ha="left", va="bottom", fontsize=14.5, color=MUTED)
         a.set_xlabel("t : position", fontsize=14.5, labelpad=1)
         if i == 0:
@@ -238,14 +254,17 @@ def p5():
         ax = fig.add_axes([.005 + i * .25, .0, .24, .86])
         Wg = G.to_screen(tg, G.dissensus(Pg, key), key)
         Xg = G.xy(Wg)
-        ax.scatter(Xg[:, 0], Xg[:, 1], s=4, color=col, alpha=.32, lw=0, zorder=2)
+        ax.scatter(Xg[:, 0], Xg[:, 1], s=4, color=G.CARBON, alpha=.2, lw=0, zorder=2)
         G.draw_frame(ax, labels=False, rail=True, lw=2.4)
         W = G.to_screen(G.tmean(EX_P), G.dissensus(EX_P, key), key)
         X = G.xy(W)
         for j in range(4):
             shape_marker(ax, *X[j], j, s=250, fs=10)
-        ax.text(.5, H + .09, nm, ha="center", va="bottom", fontsize=14.5, fontfamily=G.DISP, color=INK)
+        lab = ax.text(.53, H + .09, nm, ha="center", va="bottom", fontsize=14.5, fontfamily=G.DISP, color=INK)
         ax.set_ylim(-.08, H + .26)
+        fig.canvas.draw()
+        bb = lab.get_window_extent().transformed(ax.transData.inverted())
+        swatch(ax, bb.x0 - .075, (bb.y0 + bb.y1) / 2, col, s=120)
     save(fig, "p5_ecrans")
 
 

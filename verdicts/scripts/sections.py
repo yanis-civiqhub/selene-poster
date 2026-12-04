@@ -230,7 +230,7 @@ def bloc_mcp():
         </table>
         <p class="md"><b>One-to-many.</b> Une conversation relie un agent à un humain. Par le MCP, un seul agent lit l’avis de N humains à la fois (<i>one agent to many humans</i>), et seulement en agrégat : le serveur ne reçoit que des histogrammes, jamais un vote individuel.</p>
         <p class="md"><b>Sept outils, en lecture seule</b> : {tools}. Chaque réponse rappelle ses réglages : elle peut être recalculée. {tag("num", "vérifié")}</p>
-        <p class="xs mute">Source : <code>services/mcp</code> du dépôt <code>civiqhub-selene</code>, version de développement 0.1.0.dev0, pas encore publiée.</p>
+        <p class="xs mute">Source : <code>services/mcp</code> du dépôt <code>civiqhub-selene</code>, 0.1.0.dev0 ; image publique <code>ghcr.io/civiqhub/selene-mcp</code> (pied de page).</p>
       </div>
     </div>'''
 

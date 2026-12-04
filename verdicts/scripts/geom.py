@@ -30,7 +30,7 @@ SEED = 20261203
 K, M = 5, 4
 
 # ------------------------------------------------------------------ couleurs (palette de marque SELENE)
-# Toutes les teintes viennent de la palette de marque (selene-web, design-system/tokens/source/brand.json).
+# Thème carbone et blanc ; les teintes viennent de la palette de marque (selene-web, design-system/tokens/source/brand.json).
 # Verdicts, comme les jetons de l'interface : To debate = accent-violet, To reject = likert-lm2 (« pas du tout d'accord »),
 # To adopt = likert-l2 (« tout à fait d'accord »). Ces trois teintes sont réservées aux verdicts.
 DEBATE, ADOPT, REJECT = "#7637BD", "#285786", "#D97858"        # traits, points : violet-600, likert-l2, likert-lm2
@@ -39,13 +39,14 @@ DEBATE_TXT, ADOPT_TXT, REJECT_TXT = "#622C9E", "#285786", "#861D14"   # texte : 
 UNCERTAIN_TXT = "#666666"                                       # neutral-600
 INDIFF, UNCERTAIN, INK, MUTED, GRID = "#999999", "#E3DEDE", "#141414", "#666666", "#E5E5E5"   # neutral-400, likert-l0, ink, 600, 300
 OFF = "#CCCCCC"                                                 # barres hors budget (noir à 20 %)
-NAVY, PRIMARY = "#141E4A", "#2C448B"                            # blue-950, blue-800
+CARBON, CARBON2 = "#1F1F1E", "#333333"                         # neutral-carbon, neutral-800 : le thème du poster
 LIKERT = ["#D97858", "#FFA67C", "#E3DEDE", "#4794DF", "#285786"]   # lm2 lm1 l0 l1 l2
 VCOL = {"debate": DEBATE_FILL, "adopt": ADOPT, "reject": REJECT, "indifferent": INDIFF, "uncertain": UNCERTAIN}
-# Mesures et repères (jamais les teintes de verdict) : Leik, mesure par défaut, à l'encre bleu nuit ; les trois autres
-# en teal-vivid-700, olive-800 et raspberry-800 (séparation vérifiée en vision normale et daltonienne, toujours étiquetées).
-LEIK_C, GINI_C, TW_C, VDE_C = NAVY, "#3BA49C", "#A09218", "#B03350"
-VAR_C, ISO_T, ISO_D = "#999999", GINI_C, TW_C
+# Mesures : quatre nuances de carbone, de la plus sombre (Leik, mesure par défaut) à la plus claire, toujours cernées
+# de carbone et toujours nommées. La couleur reste réservée aux votes (Likert) et aux verdicts.
+LEIK_C, GINI_C, TW_C, VDE_C = CARBON, "#666666", "#A6A6A6", "#D9D9D9"
+MEAS_EDGE = CARBON
+VAR_C, ISO_T, ISO_D = "#999999", "#666666", "#A6A6A6"
 # Densité (séquentielle, neutre) : ne se confond avec aucun verdict
 DENS_COLORS = ["#FAFAFA", "#E5E5E5", "#B0B0B0", "#666666", "#333333", "#141414"]
 

@@ -16,18 +16,19 @@ CSS = r"""
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/bricolage-grotesque-latin-ext-opsz-normal.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/bricolage-grotesque-latin-opsz-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light dark;
-/* Palette de marque SELENE (selene-web, design-system/tokens/source/brand.json). En clair et à l'impression, chaque valeur est une primitive de la palette. */
---page:light-dark(#C0CAE7,#070B14);--paper:light-dark(#E2E8FA,#101928);--card:light-dark(#FFFFFF,#18243A);--soft:light-dark(#F0F4FD,#1E2D44);--soft2:light-dark(#E2E8FA,#243A7E);
---ink:light-dark(#141414,#E8EDF6);--ink2:light-dark(#333333,#C0CAE7);--mute:light-dark(#666666,#8A9DB5);--hair:light-dark(#C0CAE7,#33435F);--rule:light-dark(#9FACD4,#5A7EC8);
---chrome:#141E4A;--onc:#FFFFFF;--onc2:#C0CAE7;--accent:#FAD870;--hbar:light-dark(#141E4A,#2C448B);--primary:light-dark(#2C448B,#9FACD4);
+/* Thème carbone et blanc. Noir carbone #1F1F1E et gris neutres de la palette de marque SELENE (selene-web, brand.json) ;
+   la couleur est réservée aux votes (Likert) et aux verdicts. */
+--page:light-dark(#D4D4D4,#0A0A0A);--paper:light-dark(#E5E5E5,#141414);--card:light-dark(#FFFFFF,#1F1F1E);--soft:light-dark(#F5F5F5,#2B2B2A);--soft2:light-dark(#EFEFEF,#333333);
+--ink:light-dark(#141414,#F5F5F5);--ink2:light-dark(#333333,#E5E5E5);--mute:light-dark(#666666,#B0B0B0);--hair:light-dark(#E5E5E5,#3D3D3C);--rule:light-dark(#B0B0B0,#666666);
+--chrome:#1F1F1E;--onc:#FFFFFF;--onc2:#B8B8B8;--accent:#FFFFFF;--hbar:light-dark(#1F1F1E,#333333);--primary:light-dark(#1F1F1E,#F5F5F5);
 --debate:light-dark(#8B4BD3,#A673E0);--debate-fg:light-dark(#622C9E,#C29CEC);
 --adopt:light-dark(#285786,#4794DF);--adopt-fg:light-dark(#285786,#87B1DA);
 --reject:#D97858;--reject-fg:light-dark(#861D14,#F5A69F);
---indiff:light-dark(#E3DEDE,#6A5A5A);--unsure:light-dark(#666666,#C0CAE7);--dot:light-dark(#666666,#C0CAE7);
---okc:light-dark(#4E8566,#74D69F);--koc:light-dark(#C23B6E,#FEA7B9);
+--indiff:light-dark(#E3DEDE,#6A5A5A);--unsure:light-dark(#666666,#C9C9C9);--dot:light-dark(#666666,#C9C9C9);
+--okc:light-dark(#4E8566,#74D69F);--koc:light-dark(#B82010,#F5A69F);
 --lk1:#D97858;--lk2:#FFA67C;--lk3:light-dark(#E3DEDE,#8A8282);--lk4:#4794DF;--lk5:light-dark(#285786,#4A6EC0);
---b-dem:light-dark(#141E4A,#E8EDF6);--b-num:light-dark(#2D7B75,#68D8D1);--b-cho:light-dark(#837E1A,#DBD558);--b-hyp:light-dark(#333333,#C0CAE7);
---code:light-dark(#F0F4FD,#101928);--figbg:#fff;--disp:"Bricolage Grotesque","Inter",system-ui,sans-serif}
+--b-dem:light-dark(#1F1F1E,#F5F5F5);--b-num:light-dark(#666666,#B0B0B0);--b-cho:light-dark(#333333,#E5E5E5);--b-hyp:light-dark(#333333,#E5E5E5);
+--code:light-dark(#F5F5F5,#141414);--figbg:#fff;--disp:"Bricolage Grotesque","Inter",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -42,20 +43,20 @@ body{background:var(--page);color:var(--ink);font:16px/1.5 Inter,"Inter Display"
 .stage{overflow:auto;padding:16px max(2vw,16px)}
 .fit{position:relative;margin-inline:auto}
 .poster{position:absolute;top:0;left:0;width:5945px;height:4205px;transform-origin:0 0;background:var(--paper);color:var(--ink);font-size:33px;line-height:1.38;
- display:grid;grid-template-rows:240px 930px 1330px 1205px 330px;gap:34px;padding:0 56px 34px;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+ display:grid;grid-template-rows:240px 930px 1330px 1205px 364px;gap:34px;padding:0 56px;box-shadow:0 2px 12px rgba(0,0,0,.18)}
 .tband{margin:0 -56px;background:var(--chrome);color:var(--onc);display:grid;grid-template-columns:1fr auto;gap:70px;align-items:center;padding:0 80px;overflow:hidden}
 .kick{margin:0 0 6px;font-size:29px;line-height:1.2;color:var(--onc2);font-weight:500;letter-spacing:.01em;white-space:nowrap}
 .kick b{font-family:var(--disp);font-weight:800;font-size:36px;letter-spacing:.14em;color:#fff;margin-right:12px}
-.kick b::after{content:"·";color:var(--accent);margin-left:12px;letter-spacing:0}
+.kick b::after{content:"·";color:var(--onc2);margin-left:12px;letter-spacing:0}
 .kick em{font-style:normal;font-weight:800;color:var(--accent)}
 .tband h1{margin:0;font-family:var(--disp);font-size:134px;line-height:1;letter-spacing:-.02em;font-weight:800}
 .tband .sub{margin:12px 0 0;font-family:var(--disp);font-size:37px;line-height:1.25;font-weight:400;color:var(--onc2)}
 .tband .sub b{color:#fff;font-weight:700}
 .tmeta{display:flex;align-items:center;gap:44px;text-align:right;color:var(--onc2)}
 .who{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.who .lbl{font-size:24px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);line-height:1}
+.who .lbl{font-size:24px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--onc2);line-height:1}
 .who .names{margin:0;font-family:var(--disp);font-size:42px;font-weight:600;line-height:1.2;color:#fff;letter-spacing:-.005em}
-.who .names i{font-style:normal;color:var(--accent);margin:0 .45em;font-weight:400}
+.who .names i{font-style:normal;color:var(--onc2);margin:0 .45em;font-weight:400}
 .who .ev{display:flex;align-items:center;gap:22px;font-size:27px;line-height:1.2;color:var(--onc2);margin-top:6px}
 .tmeta .rule{width:2px;align-self:stretch;margin:36px 0;background:rgba(255,255,255,.22)}
 .adopt-logo{display:block;height:300px;width:auto;margin:-24px -150px -36px -70px}
@@ -120,16 +121,27 @@ ol.prior li b{display:block;font-size:37px;line-height:1.2}
 .st i{font:800 34px/1 Inter,sans-serif;font-style:normal;background:var(--hbar);color:#fff;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .st b{font-size:31px;line-height:1.1;display:block}
 .st code{font-size:28px;display:block;overflow-wrap:anywhere}
-.bband{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,2.6fr) auto;gap:12px 30px;background:var(--card);padding:12px 28px;border-top:12px solid var(--chrome);border-radius:22px;min-height:0;overflow:hidden}
-.take .k{font-family:var(--disp);font-size:48px;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin-bottom:2px;color:var(--primary)}
-.take p{font-size:31px;line-height:1.3}
-.refs{font-size:20.5px;line-height:1.22;columns:3;column-gap:22px}
-.refs h3{column-span:all;margin:0 0 2px;font-size:25px;line-height:1.2}
-.refs p{margin:0 0 3px;break-inside:avoid}
-.logos{grid-column:6;grid-row:1/3;align-self:stretch;display:flex;align-items:center;gap:38px;background:#fff;border:2px solid var(--hair);border-radius:18px;padding:0 34px}
-.logos img{display:block;width:auto;flex:none}
-.logos .sep{width:2px;align-self:stretch;margin:34px 0;background:#E5E5E5;flex:none}
-.foot{grid-column:1/6;font-size:21px;line-height:1.2;color:var(--mute);display:flex;justify-content:space-between;gap:20px}
+.bband{margin:0 -56px;background:var(--chrome);color:var(--onc);display:grid;grid-template-columns:minmax(0,1.42fr) auto minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto;gap:10px 56px;padding:24px 80px 22px;min-height:0;overflow:hidden}
+.takes{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;align-content:space-between}
+.take .k{font-family:var(--disp);font-size:44px;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin-bottom:3px;color:#fff}
+.take p{font-size:27.5px;line-height:1.28;color:var(--onc2)}
+.oss{display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.oss-top{display:flex;gap:44px}
+.oss-i{display:flex;align-items:center;gap:18px}
+.oss-i .ic{flex:none;width:68px;height:68px;border-radius:14px;background:#fff;color:var(--chrome);display:flex;align-items:center;justify-content:center}
+.oss-i .ic svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.oss-i b{display:block;font-family:var(--disp);font-size:40px;line-height:1.05;font-weight:800;letter-spacing:-.01em;color:#fff}
+.oss-i small{display:block;font-size:23px;line-height:1.2;color:var(--onc2);margin-top:3px}
+.oss-i.cmd small{margin:0 0 4px}
+.oss-i.cmd code{display:inline-block;background:#fff;color:var(--chrome);font-size:29px;font-weight:500;line-height:1;padding:9px 18px 8px;border-radius:10px;white-space:nowrap}
+.oss-i.cmd code i{font-style:normal;color:#8A8A8A;margin-right:.6em;user-select:none}
+.refs{font-size:20.5px;line-height:1.22;columns:2;column-gap:28px;color:var(--onc2)}
+.refs h3{column-span:all;margin:0 0 4px;font-size:25px;line-height:1.2;color:#fff}
+.refs p{margin:0 0 4px;break-inside:avoid}
+.logos{grid-column:4;grid-row:1/3;align-self:stretch;display:flex;align-items:center;gap:64px}
+.logos img{display:block;height:100%;width:auto;flex:none}
+.foot{grid-column:1/4;font-size:21px;line-height:1.2;color:var(--onc2);display:flex;justify-content:space-between;gap:20px}
+.foot b{color:#fff}
 @font-face{font-family:"LM Math";src:url("fonts/latinmodern-math.otf") format("opentype")}
 math{font-family:"LM Math","Latin Modern Math","STIX Two Math","Cambria Math",serif;font-size:1.08em}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
@@ -206,10 +218,20 @@ BODY = r"""
 {{ROWS}}
 <!-- ============================ BANDEAU BAS ============================ -->
 <footer class="bband">
-  <div class="take"><div class="k">1 cran = 1</div><p>Leik : le coût du transport optimal vers le consensus le plus proche.</p></div>
-  <div class="take"><div class="k">4 mesures</div><p>Une seule position, le vote moyen ; le dissensus se choisit.</p></div>
-  <div class="take"><div class="k">Tout le triangle</div><p>Un redressement vertical par mesure, purement graphique.</p></div>
-  <div class="take"><div class="k">Deux rayons, deux budgets</div><p>N<sub>D</sub> débats et N<sub>A</sub> adoptions fixent r<sub>D</sub> et r<sub>C</sub> ; α en garde-fou.</p></div>
+  <div class="takes">
+    <div class="take"><div class="k">1 cran = 1</div><p>Leik : le coût du transport optimal vers le consensus le plus proche.</p></div>
+    <div class="take"><div class="k">4 mesures</div><p>Une seule position, le vote moyen ; le dissensus se choisit.</p></div>
+    <div class="take"><div class="k">Tout le triangle</div><p>Un redressement vertical par mesure, purement graphique.</p></div>
+    <div class="take"><div class="k">Deux rayons, deux budgets</div><p>N<sub>D</sub> débats et N<sub>A</sub> adoptions fixent r<sub>D</sub> et r<sub>C</sub> ; α en garde-fou.</p></div>
+  </div>
+  <div class="oss" aria-label="Open source">
+    <div class="oss-top">
+      <div class="oss-i"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4.5l-3.2 15"/></svg></span><div><b>Open source</b><small>github.com/civiqhub/civiqhub-selene</small></div></div>
+      <div class="oss-i"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M7.5 20.5h9M5 6.5h14M5 6.5l-3 7.2a3 3 0 0 0 6 0zM19 6.5l-3 7.2a3 3 0 0 0 6 0z"/></svg></span><div><b>Licence Apache 2.0</b><small>libre d’usage, de modification et de redistribution</small></div></div>
+    </div>
+    <div class="oss-i cmd"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M6.5 9.5l3 2.5-3 2.5M12 15h5"/></svg></span><div><small>Le moteur, en bibliothèque Python</small><code><i>$</i>pip install civiqhub-selene</code></div></div>
+    <div class="oss-i cmd"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l8 4.4v9.6l-8 4.4-8-4.4V7.2zM4 7.2l8 4.5 8-4.5M12 11.7v9.5M8 5l8 4.5"/></svg></span><div><small>Le serveur MCP, en image Docker open source</small><code><i>$</i>docker run -p 127.0.0.1:8765:8765 ghcr.io/civiqhub/selene-mcp</code></div></div>
+  </div>
   <div class="refs">
     <h3>Références (toutes vérifiées en ligne)</h3>
     <p>Balinski M., Laraki R. (2007). <i>PNAS</i> 104(21), 8720–8725.</p>
@@ -222,15 +244,12 @@ BODY = r"""
     <p>Yitzhaki S. (2003). <i>Metron</i> 61(2), 285–316.</p>
   </div>
   <div class="logos" aria-label="Institutions">
-    <img src="assets/logos/polytechnique.png" alt="École polytechnique, Université Paris-Saclay" height="232">
-    <span class="sep"></span>
-    <img src="assets/logos/hec-paris.png" alt="HEC Paris" height="128">
-    <span class="sep"></span>
-    <img src="assets/logos/ens-paris-saclay.png" alt="École normale supérieure Paris-Saclay" height="128">
-    <span class="sep"></span>
-    <img src="assets/logos/mva.png" alt="Master Mathématiques, Vision, Apprentissage (MVA)" height="214">
+    <img src="assets/logos/polytechnique-white.png" alt="École polytechnique, Université Paris-Saclay">
+    <img src="assets/logos/hec-paris-white.png" alt="HEC Paris">
+    <img src="assets/logos/ens-paris-saclay-white.png" alt="École normale supérieure Paris-Saclay">
+    <img src="assets/logos/mva-white.png" alt="Master Mathématiques, Vision, Apprentissage (MVA)">
   </div>
-  <div class="foot"><span><b>Brouillon, proposition du 4 déc. 2026.</b> Données synthétiques uniquement, aucune appartenance individuelle. Dossier mathématique, scripts et graine 20261203 dans <code>verdicts/</code>.</span><span>SELENE · Semantic and Entropic Likert Embeddings across a Network of Entities · Apache-2.0</span></div>
+  <div class="foot"><span><b>Brouillon, proposition du 4 déc. 2026.</b> Données synthétiques uniquement, aucune appartenance individuelle. Dossier mathématique, scripts et graine 20261203 dans <code>verdicts/</code>.</span><span>SELENE · Semantic and Entropic Likert Embeddings across a Network of Entities</span></div>
 </footer>
 
 </article></div></div>

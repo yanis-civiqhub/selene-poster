@@ -22,28 +22,48 @@ hors des trois disques, il est **Uncertain**. Les régions portent les noms de l
 `scripts/sections.py`, libellés de `scripts/hero_svg.py`) ; « Uncertain » remplace « Indifferent » (4 décembre 2026).
 La règle vit dans `scripts/geom.py` (`pole_dist`, `disc_power`, `classify_discs`).
 
-**Direction artistique** (4 décembre 2026) : toutes les couleurs viennent de la palette de marque
-(`design-system/tokens/source/brand.json` de `selene-web`).
+**Direction artistique** (4 décembre 2026, thème carbone) : le poster est en carbone et blanc, sans bleu ni jaune
+dans le thème. Toutes les couleurs viennent de la palette de marque (`design-system/tokens/source/brand.json` de
+`selene-web`) ; la couleur est réservée aux votes (Likert) et aux verdicts.
 
 | Rôle | Couleur |
 | --- | --- |
-| Chrome (en-tête, barres de titre) | bleu nuit `#141E4A` (blue-950), accent jaune `#FAD870` (pastilles numérotées, initiales) |
-| Papier, cartes, encadrés | `#E2E8FA` (blue-100), blanc, `#F0F4FD` (blue-50) ; messages clés en `#2C448B` (blue-800) |
+| Chrome (en-tête, barres de titre, pied de page à fond perdu) | carbone `#1F1F1E` (neutral-carbon), texte et pastilles numérotées en blanc |
+| Papier, cartes, encadrés | gris clair `#E5E5E5`, blanc, `#F5F5F5` ; texte `#141414`, texte secondaire `#666666` |
 | To debate | violet `#8B4BD3` (accent-violet-500 de l'interface ; trait `#7637BD`, texte `#622C9E`) |
 | To reject | orange `#D97858`, le même que « Pas du tout d'accord » (Likert 1) ; texte `#861D14` |
 | To adopt | bleu `#285786`, le même que « Tout à fait d'accord » (Likert 5) |
 | Uncertain | gris `#E3DEDE` (Likert 3), texte `#666666` |
-| Mesures | Leik bleu nuit `#141E4A`, Gini sarcelle `#3BA49C`, Tastle–Wierman olive `#A09218`, van der Eijk framboise `#B03350` |
+| Mesures | quatre tons de carbone, du plus sombre au plus clair : Leik `#1F1F1E`, Gini `#666666`, Tastle–Wierman `#A6A6A6`, van der Eijk `#D9D9D9` |
 
-Les trois teintes de verdict ne servent qu'aux verdicts ; les quatre teintes de mesure sont toujours accompagnées
-du nom de la mesure (validation daltonisme : ΔE minimal 14,3 entre voisines). Les constantes vivent dans
-`scripts/geom.py` et dans le bloc CSS de `scripts/build_poster.py`.
+Les trois teintes de verdict ne servent qu'aux verdicts. Les quatre tons de mesure (blocs 2, 3 et 4) sont toujours
+cernés de carbone et accompagnés du nom de la mesure, avec une pastille carrée du même ton à côté du nom ; l'écart
+de clarté entre tons voisins est de 16 au moins (ΔE OKLab × 100 : 27,1 ; 21,5 ; 16,0), et un ton gris ne dépend pas
+de la vision des couleurs. Les domaines et les nuages des blocs 3 et 4 sont tracés en carbone. Les constantes vivent
+dans `scripts/geom.py` (`CARBON`, `LEIK_C`, `GINI_C`, `TW_C`, `VDE_C`, `MEAS_EDGE`) et dans le bloc CSS de
+`scripts/build_poster.py`.
 
 ## Noms, logos et polices
 
 - En-tête : acronyme **SELENE** (_Semantic and Entropic Likert Embeddings across a Network of Entities_, nom canonique du dépôt `selene-web`), participants (Baptiste Vallée, Valentin Potié, Alexandre Noël, Basile Plus, Yanis Gomes), logo Adopt AI en haut à droite (version détourée `assets/logos/adopt-ai-on-dark.png`, issue de `figures/logos/` à la racine du dépôt).
-- Logos des institutions (École polytechnique, HEC Paris, ENS Paris-Saclay, master MVA) en bas à droite, sur une plaque blanche pour rester lisibles en thème sombre. Fichiers recadrés dans `assets/logos/`.
+- Logos des institutions (École polytechnique, HEC Paris, ENS Paris-Saclay, master MVA) en bas à droite, posés directement sur le pied carbone, sans plaque ni filet, tous à la même hauteur : celle de l'espace intérieur du pied. `scripts/trim_logos.py` recadre chaque fichier de `assets/logos/` sur son encre, rend le fond transparent et écrit une version blanche `*-white.png`, celle que le pied utilise.
 - Polices : **Bricolage Grotesque** pour les titres et sous-titres (poster et titres des figures), **Inter** pour tout le reste, Latin Modern Math pour les formules. Fichiers `woff2` dans `fonts/` (licence OFL, textes inclus), chargés par `@font-face` : le poster ne dépend plus de Google Fonts. Les figures matplotlib utilisent deux TTF statiques de `fonts/ttf/`, produits par `scripts/make_display_fonts.py` (`fonttools` et `brotli`).
+
+## Pied de page : open source
+
+Le pied carbone porte, de gauche à droite : les quatre messages clés, le bloc open source, les références et les logos.
+Le bloc open source met en avant quatre faits, vérifiés le 4 décembre 2026 :
+
+| Élément du pied | Fait vérifié |
+| --- | --- |
+| Open source, `github.com/civiqhub/civiqhub-selene` | dépôt public |
+| Licence Apache 2.0 | licence du dépôt et du paquet |
+| `pip install civiqhub-selene` | paquet publié sur PyPI, dernière version 0.3.0 (Python 3.11 ou plus) |
+| `docker run -p 127.0.0.1:8765:8765 ghcr.io/civiqhub/selene-mcp` | image publique du serveur MCP, publiée depuis `main` le 4 décembre 2026 ; elle démarre le transport HTTP sur le port 8765 avec l'exemple synthétique embarqué |
+
+La commande Docker du poster est volontairement courte : elle n'ouvre le port que sur la machine locale. `docs/mcp.md` de
+`civiqhub-selene` recommande, pour tout autre usage, d'épingler un condensat vérifié plutôt que l'étiquette `latest`
+et de fixer `SELENE_MCP_TOKEN`.
 
 ## Contenu
 
@@ -68,7 +88,7 @@ Les huit blocs du poster :
 5. **Le triangle des verdicts** : trois disques et leurs arcs, les deux rayons cotés (`r_D = 0,48`, `r_C = 0,51`), la corde entre deux disques qui se coupent, la zone Uncertain, nuage gris de 60 propositions synthétiques, zoom sur la proposition n° 17 (SVG en ligne, `hero_svg.py`) ; en dessous, la règle `classe(p)` par la puissance `π_k = ρ_k² − r_k²`.
 6. **Régler les deux rayons par des budgets** (proposition) : `N_D = 12` débats fixent `r_D`, la `N_D`-ième plus petite distance au pôle To debate ; `N_A = 25` adoptions fixent `r_C`, la `N_A`-ième plus petite distance au pôle To adopt hors du disque de débat ; `α = 0,35` (part maximale d'opposants) est un garde-fou qui plafonne `r_C`. Sur les 60 propositions : `r_D = 0,48`, `r_C = 0,51`, soit 12 To debate, 25 To adopt, 12 To reject, 11 Uncertain (`p7`, fonction `radii` de `figures_poster.py`).
 7. **L'algorithme**, de l'histogramme à la classe, en sept étapes ; le placement et le redressement dépendent de la mesure choisie, puis viennent les distances aux trois pôles, les rayons et la classe.
-8. **Le MCP : l'interface de l'agent avec le collectif** (deux colonnes) : « le MCP est à l'agent ce que la datavisualisation est à l'humain ». Schéma en ligne (`mcp_svg.py`) : les votes agrégés de N humains, le moteur, puis deux interfaces, la datavisualisation pour un humain et le serveur MCP `selene-mcp` pour un agent ; un seul agent lit ainsi tout un collectif (one-to-many). Les sept outils cités (`describe_pipeline`, `list_datasets`, `get_verdicts`, `get_item`, `place_histograms`, `sweep_setting`, `compare_settings`) et les réglages `debate_threshold` et `neutral_band` viennent de `services/mcp` du dépôt `civiqhub-selene` (`docs/mcp.md` au 4 décembre 2026, version de développement 0.1.0.dev0, pas encore publiée).
+8. **Le MCP : l'interface de l'agent avec le collectif** (deux colonnes) : « le MCP est à l'agent ce que la datavisualisation est à l'humain ». Schéma en ligne (`mcp_svg.py`) : les votes agrégés de N humains, le moteur, puis deux interfaces, la datavisualisation pour un humain et le serveur MCP `selene-mcp` pour un agent ; un seul agent lit ainsi tout un collectif (one-to-many). Les sept outils cités (`describe_pipeline`, `list_datasets`, `get_verdicts`, `get_item`, `place_histograms`, `sweep_setting`, `compare_settings`) et les réglages `debate_threshold` et `neutral_band` viennent de `services/mcp` du dépôt `civiqhub-selene` (`docs/mcp.md` au 4 décembre 2026, version de développement 0.1.0.dev0 ; image publique `ghcr.io/civiqhub/selene-mcp` depuis le 4 décembre 2026).
 
 Les formules sont en MathML (police Latin Modern Math, `fonts/latinmodern-math.otf`, licence GUST), écrites avec `scripts/mml.py` ;
 les rangées sont construites par `scripts/sections.py`. Le poster ne traite pas l'incertitude statistique (certitude, a posteriori) : « Uncertain » y désigne seulement la zone hors des trois disques.
@@ -80,6 +100,7 @@ Python 3.11 ou plus, `numpy`, `scipy`, `matplotlib`. Graine de base : 20261203.
 ```bash
 cd verdicts/scripts
 python make_display_fonts.py    # une fois : TTF des titres des figures
+python trim_logos.py            # une fois (Pillow) : logos recadrés, fond transparent, versions blanches
 python figures_poster.py        # figures p2, p3, p5, p7  (ou : python figures_poster.py p3)
 python build_poster.py          # écrit ../poster.html
 python run_all.py               # dossier : docs/resultats.txt et figures/dossier/ (environ une minute)
@@ -111,5 +132,8 @@ Chaque énoncé du poster porte l'une des marques : **démontré**, **vérifié*
 - Les rayons `r_D` et `r_C` découlent des budgets choisis (`N_D`, `N_A`, `α`) : ce sont des réglages, pas des constantes. Le passage des budgets aux rayons est une proposition ; l'interface, elle, règle les deux rayons à la main (0,40 et 0,15 par défaut).
 - Avec `r_C = 0,51 > ½`, les disques To adopt et To reject se coupent près du milieu de la base : la corde `t = ½` les départage.
 - Le moteur Python et le serveur MCP de `civiqhub-selene` appliquent encore des seuils droits (poids de débat ≥ `debate_threshold`, bande neutre sur la polarité) : la règle des trois disques n'existe aujourd'hui que dans l'interface et sur ce poster.
-- La palette de marque fournie n'a pas de violet : To debate reprend le violet de l'interface (`accent-violet`). Le chrome bleu nuit et jaune est un choix du poster ; le guide de marque réserve le carbone `#1F1F1E` aux supports de présentation.
+- La palette de marque fournie n'a pas de violet : To debate reprend le violet de l'interface (`accent-violet`).
+- `pip install civiqhub-selene` installe aujourd'hui la version 0.3.0, qui ne contient pas encore le triangle des verdicts (module `civiqhub_selene.ordinal`, présent seulement dans la version de développement 0.4.0.dev0). La commande du pied ne donnera le triangle qu'après la publication de la 0.4.0.
+- Les logos des institutions sont affichés en blanc sur le pied carbone (silhouettes produites par `trim_logos.py`) : un choix du poster, à valider au regard des chartes de chaque institution.
+- Les quatre tons de mesure sont un choix du poster ; le bleu, le sarcelle, l'olive et le framboise de la version précédente ont été retirés.
 - Le dossier mathématique (`docs/`) et ses figures décrivent encore l'état précédent (transformations A et B, incertitude, seuils droits τ et δ, ancienne palette) ; ils ne sont pas réalignés sur le poster.
