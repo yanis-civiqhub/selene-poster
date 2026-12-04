@@ -6,11 +6,12 @@ import geom as G
 import figures_poster as FP
 import hero_svg
 import mcp_svg
-from mml import M, e, frac, frK, sub, sup, row, mo, mi, mt, Sum, Min, under, sp, uo, SUM
+from mml import M, e, frac, frK, sub, sup, subsup, row, mo, mi, mt, Sum, Min, under, sp, uo, SUM
 
 P_ = FP.synth_props()
-TAU, DELTA, _W, _wd, _e, _g, _f, _el, CLS = FP.thresholds(P_)
-COUNTS = {k: int((CLS == k).sum()) for k in ("debate", "adopt", "reject", "indifferent")}
+T_ = FP.radii(P_)                      # deux rayons depuis les budgets (N_D, N_A, α)
+R_D, R_C, COUNTS = T_.r_d, T_.r_c, T_.counts
+assert T_.disjoint and COUNTS["debate"] == FP.ND and COUNTS["adopt"] == FP.NA and not T_.capped, (R_D, R_C, COUNTS)
 fr = FP.fr
 
 Fc = sub(e("F"), e("c"))
@@ -18,7 +19,12 @@ oneF = e("1 −") + Fc
 DL = sub(e("d"), e("L"))
 pk = sub(e("p"), e("k"))
 WD, WA, WR = sub(e("w"), e("D")), sub(e("w"), e("A")), sub(e("w"), e("R"))
-VERDICT = {"debate": "To debate", "adopt": "To adopt", "reject": "To reject", "indifferent": "Indifferent"}   # noms de l'interface (selene-web)
+VERDICT = {"debate": "To debate", "adopt": "To adopt", "reject": "To reject", "uncertain": "Uncertain"}   # noms de l'interface (selene-web)
+RD, RC = sub(e("r"), e("D")), sub(e("r"), e("C"))
+
+
+def rho(k, sq=False):
+    return subsup(e("ρ"), e(k), e("2")) if sq else sub(e("ρ"), e(k))
 
 
 def vname(k):
@@ -113,7 +119,7 @@ def bloc2():
 
 # ------------------------------------------------------------------ bloc 4
 def bloc4():
-    return '''    <figure><img src="figures/p3_domaines.png" alt="Quatre histogrammes de référence, dont une unanimité, placés dans le domaine (t, d) de chaque mesure : Leik triangle à encoches de un quart, Gini cloche 4t(1−t), Tastle–Wierman cloche d’entropie, van der Eijk triangle à encoches de un huitième"></figure>
+    return '''    <figure><img src="figures/p3_domaines.png" alt="Quatre histogrammes témoins, chacun repéré par une forme : rond pour l’unanimité, carré pour le rejet tiède, triangle pour les deux camps, losange pour l’uniforme. Les mêmes formes sont placées dans le domaine (t, d) de chaque mesure : Leik triangle à encoches de un quart, Gini cloche 4t(1−t), Tastle–Wierman cloche d’entropie, van der Eijk triangle à encoches de un huitième"></figure>
     <p class="xs mute">Trait plein : borne démontrée. Pointillé : borne calculée sur les 135 751 histogrammes de la grille au pas de 1/40, non démontrée. Dans les deux cas la borne est atteinte : le domaine est fermé.</p>'''
 
 
@@ -136,65 +142,78 @@ def bloc5():
 {tb}
     </table>
     <p class="sm">{M(e("t"))} inchangé, {M(e("d ↦"), dprime)} croissante à {M(e("t"))} fixé ({M(dprime, e("= 0"))} si {M(UU, e("="), ELL)}) : l’ordre des propositions ne change pas.</p>
-    <figure><img src="figures/p5_ecrans.png" alt="Les quatre écrans après redressement : nuages gris qui couvrent le triangle et les quatre histogrammes de référence"></figure>'''
+    <figure><img src="figures/p5_ecrans.png" alt="Les quatre écrans après redressement : les nuages couvrent tout le triangle et les quatre histogrammes témoins y gardent leur forme, rond, carré, triangle, losange"></figure>
+    <p class="xs mute">Mêmes formes qu’au bloc 3 : les quatre histogrammes témoins, sur chaque écran.</p>'''
 
 
-# ------------------------------------------------------------------ bloc 6
+# ------------------------------------------------------------------ bloc 6 : le triangle et la règle des trois disques
 def bloc6():
-    return f'''    {hero_svg.build()}'''
-
-
-# ------------------------------------------------------------------ bloc 7
-def bloc7():
-    tau = M(e("τ ="), sub(e("w"), row(e("D ,"), e("( N_D )"))))
-    delta = M(e("δ ="), sub(e("e"), e("( N_A )")), sp(".35em"), mt("sur"), sp(".35em"), e("{ w_D < τ , g ≤ α }"))
-    g = M(e("g = p_1 + p_2 ,"), sp(), e("f = p_4 + p_5 ,"), sp(), e("e = w_A − w_R"))
+    pik = e("π_k ( p )")
     rule = M(e("classe ( p ) ="), "<mrow><mo>{</mo><mtable columnalign=\"left left\">"
-             f"<mtr><mtd>{vname('debate')}</mtd><mtd>{e('w_D ≥ τ')}</mtd></mtr>"
-             f"<mtr><mtd>{vname('adopt')}</mtd><mtd>{e('e ≥ δ , g ≤ α')}</mtd></mtr>"
-             f"<mtr><mtd>{vname('reject')}</mtd><mtd>{e('e ≤ − δ , f ≤ α')}</mtd></mtr>"
-             f"<mtr><mtd>{vname('indifferent')}</mtd><mtd>{mt('sinon')}</mtd></mtr></mtable></mrow>", block=True)
-    return f'''    <ul class="pl sm">
-      <li><b>{M(e("N_D"))} débats</b> possibles dans le temps imparti → {tau}, le {M(e("N_D"))}-ième plus grand {M(WD)}.</li>
-      <li><b>α</b> : part maximale d’insatisfaits acceptée, avec {g}.</li>
-      <li><b>{M(e("N_A"))} propositions</b> applicables → {delta}.</li>
+             f"<mtr><mtd>{mt('verdict du pôle ')}{under(mi('argmin'), e('k ∈ { D , A , R }'))}{sp('.25em')}{pik}</mtd><mtd>{mt('si ')}{Min('k')}{sp('.25em')}{pik}{e('≤ 0')}</mtd></mtr>"
+             f"<mtr><mtd>{vname('uncertain')}</mtd><mtd>{mt('sinon')}</mtd></mtr></mtable></mrow>", block=True)
+    pi_def = M(pik, e("="), rho("k", True), e("( p ) −"), subsup(e("r"), e("k"), e("2")), e("≤ 0"))
+    return f'''    {hero_svg.build()}
+    <div class="eqb hl">{rule}</div>
+    <p class="sm"><b>Trois disques, deux rayons.</b> {M(rho("k"))} : distance du point au pôle {M(e("k"))} (côté du triangle = 1) ; {pi_def} dans le disque {M(e("k"))}. {M(RD)} règle To debate, un seul rayon {M(e("r_A = r_R ="), RC)} règle To adopt et To reject. Si deux disques se coupent, leur corde tranche (tirets). {tag("cho", "règle de l’interface")}</p>'''
+
+
+# ------------------------------------------------------------------ bloc 7 : deux rayons par budgets
+def bloc7():
+    r_d = M(RD, e("="), sub(e("ρ"), row(e("D ,"), e("( N_D )"))))
+    r_c = M(RC, e("="), sub(e("ρ"), row(e("A ,"), e("( N_A )"))))
+    g = M(e("g = p_1 + p_2"))
+    f = M(e("f = p_4 + p_5"))
+    more = M(e("t ≥ 1 −"), "<msqrt>" + row(subsup(e("r"), e("C"), e("2")), e("−"), frac(e("3"), e("4")), sup(e("d ′"), e("2"))) + "</msqrt>")
+    return f'''    <p class="sm">Les deux rayons se déduisent de deux budgets, par les distances {M(rho("D"))} et {M(rho("A"))} aux pôles (bloc 7). {tag("pro", "proposition")}</p>
+    <ul class="pl sm">
+      <li><b>{M(e("N_D"))} débats</b> possibles dans le temps imparti → {r_d}, la {M(e("N_D"))}-ième plus petite distance au pôle To debate.</li>
+      <li><b>{M(e("N_A"))} propositions</b> applicables → {r_c}, la {M(e("N_A"))}-ième plus petite distance au pôle To adopt, hors du disque de débat. To reject reçoit le même rayon.</li>
+      <li><b>α</b>, part maximale d’opposants, en garde-fou : {M(RC)} s’arrête avant la première proposition qui en compte plus ({g} côté To adopt, {f} côté To reject).</li>
     </ul>
-    <div class="eqb">{rule}</div>
-    <figure><img src="figures/p7_seuils.png" alt="Sur 60 propositions synthétiques : budget de 12 débats donnant tau = 0,48, budget de 25 adoptions parmi les éligibles donnant delta = 0,20"></figure>
-    <p class="sm">60 propositions synthétiques, {M(e(f"N_D = {FP.ND} , N_A = {FP.NA} , α = {fr(FP.ALPHA)}"))} : {COUNTS["debate"]} {VERDICT["debate"]}, {COUNTS["adopt"]} {VERDICT["adopt"]}, {COUNTS["reject"]} {VERDICT["reject"]}, {COUNTS["indifferent"]} {VERDICT["indifferent"]}. Variantes : {M(e("N_D = ⌊ T / θ ⌋"))} (séance T, débat θ) ; budget B : max {M(e("∑ e_i"))} sous {M(e("∑ c_i ≤ B"))}.</p>'''
+    <figure><img src="figures/p7_seuils.png" alt="Sur 60 propositions synthétiques : les distances au pôle To debate triées, le budget de 12 débats donne le rayon r_D = {fr(R_D)} ; hors du disque de débat, les distances au pôle To adopt triées, le budget de 25 adoptions donne le rayon r_C = {fr(R_C)} ; les propositions à plus de alpha d’opposants sont hachurées, la première est au-delà du rayon"></figure>
+    <p class="sm">60 propositions synthétiques, {M(e(f"N_D = {FP.ND} , N_A = {FP.NA} , α = {fr(FP.ALPHA)}"))} : {M(RD, e(f"= {fr(R_D)}"))}, {M(RC, e(f"= {fr(R_C)}"))} ; {COUNTS["debate"]} {VERDICT["debate"]}, {COUNTS["adopt"]} {VERDICT["adopt"]}, {COUNTS["reject"]} {VERDICT["reject"]}, {COUNTS["uncertain"]} {VERDICT["uncertain"]}. Le garde-fou ({M(RC, e(f"< {fr(T_.r_alpha)}"))}) ne joue pas ici.</p>
+    <p class="sm"><b>Ce que l’arc change.</b> To adopt exige {more} : plus une proposition divise, plus elle doit être favorable. Un seuil droit ne regardait que {M(e("t"))}.</p>'''
 
 
-# ------------------------------------------------------------------ bloc 8
+# ------------------------------------------------------------------ bloc 8 : l'algorithme
 def bloc8():
     p = np.array([38, 8, 4, 10, 40]) / 100
     t = float(G.tmean(p[None])[0]); d = float(G.leik_d(p[None])[0]); lo, up = (float(v) for v in G.bounds("leik", t))
     w = G.to_screen(t, d, "leik")
+    rD, rA, rR = (float(v) for v in G.pole_dist(w))
+    q34 = frac(e("3"), e("4"))
+    dist = (M(rho("D", True), e("= ( t −"), frac(e("1"), e("2")), sup(e(")"), e("2")), e("+"), q34, sup(e("( 1 − d ′ )"), e("2"))) + " ; "
+            + M(rho("A", True), e("="), sup(e("( 1 − t )"), e("2")), e("+"), q34, sup(e("d ′"), e("2"))) + " ; "
+            + M(rho("R", True), e("="), sup(e("t"), e("2")), e("+"), q34, sup(e("d ′"), e("2"))))
     steps = [("Entrée", M(e("n = ( n_1 , … , n_K )")) + ", mesure m, budgets " + M(e("( N_D , N_A , α )")), "n = (156, 33, 16, 41, 166)"),
              ("Proportions", M(e("p_k = n_k /"), Sum("k"), e("n_k ,"), sp(), Fc, e("="), Sum("k ≤ c"), pk), "p = (0,38 ; 0,08 ; 0,04 ; 0,10 ; 0,40)"),
              ("Placer le point selon la mesure <span class='v'>m</span>", M(e("t ="), frK("1"), Sum("k"), e("( k − 1 )"), pk) + " commun ; " + M(e("d = d_m ( p )"))
               + " dépend de " + M(e("m")) + " : " + M(DL) + ", " + M(sub(e("d"), e("G"))) + ", " + M(sub(e("d"), e("TW"))) + " ou " + M(sub(e("d"), e("vdE"))) + " (bloc 1)",
               f"Leik : t = {fr(t, 3)}, d = {fr(d)}"),
-             ("Transformer avec les bornes de <span class='v'>m</span>", M(dprime, e("= 2 min ( t , 1 − t )"), frac(row(e("d −"), ELL), row(UU, e("−"), ELL)), e(", w")) + " ; " + M(ELL, e(","), UU) + " propres à " + M(e("m")) + " (bloc 4)",
+             ("Transformer avec les bornes de <span class='v'>m</span>", M(dprime, e("= 2 min ( t , 1 − t )"), frac(row(e("d −"), ELL), row(UU, e("−"), ELL))) + " ; " + M(ELL, e(","), UU) + " propres à " + M(e("m")) + " (bloc 4)",
               f"Leik : d′ = 0,97 × 0,84 / 0,94 = {fr(w[1])}"),
-             ("Seuils", M(e("τ , δ")) + " depuis " + M(e("( N_D , N_A , α )")) + " sur toutes les propositions", f"τ = {fr(TAU)}, δ = {fr(DELTA)}"),
-             ("Classe", M(WD, e("≥ τ →"), vname("debate")) + " ; " + M(e("e ≥ δ , g ≤ α →"), vname("adopt")) + " ; " + M(e("e ≤ − δ , f ≤ α →"), vname("reject")) + " ; <span style='white-space:nowrap'>sinon Indifferent</span>", f"w_D = {fr(w[1])} ≥ τ → To debate")]
+             ("Distances aux trois pôles", dist, f"ρ_D = {fr(rD)}, ρ_A = {fr(rA)}, ρ_R = {fr(rR)}"),
+             ("Rayons", M(RD, e(","), RC) + " depuis " + M(e("( N_D , N_A , α )")) + " sur toutes les propositions (bloc 6)", f"r_D = {fr(R_D)}, r_C = {fr(R_C)}"),
+             ("Classe", "le disque qui contient le point ; s’il y en a deux, le plus petit " + M(rho("k", True), e("−"), subsup(e("r"), e("k"), e("2"))) + " ; aucun : Uncertain",
+              f"ρ_D = {fr(rD)} ≤ r_D = {fr(R_D)} → To debate")]
     li = "\n".join(f'      <div class="st"><i>{i + 1}</i><div><b>{a}</b><div class="f">{b}</div><div class="exv">{c}</div></div></div>'
                    for i, (a, b, c) in enumerate(steps))
-    assert w[1] >= TAU
+    assert rD <= R_D and str(G.classify_discs(w, R_D, R_C)) == "debate"
     return f'''    <div class="pipe">
 {li}
     </div>
-    <p class="xs mute">En gris : la proposition n° 17 du bloc 5, avec Leik.</p>'''
+    <p class="xs mute">En gris : la proposition n° 17 du bloc 5, avec Leik. Dans le triangle de côté 1, le point a pour abscisse {M(e("t"))} et pour hauteur {M(frac("<msqrt><mn>3</mn></msqrt>", e("2")), dprime)} : d’où les trois distances.</p>'''
 
 
 # ------------------------------------------------------------------ bloc MCP (bloc 8 du poster)
 def bloc_mcp():
     rows = [("Interface", "la datavisualisation", "le serveur MCP"),
             ("Il reçoit", "une image : position, région, couleur", "du JSON : verdict, position, réglages"),
-            ("Il agit", "déplace les seuils τ et δ", "passe <code>tau</code> et <code>delta</code> à l’outil"),
+            ("Il agit", "déplace les deux rayons", "passe <code>debate_threshold</code> et <code>neutral_band</code>"),
             ("Il contrôle", "les axes et la légende", "la version, la méthode, l’empreinte des données")]
     tr = "\n".join(f"          <tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
-    tools = ", ".join(f"<code>{t}</code>" for t in sorted(mcp_svg.TOOLS, key=["describe_pipeline", "list_datasets", "get_verdicts", "get_item", "place_histograms"].index))
+    tools = ", ".join(f"<code>{t}</code>" for t in mcp_svg.DOC_ORDER)
     return f'''    <p class="thesis">Le MCP est à l’agent ce que la datavisualisation est à l’humain : <span>une interface ergonomique pour interagir avec le collectif.</span></p>
     <div class="two">
       <figure class="dg">
@@ -210,7 +229,7 @@ def bloc_mcp():
           </tbody>
         </table>
         <p class="md"><b>One-to-many.</b> Une conversation relie un agent à un humain. Par le MCP, un seul agent lit l’avis de N humains à la fois (<i>one agent to many humans</i>), et seulement en agrégat : le serveur ne reçoit que des histogrammes, jamais un vote individuel.</p>
-        <p class="md"><b>Cinq outils, en lecture seule</b> : {tools}. Chaque réponse rappelle ses réglages : elle peut être recalculée. {tag("num", "vérifié")}</p>
+        <p class="md"><b>Sept outils, en lecture seule</b> : {tools}. Chaque réponse rappelle ses réglages : elle peut être recalculée. {tag("num", "vérifié")}</p>
         <p class="xs mute">Source : <code>services/mcp</code> du dépôt <code>civiqhub-selene</code>, version de développement 0.1.0.dev0, pas encore publiée.</p>
       </div>
     </div>'''
@@ -225,14 +244,14 @@ def rows():
 
 <!-- ============================ RANGÉE 2 ============================ -->
 <div class="row">
-{blk(3, "Quatre histogrammes, quatre mesures, quatre formes", bloc4(), "s2")}
+{blk(3, "Quatre histogrammes, quatre mesures, quatre domaines", bloc4(), "s2")}
 {blk(4, "Redresser chaque domaine en triangle", bloc5())}
 {blk(5, "Le triangle des verdicts", bloc6(), "hero")}
 </div>
 
 <!-- ============================ RANGÉE 3 ============================ -->
 <div class="row">
-{blk(6, "Régler les seuils par des budgets", bloc7())}
+{blk(6, "Régler les deux rayons par des budgets", bloc7())}
 {blk(7, "L’algorithme, de l’histogramme à la classe", bloc8())}
 {blk(8, "Le MCP : l’interface de l’agent avec le collectif", bloc_mcp(), "s2 mcp")}
 </div>

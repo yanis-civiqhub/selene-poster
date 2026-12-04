@@ -29,20 +29,25 @@ PROTO = os.path.join(HERE, "proto")
 SEED = 20261203
 K, M = 5, 4
 
-# ------------------------------------------------------------------ couleurs (charte)
-# Verdicts : violet (To debate), orange (To reject = Likert « pas du tout d'accord »), bleu (To adopt = Likert « tout à fait d'accord »).
-# Ces trois teintes sont réservées aux verdicts ; les mesures et les repères utilisent d'autres couleurs (ci-dessous).
-DEBATE, ADOPT, REJECT = "#7F45CC", "#285786", "#D97858"        # traits, points
-DEBATE_FILL = "#9B5DE5"                                         # aplats
-DEBATE_TXT, ADOPT_TXT, REJECT_TXT = "#6B3AB8", "#285786", "#A9482C"   # texte sur fond clair (contraste >= 5,7:1)
-UNCERTAIN_TXT = "#5E6674"
-INDIFF, UNCERTAIN, INK, MUTED, GRID = "#9E9898", "#C9C5C5", "#1F2430", "#7A7F89", "#E6E8EC"
+# ------------------------------------------------------------------ couleurs (palette de marque SELENE)
+# Toutes les teintes viennent de la palette de marque (selene-web, design-system/tokens/source/brand.json).
+# Verdicts, comme les jetons de l'interface : To debate = accent-violet, To reject = likert-lm2 (« pas du tout d'accord »),
+# To adopt = likert-l2 (« tout à fait d'accord »). Ces trois teintes sont réservées aux verdicts.
+DEBATE, ADOPT, REJECT = "#7637BD", "#285786", "#D97858"        # traits, points : violet-600, likert-l2, likert-lm2
+DEBATE_FILL = "#8B4BD3"                                         # aplats : accent-violet-500 (verdict-debate)
+DEBATE_TXT, ADOPT_TXT, REJECT_TXT = "#622C9E", "#285786", "#861D14"   # texte : violet-700, likert-l2, accent-red-900
+UNCERTAIN_TXT = "#666666"                                       # neutral-600
+INDIFF, UNCERTAIN, INK, MUTED, GRID = "#999999", "#E3DEDE", "#141414", "#666666", "#E5E5E5"   # neutral-400, likert-l0, ink, 600, 300
+OFF = "#CCCCCC"                                                 # barres hors budget (noir à 20 %)
+NAVY, PRIMARY = "#141E4A", "#2C448B"                            # blue-950, blue-800
 LIKERT = ["#D97858", "#FFA67C", "#E3DEDE", "#4794DF", "#285786"]   # lm2 lm1 l0 l1 l2
 VCOL = {"debate": DEBATE_FILL, "adopt": ADOPT, "reject": REJECT, "indifferent": INDIFF, "uncertain": UNCERTAIN}
-# Mesures et repères (jamais les teintes de verdict)
-LEIK_C, GINI_C, VAR_C, ISO_T, ISO_D = "#2F3542", "#2A8A9B", "#9AA0AA", "#2A8A9B", "#C08A10"
+# Mesures et repères (jamais les teintes de verdict) : Leik, mesure par défaut, à l'encre bleu nuit ; les trois autres
+# en teal-vivid-700, olive-800 et raspberry-800 (séparation vérifiée en vision normale et daltonienne, toujours étiquetées).
+LEIK_C, GINI_C, TW_C, VDE_C = NAVY, "#3BA49C", "#A09218", "#B03350"
+VAR_C, ISO_T, ISO_D = "#999999", GINI_C, TW_C
 # Densité (séquentielle, neutre) : ne se confond avec aucun verdict
-DENS_COLORS = ["#F4F5F7", "#D5D9E0", "#9CA3B0", "#5E6674", "#2F3542", "#14171D"]
+DENS_COLORS = ["#FAFAFA", "#E5E5E5", "#B0B0B0", "#666666", "#333333", "#141414"]
 
 
 # ------------------------------------------------------------------ bases
@@ -337,6 +342,32 @@ def classify_code(w, tau, delta):
     out = np.where(np.abs(e) < delta, 3, out)
     out = np.where(w[..., 1] >= tau, 0, out)
     return out
+
+
+# ------------------------------------------------------------------ règle des trois disques (interface, selene-web)
+POLES = ["debate", "adopt", "reject"]
+
+
+def pole_dist(w):
+    """Distances euclidiennes (ρ_D, ρ_A, ρ_R) du point de poids w = (w_R, w_D, w_A) aux trois sommets du triangle
+    équilatéral de côté 1 : ρ_D² = w_R² + w_R·w_A + w_A², et de même par permutation (angle de 60° entre deux côtés)."""
+    w = np.asarray(w, float)
+    wr, wd, wa = w[..., 0], w[..., 1], w[..., 2]
+    return np.stack([np.sqrt(wr ** 2 + wr * wa + wa ** 2), np.sqrt(wr ** 2 + wr * wd + wd ** 2),
+                     np.sqrt(wa ** 2 + wa * wd + wd ** 2)], -1)
+
+
+def disc_power(w, r_d, r_c):
+    """Puissance du point par rapport à chaque cercle : π_k = ρ_k² − r_k², avec r_A = r_R = r_c. Négative dans le disque."""
+    return pole_dist(w) ** 2 - np.array([r_d, r_c, r_c]) ** 2
+
+
+def classify_discs(w, r_d, r_c):
+    """Règle de l'interface (verdict-frame.ts, classifyPoint) : parmi les disques qui contiennent le point, celui de plus
+    petite puissance ; hors de tout disque, « uncertain ». Deux disques qui se coupent sont départagés par leur corde."""
+    pw = disc_power(w, r_d, r_c)
+    k = pw.argmin(-1)
+    return np.where(pw.min(-1) <= 1e-9, np.array(POLES)[k], "uncertain")
 
 
 # ------------------------------------------------------------------ générateur synthétique

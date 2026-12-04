@@ -1,10 +1,11 @@
 """Schéma du bloc 8 (SVG en ligne) : le collectif, le moteur SELENE et ses deux interfaces,
 la datavisualisation pour l'humain et le serveur MCP pour l'agent.
-Les outils cités sont ceux de `selene-mcp` (civiqhub-selene, services/mcp, version 0.1.0.dev0)."""
+Les outils cités sont ceux de `selene-mcp` (civiqhub-selene, services/mcp, version 0.1.0.dev0, docs/mcp.md au 4/12/2026)."""
 import numpy as np
 
 W, H = 1690, 950
-TOOLS = ["get_verdicts", "get_item", "place_histograms", "describe_pipeline", "list_datasets"]
+TOOLS = ["get_verdicts", "get_item", "place_histograms", "sweep_setting", "compare_settings", "describe_pipeline", "list_datasets"]
+DOC_ORDER = ["describe_pipeline", "list_datasets", "get_verdicts", "get_item", "place_histograms", "sweep_setting", "compare_settings"]
 VOTES = [16, 3, 2, 4, 17]            # 42 personnes, aux proportions de la proposition n° 17 (38, 8, 4, 10, 40 %)
 LANE_H, LANE_A = 240, 640            # axes des deux voies : humain en haut, agent en bas
 INK = 'stroke="var(--ink)"'
@@ -45,15 +46,23 @@ def text(x, y, s, cls="ts", anchor="middle", style=""):
 
 
 def mini_triangle(x0, y0, w, h):
-    cx, yb, yt, hw, b = x0 + w / 2, y0 + h, y0 + .46 * h, .23 * w, .09 * w
-    o = [f'<polygon points="{pts((cx, y0), (cx + hw, yt), (cx - hw, yt))}" fill="var(--debate)" fill-opacity=".45"/>',
-         f'<polygon points="{pts((cx - hw, yt), (cx - b, yt), (cx - b, yb), (x0, yb))}" fill="var(--reject)" fill-opacity=".5"/>',
-         f'<polygon points="{pts((cx + b, yt), (cx + hw, yt), (x0 + w, yb), (cx + b, yb))}" fill="var(--adopt)" fill-opacity=".5"/>',
-         f'<polygon points="{pts((cx - b, yt), (cx + b, yt), (cx + b, yb), (cx - b, yb))}" fill="var(--indiff)"/>',
-         f'<polygon points="{pts((cx, y0), (x0 + w, yb), (x0, yb))}" fill="none" {INK} stroke-width="3.5" stroke-linejoin="round"/>']
+    """Vignette du triangle des verdicts, règle des trois disques : un secteur par pôle, la zone Uncertain au centre."""
+    w = min(w, h / .866)                                   # équilatéral, centré dans la boîte
+    x0 += 0
+    cx, yb = x0 + w / 2, y0 + .866 * w
+    D, R, A = (cx, y0), (x0, yb), (x0 + w, yb)
+    rd, rc = .476 * w, .5 * w
+    sect = [("debate", D, (D[0] - .5 * rd, D[1] + .866 * rd), (D[0] + .5 * rd, D[1] + .866 * rd), rd, 0),
+            ("reject", R, (R[0] + rc, R[1]), (R[0] + .5 * rc, R[1] - .866 * rc), rc, 0),
+            ("adopt", A, (A[0] - rc, A[1]), (A[0] - .5 * rc, A[1] - .866 * rc), rc, 1)]
+    o = [f'<polygon points="{pts(D, A, R)}" fill="var(--indiff)"/>']
+    for key, c, p, q, r, sw in sect:
+        d = f"M{c[0]:.1f} {c[1]:.1f}L{p[0]:.1f} {p[1]:.1f}A{r:.1f} {r:.1f} 0 0 {sw} {q[0]:.1f} {q[1]:.1f}Z"
+        o.append(f'<path d="{d}" fill="var(--card)"/><path d="{d}" fill="var(--{key})" fill-opacity=".42"/>')
+    o.append(f'<polygon points="{pts(D, A, R)}" fill="none" {INK} stroke-width="3.5" stroke-linejoin="round"/>')
     for u, v in [(.5, .2), (.44, .33), (.57, .36), (.2, .8), (.3, .62), (.26, .9), (.72, .7), (.8, .86), (.66, .58),
-                 (.75, .93), (.5, .75), (.88, .93)]:
-        o.append(f'<circle cx="{x0 + u * w:.1f}" cy="{y0 + v * h - 4:.1f}" r="5" fill="var(--ink)" opacity=".75"/>')
+                 (.75, .93), (.5, .62), (.88, .93)]:
+        o.append(f'<circle cx="{x0 + u * w:.1f}" cy="{y0 + v * .866 * w - 4:.1f}" r="5" fill="var(--ink)" opacity=".75"/>')
     return "".join(o)
 
 
@@ -108,17 +117,17 @@ def build():
         o.append(arrow(1470, lane + 18, ix + iw + 16, lane + 18))
     o.append(f'<rect x="{ix}" y="{LANE_H - 150}" width="{iw}" height="300" rx="14" fill="var(--card)" {INK} stroke-width="4"/>')
     o.append(text(ix + 24, LANE_H - 98, "Datavisualisation", "tl", "start"))
-    o.append(mini_triangle(ix + iw / 2 - 118, LANE_H - 78, 236, 168))
+    o.append(mini_triangle(ix + iw / 2 - 100, LANE_H - 80, 200, 174))
     o.append(text(ix + iw / 2, LANE_H + 130, "le triangle des verdicts", "ts", style="font-size:26px"))
     o.append(f'<rect x="{ix}" y="{LANE_A - 150}" width="{iw}" height="300" rx="14" fill="var(--hbar)" {INK} stroke-width="4"/>')
     o.append(text(ix + 24, LANE_A - 98, "Serveur MCP", "tl", "start", "fill:var(--onc)"))
     for k, name in enumerate(TOOLS):
-        o.append(text(ix + 24, LANE_A - 48 + 38 * k, name, "gm", "start", "fill:var(--onc)"))
+        o.append(text(ix + 24, LANE_A - 56 + 31 * k, name, "gm", "start", "fill:var(--onc)"))
     lx = (ix + iw + 1470) / 2
     o.append(text(lx, LANE_H - 38, "image"))
-    o.append(text(lx, LANE_H + 56, "geste : τ, δ"))
+    o.append(text(lx, LANE_H + 56, "geste : rayons"))
     o.append(text(lx, LANE_A - 38, "JSON"))
-    o.append(text(lx, LANE_A + 56, "appel : τ, δ"))
+    o.append(text(lx, LANE_A + 56, "appel : réglages", "ts", style="font-size:26px"))
     o.append(person(rx_, LANE_H - 14, 150, "var(--soft)", sw=4))
     o.append(text(rx_, LANE_H + 108, "Un humain", "tl"))
     o.append(agent(rx_, LANE_A - 22, 150))

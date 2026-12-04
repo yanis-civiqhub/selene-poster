@@ -1,7 +1,7 @@
 """Figures du poster v2 « triangle des verdicts » (données synthétiques, graine 20261203).
 
-p2 quatre mesures sur six distributions · p3 quatre domaines (t, d)
-p5 redressement générique sur les quatre écrans · p7 seuils par budgets (données synthétiques). Taille de police pensée pour l'affichage : une figure d'une colonne
+p2 quatre mesures sur six distributions · p3 quatre histogrammes témoins dans les quatre domaines (t, d)
+p5 redressement générique sur les quatre écrans · p7 deux rayons réglés par budgets (données synthétiques). Taille de police pensée pour l'affichage : une figure d'une colonne
 (8,6 in) occupe ~1300 px du canevas A0, une figure de deux colonnes (17,6 in) ~2700 px.
 Usage : python figures_poster.py [p1 p2 ...]  (sans argument : tout)."""
 import sys
@@ -14,7 +14,7 @@ import geom as G
 
 plt = G.style()
 import matplotlib as mpl  # noqa: E402
-from matplotlib.patches import Polygon, Rectangle  # noqa: E402
+from matplotlib.patches import FancyBboxPatch, Rectangle  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
 plt.rcParams.update({"font.size": 16, "axes.titlesize": 19, "axes.labelsize": 16, "xtick.labelsize": 14,
@@ -48,12 +48,12 @@ def fr(x, n=2):
     return f"{x:.{n}f}".replace(".", ",")
 
 
-MEAS = [("leik", "Leik", LEIK_C), ("gini", "Gini", G.GINI_C), ("tw", "Tastle–Wierman", "#C08A10"), ("vde", "van der Eijk", "#6E8B3D")]
+MEAS = [("leik", "Leik", LEIK_C), ("gini", "Gini", G.GINI_C), ("tw", "Tastle–Wierman", G.TW_C), ("vde", "van der Eijk", G.VDE_C)]
 
 
 # ------------------------------------------------------------------ p2 : quatre mesures de dissensus, six distributions
 MESURES = [("Leik", G.leik_d, LEIK_C), ("Gini", G.gini_d, G.GINI_C),
-           ("Tastle–Wierman", G.tw_d, "#C08A10"), ("van der Eijk", lambda p: G.dissensus(p, "vde")[0], "#6E8B3D")]
+           ("Tastle–Wierman", G.tw_d, G.TW_C), ("van der Eijk", lambda p: G.dissensus(p, "vde")[0], G.VDE_C)]
 DIST6 = [("Uniforme", [20, 20, 20, 20, 20]), ("Centre + extrêmes", [25, 0, 50, 0, 25]), ("Clivage 2–4", [0, 50, 0, 50, 0]),
          ("Neutre + pour", [0, 0, 50, 20, 30]), ("Voisins 3–4", [0, 0, 50, 50, 0]), ("10 % à 4, 90 % à 5", [0, 0, 0, 10, 90])]
 
@@ -70,7 +70,7 @@ def p2():
         ax = fig.add_axes([x0, y0 + .27, .29, .095])
         bars(ax, p, w=.86)
         ax.set_xticks([]); ax.set_ylim(0, 1)
-        ax.set_title(nm, fontsize=15, loc="left", pad=4, fontweight="bold", fontfamily=G.DISP)
+        ax.set_title(nm, fontsize=15, loc="left", pad=4, fontfamily=G.DISP)
         bx = fig.add_axes([x0, y0, .29, .26])
         vals = [float(f(p)) for _, f, _ in MESURES]
         ys = np.arange(4)[::-1]
@@ -88,61 +88,87 @@ def p2():
     save(fig, "p2_mesures")
 
 
-# ------------------------------------------------------------------ quatre histogrammes de référence (p3, p5)
-EXAMPLES = [("①", "Unanimité : adopter", [0, 0, 0, 0, 100]),
-            ("②", "Consensus : rejet tiède", [10, 60, 20, 8, 2]),
-            ("③", "Dissensus : deux camps", [45, 5, 0, 5, 45]),
-            ("④", "Dissensus : uniforme", [20, 20, 20, 20, 20])]
-EX_P = np.array([e[2] for e in EXAMPLES], float) / 100
+# ------------------------------------------------------------------ quatre histogrammes témoins (p3, p5)
+# Chaque histogramme a sa forme (rond, carré, triangle, losange) et son numéro : la même forme le repère dans les quatre
+# domaines du bloc 3 et sur les quatre écrans du bloc 4. La forme porte l'identité, pas la couleur.
+EXAMPLES = [("1", "o", "Unanimité : adopter", [0, 0, 0, 0, 100]),
+            ("2", "s", "Consensus : rejet tiède", [10, 60, 20, 8, 2]),
+            ("3", "^", "Dissensus : deux camps", [45, 5, 0, 5, 45]),
+            ("4", "D", "Dissensus : uniforme", [20, 20, 20, 20, 20])]
+EX_P = np.array([e[3] for e in EXAMPLES], float) / 100
+SHAPE_K = {"o": 1.0, "s": .86, "^": 1.12, "D": .66}        # aires équilibrées à l'œil
+SHAPE_DY = {"o": 0, "s": 0, "^": -.115, "D": 0}             # le chiffre descend vers le centre de gravité du triangle
 
 
-def num_marker(ax, x, y, num, s=420, fs=13.5, color=INK, z=8):
-    ax.scatter([x], [y], s=s, color=color, edgecolor="white", lw=1.8, zorder=z, clip_on=False)
-    ax.text(x, y, num, ha="center", va="center", fontsize=fs, fontweight="bold", color="white", zorder=z + 1)
+def shape_marker(ax, x, y, j, s=420, fs=13.5, color=INK, z=8, transform=None):
+    """Repère de l'histogramme témoin j : sa forme, pleine, et son numéro en blanc."""
+    num, mk = EXAMPLES[j][0], EXAMPLES[j][1]
+    kw = {} if transform is None else {"transform": transform}
+    ax.scatter([x], [y], s=s * SHAPE_K[mk], marker=mk, color=color, edgecolor="white", lw=1.8, zorder=z, clip_on=False, **kw)
+    ax.annotate(num, (x, y), xytext=(0, SHAPE_DY[mk] * np.sqrt(s)), textcoords="offset points", ha="center", va="center",
+                fontsize=fs, fontweight="bold", color="white", zorder=z + 1, annotation_clip=False,
+                **({} if transform is None else {"xycoords": transform}))
 
 
-def mini_hists(fig, y0, h, x0=.035, step=.245, w=.2, fs=17):
-    for j, (num, nm, pct) in enumerate(EXAMPLES):
-        ax = fig.add_axes([x0 + j * step, y0, w, h])
+def band_label(fig, y, txt):
+    fig.text(.012, y, txt, ha="left", va="center", fontsize=15, fontweight="semibold", color=MUTED)
+    fig.add_artist(mpl.lines.Line2D([.012, .988], [y - .028, y - .028], color=GRID, lw=1.6, transform=fig.transFigure))
+
+
+def hist_cards(fig, y0, h, x0=.012, step=.2467, w=.236, fs=18):
+    """Rangée des quatre histogrammes témoins : une carte par histogramme, avec sa forme en repère."""
+    for j, (num, mk, nm, pct) in enumerate(EXAMPLES):
+        card = fig.add_axes([x0 + j * step, y0, w, h]); card.axis("off"); card.set_xlim(0, 1); card.set_ylim(0, 1)
+        card.add_patch(FancyBboxPatch((.004, .01), .992, .98, boxstyle="round,pad=0,rounding_size=.035", fc=SOFT, ec="none",
+                                      mutation_aspect=w * P3_SIZE[0] / (h * P3_SIZE[1]), zorder=0))
+        shape_marker(card, .085, .845, j, s=1150, fs=20, transform=card.transAxes)
+        card.text(.16, .845, nm, ha="left", va="center", fontsize=fs, fontfamily=G.DISP, color=INK)
+        ax = fig.add_axes([x0 + j * step + .028, y0 + .14 * h, w - .056, .56 * h])
         p = np.array(pct, float) / 100
-        bars(ax, p, w=.82)
-        ax.set_ylim(0, 1.4)
-        ax.set_xticks([])
+        bars(ax, p, w=.8)
+        ax.patch.set_alpha(0)
+        ax.set_ylim(0, 1.2)
+        ax.set_xticklabels(["1", "2", "3", "4", "5"], fontsize=14.5, color=MUTED)
+        ax.spines["bottom"].set_color(INK)
         for k in range(5):
-            ax.text(k + 1, p[k] + .03, f"{pct[k]}", ha="center", va="bottom", fontsize=14, color=INK)
-        ax.set_title(f"{num}  {nm}", loc="left", fontsize=fs, pad=8, fontfamily=G.DISP)
+            ax.text(k + 1, p[k] + .035, f"{pct[k]} %", ha="center", va="bottom", fontsize=14.5, color=INK, fontweight="medium")
 
 
-# ------------------------------------------------------------------ p3 : quatre domaines (t, d)
+# ------------------------------------------------------------------ p3 : quatre histogrammes, quatre domaines (t, d)
 DOM_SUB = {"leik": "triangle, encoches de ¼", "gini": "cloche 4t(1−t), arches de ¼",
            "tw": "cloche d'entropie H(t)", "vde": "triangle, encoches de ⅛"}
 EXACT = {"leik": (True, True), "gini": (True, True), "tw": (True, False), "vde": (False, False)}
+SOFT = "#F0F4FD"                                           # blue-50
+P3_SIZE = (17.4, 6.58)
 
 
 def p3():
     t = G.tmean(EX_P)
-    fig = plt.figure(figsize=(17.4, 7.0))
-    mini_hists(fig, .8, .13, fs=18)
+    fig = plt.figure(figsize=P3_SIZE)
+    band_label(fig, .975, "Quatre histogrammes témoins, chacun avec sa forme")
+    hist_cards(fig, .615, .32)
+    band_label(fig, .565, "Les mêmes formes dans le domaine (t, d) de chaque mesure : un histogramme garde sa position t, son dissensus d change avec la mesure")
     ts = np.linspace(0, 1, 1601)
     for i, (key, nm, col) in enumerate(MEAS):
-        a = fig.add_axes([.045 + i * .245, .09, .215, .56])
+        a = fig.add_axes([.052 + i * .2467, .075, .196, .36])
         lo, up = G.bounds(key, ts)
         ue, le = EXACT[key]
-        a.fill_between(ts, lo, up, color=col, alpha=.17, lw=0, zorder=1)
-        a.plot(ts, up, color=col, lw=3.4, ls="-" if ue else (0, (5, 3)), zorder=3)
-        a.plot(ts, lo, color=col, lw=2.6, ls="-" if le else (0, (5, 3)), zorder=3)
+        a.fill_between(ts, lo, up, color=col, alpha=.15, lw=0, zorder=1)
+        a.plot(ts, up, color=col, lw=3.2, ls="-" if ue else (0, (5, 3)), zorder=3)
+        a.plot(ts, lo, color=col, lw=2.4, ls="-" if le else (0, (5, 3)), zorder=3)
         d = G.dissensus(EX_P, key)
         for j in range(4):
-            num_marker(a, t[j], d[j], EXAMPLES[j][0], s=520, fs=15)
-        a.set_xlim(-.03, 1.03); a.set_ylim(0, 1.08)
-        a.set_xticks([0, .5, 1]); a.set_xticklabels(["0", "½", "1"], fontsize=15)
-        a.set_yticks([0, .5, 1]); a.set_yticklabels(["0", "½", "1"] if i == 0 else [], fontsize=15)
+            shape_marker(a, t[j], d[j], j, s=560, fs=14.5)
+        a.set_xlim(-.04, 1.04); a.set_ylim(0, 1.1)
+        a.set_xticks([0, .5, 1]); a.set_xticklabels(["0", "½", "1"], fontsize=14.5)
+        a.set_yticks([0, .5, 1]); a.set_yticklabels(["0", "½", "1"] if i == 0 else [], fontsize=14.5)
+        a.tick_params(axis="x", pad=11)
         a.grid(color=GRID, zorder=0)
-        a.set_title(nm, loc="left", fontsize=21, pad=32, color=INK, fontfamily=G.DISP)
-        a.text(0, 1.03, DOM_SUB[key], transform=a.transAxes, ha="left", va="bottom", fontsize=15.5, color=MUTED)
-        a.set_xlabel("t : position", fontsize=15.5, labelpad=2)
+        a.text(0, 1.13, nm, transform=a.transAxes, ha="left", va="bottom", fontsize=20, color=INK, fontfamily=G.DISP)
+        a.text(0, 1.035, DOM_SUB[key], transform=a.transAxes, ha="left", va="bottom", fontsize=14.5, color=MUTED)
+        a.set_xlabel("t : position", fontsize=14.5, labelpad=1)
         if i == 0:
-            a.set_ylabel("d : dissensus", fontsize=16)
+            a.set_ylabel("d : dissensus", fontsize=15)
     save(fig, "p3_domaines")
 
 
@@ -168,19 +194,39 @@ def synth_props(n=60, seed=G.SEED):
 ND, NA, ALPHA = 12, 25, .35
 
 
-def thresholds(P, nd=ND, na=NA, alpha=ALPHA, measure="leik"):
-    """τ : N_D-ième plus grand w_D ; δ : N_A-ième plus grand e parmi {w_D < τ, contre ≤ α, e > 0}."""
-    W = G.to_screen(G.tmean(P), G.dissensus(P, measure), measure)
-    wd, e = W[:, 1], W[:, 2] - W[:, 0]
-    contre, pour = P[:, 0] + P[:, 1], P[:, 3] + P[:, 4]
-    tau = np.sort(wd)[::-1][nd - 1]
-    elig = (wd < tau) & (contre <= alpha) & (e > 0)
-    es = np.sort(e[elig])[::-1]
-    delta = es[min(na, len(es)) - 1]
-    cls = np.where(wd >= tau, "debate",
-                   np.where((e >= delta) & (contre <= alpha), "adopt",
-                            np.where((e <= -delta) & (pour <= alpha), "reject", "indifferent")))
-    return tau, delta, W, wd, e, contre, pour, elig, cls
+class Radii:
+    """Résultat du réglage : rayons r_d (To debate) et r_c (To adopt et To reject), plafond r_alpha, et le détail par proposition."""
+
+
+def radii(P, nd=ND, na=NA, alpha=ALPHA, measure="leik"):
+    """Deux rayons depuis deux budgets, pour la règle des trois disques (geom.classify_discs).
+    r_d : N_D-ième plus petite distance au pôle To debate.
+    r_c : plus petit rayon qui classe N_A propositions en To adopt, r_d fixé. Hors du disque de débat, une proposition
+          devient To adopt dès que r_c atteint sa distance ρ_A (si elle est plus près de To adopt que de To reject) ; dans
+          le disque de débat il faut en plus y être plus à l'intérieur, soit r_c² > ρ_A² − π_D. Tant que r_d + r_c ≤ 1 les
+          disques de débat et de consensus sont disjoints et r_c est la N_A-ième plus petite distance ρ_A hors débat.
+    α   : garde-fou. r_c reste sous r_alpha, le premier rayon qui ferait entrer une proposition à plus de α d'opposants
+          (g = p1 + p2 côté To adopt, f = p4 + p5 côté To reject)."""
+    S = Radii()
+    S.W = G.to_screen(G.tmean(P), G.dissensus(P, measure), measure)
+    S.rho = G.pole_dist(S.W)                                    # colonnes : To debate, To adopt, To reject
+    S.contre, S.pour = P[:, 0] + P[:, 1], P[:, 3] + P[:, 4]
+    S.r_d = float(np.sort(S.rho[:, 0])[nd - 1])
+    pi_d = np.minimum(S.rho[:, 0] ** 2 - S.r_d ** 2, 0)         # ≤ 0 dans le disque de débat
+    S.free = S.rho[:, 0] > S.r_d
+    S.c_a = np.where(S.rho[:, 1] <= S.rho[:, 2], np.sqrt(S.rho[:, 1] ** 2 - pi_d), np.inf)
+    S.c_r = np.where(S.rho[:, 2] < S.rho[:, 1], np.sqrt(S.rho[:, 2] ** 2 - pi_d), np.inf)
+    bad = np.r_[S.c_a[S.contre > alpha], S.c_r[S.pour > alpha]]
+    S.r_alpha = float(bad.min()) if len(bad) else np.inf
+    cand = np.sort(S.c_a[np.isfinite(S.c_a)])
+    S.r_c = float(cand[min(na, len(cand)) - 1])
+    S.capped = S.r_c >= S.r_alpha
+    if S.capped:
+        S.r_c = float(cand[cand < S.r_alpha][-1])
+    S.cls = G.classify_discs(S.W, S.r_d, S.r_c)
+    S.counts = {k: int((S.cls == k).sum()) for k in ("debate", "adopt", "reject", "uncertain")}
+    S.disjoint = S.r_d + S.r_c <= 1
+    return S
 
 
 # ------------------------------------------------------------------ p5 : redressement générique, les quatre écrans
@@ -192,48 +238,60 @@ def p5():
         ax = fig.add_axes([.005 + i * .25, .0, .24, .86])
         Wg = G.to_screen(tg, G.dissensus(Pg, key), key)
         Xg = G.xy(Wg)
-        ax.scatter(Xg[:, 0], Xg[:, 1], s=4, color="#9A9A9A", alpha=.55, lw=0, zorder=2)
+        ax.scatter(Xg[:, 0], Xg[:, 1], s=4, color=col, alpha=.32, lw=0, zorder=2)
         G.draw_frame(ax, labels=False, rail=True, lw=2.4)
         W = G.to_screen(G.tmean(EX_P), G.dissensus(EX_P, key), key)
         X = G.xy(W)
         for j in range(4):
-            num_marker(ax, *X[j], EXAMPLES[j][0], s=230, fs=10, color=col)
-        ax.text(.5, H + .09, nm, ha="center", va="bottom", fontsize=14.5, fontweight="bold", fontfamily=G.DISP, color=INK)
+            shape_marker(ax, *X[j], j, s=250, fs=10)
+        ax.text(.5, H + .09, nm, ha="center", va="bottom", fontsize=14.5, fontfamily=G.DISP, color=INK)
         ax.set_ylim(-.08, H + .26)
     save(fig, "p5_ecrans")
 
 
-# ------------------------------------------------------------------ p7 : seuils par budgets
+# ------------------------------------------------------------------ p7 : deux rayons par budgets
+def _cut(ax, n, r, col, label, x_lab):
+    ax.plot([n + .5, n + .5], [0, .66], color=INK, lw=1.5, zorder=5, solid_capstyle="butt")
+    ax.axhline(r, color=INK, lw=2.2, ls=(0, (5, 3)), zorder=5)
+    ax.text(x_lab, .93, label, fontsize=14.5, fontweight="bold", va="center", ha="left", color=INK, zorder=6)
+
+
 def p7():
     P = synth_props()
-    tau, delta, W, wd, e, contre, pour, elig, cls = thresholds(P)
-    fig = plt.figure(figsize=(8.6, 4.3))
-    a = fig.add_axes([.085, .21, .5, .6])
-    o = np.argsort(wd)[::-1]
-    a.bar(np.arange(1, len(o) + 1), wd[o], color=[G.DEBATE_FILL if wd[k] >= tau else "#C9C9C9" for k in o], width=.82, zorder=3)
-    a.axhline(tau, color=INK, lw=2.2, ls=(0, (5, 3)), zorder=4)
-    a.axvline(ND + .5, color=G.DEBATE_TXT, lw=2, zorder=4)
-    a.text(ND + 1.5, tau + .05, f"$N_D$ = {ND}  ⇒  τ = {fr(tau)}", fontsize=14, fontweight="bold", va="bottom")
-    a.set_xlim(0, len(o) + 1); a.set_ylim(0, 1)
+    S = radii(P)
+    plt.rcParams["hatch.linewidth"] = 1.1
+    fig = plt.figure(figsize=(8.6, 3.4))
+    # (a) distances au pôle To debate, croissantes : le budget N_D fixe r_D
+    a = fig.add_axes([.085, .215, .43, .6])
+    o = np.argsort(S.rho[:, 0])
+    a.bar(np.arange(1, len(o) + 1), S.rho[o, 0], color=[G.DEBATE_FILL if k < ND else G.OFF for k in range(len(o))], width=.82, zorder=3)
+    _cut(a, ND, S.r_d, G.DEBATE_TXT, f"$N_D$ = {ND}  ⇒  $r_D$ = {fr(S.r_d)}", 1)
+    a.set_xlim(0, len(o) + 1); a.set_ylim(0, 1.02)
     a.set_yticks([0, .5, 1]); a.set_yticklabels(["0", "½", "1"], fontsize=12)
     a.set_xticks([1, 20, 40, 60]); a.tick_params(labelsize=12)
-    a.set_ylabel("$w_D$", fontsize=15); a.set_xlabel("propositions, par $w_D$ décroissant", fontsize=13, labelpad=1)
-    a.set_title("① temps de débat", loc="left", fontsize=16, pad=6, fontfamily=G.DISP)
-    c = fig.add_axes([.665, .21, .32, .6])
-    es = np.sort(e[elig])[::-1]
-    c.bar(np.arange(1, len(es) + 1), es, color=[G.ADOPT if v >= delta else "#C9C9C9" for v in es], width=.8, zorder=3)
-    c.axvline(NA + .5, color=G.ADOPT_TXT, lw=2, zorder=4)
-    c.axhline(delta, color=INK, lw=2.2, ls=(0, (5, 3)), zorder=4)
-    c.text(len(es) * .42, .8, f"$N_A$ = {NA}  ⇒  δ = {fr(delta)}", fontsize=13.5, fontweight="bold", va="bottom", ha="center")
-    c.set_xlim(0, len(es) + 1); c.set_ylim(0, 1)
+    a.set_ylabel("$ρ_D$ : distance à To debate", fontsize=13); a.set_xlabel("propositions, de la plus proche à la plus loin", fontsize=13, labelpad=1)
+    a.set_title("Temps de débat", loc="left", fontsize=16, pad=6, fontfamily=G.DISP)
+    # (b) hors du disque de débat, distances au pôle To adopt : le budget N_A fixe r_C, α le plafonne
+    c = fig.add_axes([.61, .215, .375, .6])
+    idx = np.where(S.free)[0]
+    idx = idx[np.argsort(S.rho[idx, 1])]
+    x = np.arange(1, len(idx) + 1)
+    over = S.contre[idx] > ALPHA
+    c.bar(x, S.rho[idx, 1], color=[G.ADOPT if S.cls[k] == "adopt" else G.OFF for k in idx], width=.8, zorder=3)
+    c.bar(x[over], S.rho[idx[over], 1], color="none", edgecolor=MUTED, hatch="////", lw=0, width=.8, zorder=4)
+    _cut(c, NA, S.r_c, G.ADOPT_TXT, f"$N_A$ = {NA}  ⇒  $r_C$ = {fr(S.r_c)}", 1)
+    c.add_patch(Rectangle((1, .735), 2.6, .085, fc=G.OFF, ec=MUTED, hatch="////", lw=0, zorder=6))
+    c.text(4.3, .775, "plus de α d'opposants", fontsize=12.5, va="center", color=INK, zorder=6)
+    c.set_xlim(0, len(idx) + 1); c.set_ylim(0, 1.02)
     c.set_yticks([0, .5, 1]); c.set_yticklabels(["0", "½", "1"], fontsize=12); c.tick_params(labelsize=12)
-    c.set_xlabel("éligibles (g ≤ α), par e", fontsize=13, labelpad=1)
-    c.set_title("② capacité d'application", loc="left", fontsize=16, pad=6, fontfamily=G.DISP)
+    c.set_xticks([1, 10, 20, 30, 40])
+    c.set_ylabel("$ρ_A$ : distance à To adopt", fontsize=13); c.set_xlabel("propositions hors du disque de débat", fontsize=13, labelpad=1)
+    c.set_title("Capacité d'application", loc="left", fontsize=16, pad=6, fontfamily=G.DISP)
     for ax in (a, c):
         for sp in ("top", "right"):
             ax.spines[sp].set_visible(False)
     save(fig, "p7_seuils")
-    return tau, delta, {k: int((cls == k).sum()) for k in ("debate", "adopt", "reject", "indifferent")}
+    return S.r_d, S.r_c, S.r_alpha, S.counts
 
 
 FIGS = {"p2": p2, "p3": p3, "p5": p5, "p7": p7}

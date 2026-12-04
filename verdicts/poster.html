@@ -12,17 +12,18 @@
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/bricolage-grotesque-latin-ext-opsz-normal.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/bricolage-grotesque-latin-opsz-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light dark;
---page:light-dark(#DCDCD8,#0B0B0B);--paper:light-dark(#EFEFED,#161616);--card:light-dark(#FFFFFF,#202020);--soft:light-dark(#F3F3F1,#2A2A2A);
---ink:light-dark(#171717,#ECECEA);--ink2:light-dark(#3A3A3A,#C9C9C6);--mute:light-dark(#5F5F5F,#A3A3A0);--hair:light-dark(#D4D4D1,#3A3A3A);
---carbon:#171717;--onc:#FFFFFF;--hbar:light-dark(#171717,#333331);
---debate:#9B5DE5;--debate-fg:light-dark(#6B3AB8,#C4A3F5);
---adopt:light-dark(#285786,#4794DF);--adopt-fg:light-dark(#285786,#7FB0EA);
---reject:#D97858;--reject-fg:light-dark(#A9482C,#F0A58C);
---indiff:light-dark(#E3DEDE,#4A4444);--unsure:light-dark(#5E6674,#A9B0BD);
---okc:light-dark(#3F7A58,#74D69F);--koc:light-dark(#C23B6E,#F08AAE);
+/* Palette de marque SELENE (selene-web, design-system/tokens/source/brand.json). En clair et à l'impression, chaque valeur est une primitive de la palette. */
+--page:light-dark(#C0CAE7,#070B14);--paper:light-dark(#E2E8FA,#101928);--card:light-dark(#FFFFFF,#18243A);--soft:light-dark(#F0F4FD,#1E2D44);--soft2:light-dark(#E2E8FA,#243A7E);
+--ink:light-dark(#141414,#E8EDF6);--ink2:light-dark(#333333,#C0CAE7);--mute:light-dark(#666666,#8A9DB5);--hair:light-dark(#C0CAE7,#33435F);--rule:light-dark(#9FACD4,#5A7EC8);
+--chrome:#141E4A;--onc:#FFFFFF;--onc2:#C0CAE7;--accent:#FAD870;--hbar:light-dark(#141E4A,#2C448B);--primary:light-dark(#2C448B,#9FACD4);
+--debate:light-dark(#8B4BD3,#A673E0);--debate-fg:light-dark(#622C9E,#C29CEC);
+--adopt:light-dark(#285786,#4794DF);--adopt-fg:light-dark(#285786,#87B1DA);
+--reject:#D97858;--reject-fg:light-dark(#861D14,#F5A69F);
+--indiff:light-dark(#E3DEDE,#6A5A5A);--unsure:light-dark(#666666,#C0CAE7);--dot:light-dark(#666666,#C0CAE7);
+--okc:light-dark(#4E8566,#74D69F);--koc:light-dark(#C23B6E,#FEA7B9);
 --lk1:#D97858;--lk2:#FFA67C;--lk3:light-dark(#E3DEDE,#8A8282);--lk4:#4794DF;--lk5:light-dark(#285786,#4A6EC0);
---b-dem:light-dark(#171717,#ECECEA);--b-num:light-dark(#1F6E7D,#6FC3D2);--b-cho:light-dark(#7A5A00,#E0B850);--b-hyp:light-dark(#3A3A3A,#C9C9C6);
---code:light-dark(#F3F3F1,#1A1A1A);--figbg:#fff;--disp:"Bricolage Grotesque","Inter",system-ui,sans-serif}
+--b-dem:light-dark(#141E4A,#E8EDF6);--b-num:light-dark(#2D7B75,#68D8D1);--b-cho:light-dark(#837E1A,#DBD558);--b-hyp:light-dark(#333333,#C0CAE7);
+--code:light-dark(#F0F4FD,#101928);--figbg:#fff;--disp:"Bricolage Grotesque","Inter",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -38,27 +39,27 @@ body{background:var(--page);color:var(--ink);font:16px/1.5 Inter,"Inter Display"
 .fit{position:relative;margin-inline:auto}
 .poster{position:absolute;top:0;left:0;width:5945px;height:4205px;transform-origin:0 0;background:var(--paper);color:var(--ink);font-size:33px;line-height:1.38;
  display:grid;grid-template-rows:240px 930px 1330px 1205px 330px;gap:34px;padding:0 56px 34px;box-shadow:0 2px 12px rgba(0,0,0,.18)}
-.tband{margin:0 -56px;background:var(--carbon);color:var(--onc);display:grid;grid-template-columns:1fr auto;gap:70px;align-items:center;padding:0 80px;overflow:hidden}
-.kick{margin:0 0 6px;font-size:29px;line-height:1.2;color:#BDBDBA;font-weight:500;letter-spacing:.01em;white-space:nowrap}
+.tband{margin:0 -56px;background:var(--chrome);color:var(--onc);display:grid;grid-template-columns:1fr auto;gap:70px;align-items:center;padding:0 80px;overflow:hidden}
+.kick{margin:0 0 6px;font-size:29px;line-height:1.2;color:var(--onc2);font-weight:500;letter-spacing:.01em;white-space:nowrap}
 .kick b{font-family:var(--disp);font-weight:800;font-size:36px;letter-spacing:.14em;color:#fff;margin-right:12px}
-.kick b::after{content:"·";color:#C4A3F5;margin-left:12px;letter-spacing:0}
-.kick em{font-style:normal;font-weight:800;color:#C4A3F5}
+.kick b::after{content:"·";color:var(--accent);margin-left:12px;letter-spacing:0}
+.kick em{font-style:normal;font-weight:800;color:var(--accent)}
 .tband h1{margin:0;font-family:var(--disp);font-size:134px;line-height:1;letter-spacing:-.02em;font-weight:800}
-.tband .sub{margin:12px 0 0;font-family:var(--disp);font-size:37px;line-height:1.25;font-weight:400;color:#D8D8D6}
+.tband .sub{margin:12px 0 0;font-family:var(--disp);font-size:37px;line-height:1.25;font-weight:400;color:var(--onc2)}
 .tband .sub b{color:#fff;font-weight:700}
-.tmeta{display:flex;align-items:center;gap:44px;text-align:right;color:#D8D8D6}
+.tmeta{display:flex;align-items:center;gap:44px;text-align:right;color:var(--onc2)}
 .who{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.who .lbl{font-size:24px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#C4A3F5;line-height:1}
+.who .lbl{font-size:24px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);line-height:1}
 .who .names{margin:0;font-family:var(--disp);font-size:42px;font-weight:600;line-height:1.2;color:#fff;letter-spacing:-.005em}
-.who .names i{font-style:normal;color:#C4A3F5;margin:0 .45em;font-weight:400}
-.who .ev{display:flex;align-items:center;gap:22px;font-size:27px;line-height:1.2;color:#BDBDBA;margin-top:6px}
+.who .names i{font-style:normal;color:var(--accent);margin:0 .45em;font-weight:400}
+.who .ev{display:flex;align-items:center;gap:22px;font-size:27px;line-height:1.2;color:var(--onc2);margin-top:6px}
 .tmeta .rule{width:2px;align-self:stretch;margin:36px 0;background:rgba(255,255,255,.22)}
 .adopt-logo{display:block;height:300px;width:auto;margin:-24px -150px -36px -70px}
-.draft{display:inline-block;padding:4px 16px;border:3px dashed #C4A3F5;color:#DCC8FA;border-radius:8px;font-weight:700;font-size:28px}
+.draft{display:inline-block;padding:4px 16px;border:3px dashed var(--accent);color:var(--accent);border-radius:8px;font-weight:700;font-size:28px}
 .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;min-height:0}
-.blk{background:var(--card);display:flex;flex-direction:column;min-height:0;overflow:hidden}
-.blk>h2{margin:0;background:var(--hbar);color:var(--onc);font-family:var(--disp);font-size:46px;line-height:1.1;font-weight:700;letter-spacing:-.01em;padding:14px 28px;display:flex;align-items:baseline;gap:16px;flex:none}
-.blk>h2 .n{font-weight:800;color:#C4A3F5}
+.blk{background:var(--card);display:flex;flex-direction:column;min-height:0;overflow:hidden;border-radius:22px}
+.blk>h2{margin:0;background:var(--hbar);color:var(--onc);font-family:var(--disp);font-size:46px;line-height:1.1;font-weight:700;letter-spacing:-.01em;padding:12px 28px 12px 18px;display:flex;align-items:center;gap:18px;flex:none}
+.blk>h2 .n{font-weight:800;font-size:40px;line-height:1;color:var(--chrome);background:var(--accent);border-radius:12px;min-width:56px;height:56px;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .bd{padding:16px 26px 16px;display:flex;flex-direction:column;gap:9px;min-height:0;flex:1}
 .bd>*{margin:0;flex-shrink:0}
 .s2{grid-column:span 2}.s3{grid-column:span 3}
@@ -67,16 +68,16 @@ p{margin:0}
 .xs{font-size:26px;line-height:1.32}
 .md{font-size:33px;line-height:1.36}
 table.cmp{border-collapse:collapse;width:100%}
-table.cmp th{text-align:left;font-weight:700;font-size:25px;color:var(--mute);border-bottom:4px solid var(--ink);padding:4px 8px}
+table.cmp th{text-align:left;font-weight:700;font-size:25px;color:var(--mute);border-bottom:4px solid var(--primary);padding:4px 8px}
 table.cmp td{padding:8px 8px;border-bottom:2px solid var(--hair);vertical-align:top;line-height:1.25}
-table.cmp tr.sel td{background:color-mix(in srgb,var(--b-cho) 10%,var(--card));border-bottom-color:var(--b-cho)}
+table.cmp tr.sel td{background:var(--soft);border-bottom-color:var(--primary)}
 .mute{color:var(--mute)}
 b,strong{font-weight:700}
 code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.84em}
 .v{font-style:italic;font-family:"STIX Two Text","Cambria Math","Times New Roman",serif;font-size:1.1em}
 sub,sup{font-size:.66em;line-height:0}
 .eq{background:var(--soft);border-left:8px solid var(--ink);padding:12px 22px;font-family:"STIX Two Text","Cambria Math","Times New Roman",serif;font-size:50px;line-height:1.25;letter-spacing:.01em;white-space:nowrap}
-.eq.big{font-size:56px;border-left-color:var(--debate)}
+.eq.big{font-size:56px;border-left-color:var(--primary)}
 .eq.mid{font-size:40px}
 .eq small{font:500 28px Inter,sans-serif;color:var(--mute);letter-spacing:0}
 .b{display:inline-block;font:700 21px/1 Inter,sans-serif;padding:5px 10px 4px;border-radius:6px;vertical-align:4px;white-space:nowrap;margin-left:6px}
@@ -85,20 +86,20 @@ sub,sup{font-size:.66em;line-height:0}
 .b.cho{border:2.5px solid var(--b-cho);color:var(--b-cho);padding:3px 8px 2px}
 .b.hyp{border:2.5px dashed var(--b-hyp);color:var(--b-hyp);padding:3px 8px 2px}
 .b.pro{border:2.5px solid var(--mute);color:var(--mute);padding:3px 8px 2px}
-figure{margin:0;background:var(--figbg);border:1px solid var(--hair);flex:none}
+figure{margin:0;background:var(--figbg);border:1px solid var(--hair);flex:none;border-radius:12px;overflow:hidden}
 figure img{display:block;width:100%;height:auto}
 .hero svg{width:100%;height:auto;display:block;background:var(--card)}
 .hero svg text{stroke:none;fill:var(--ink)}
 .tk{font:800 56px Inter,sans-serif}.trg{font:700 38px Inter,sans-serif}.ts{font:500 28px Inter,sans-serif}.tx{font:500 28px Inter,sans-serif}
-.tl{font:700 32px Inter,sans-serif}.tc{font:600 28px Inter,sans-serif}.tu{font:700 32px Inter,sans-serif;fill:var(--unsure)!important}
-.hero svg text.tdeb{font:700 34px Inter,sans-serif;fill:var(--debate-fg)}
+.tl{font:700 32px Inter,sans-serif}.tc{font:600 28px Inter,sans-serif}.tr{font:700 34px Inter,sans-serif}
+.hero svg text.tu{font:700 32px Inter,sans-serif;fill:var(--unsure);paint-order:stroke;stroke:var(--card);stroke-width:10px;stroke-linejoin:round}
 .pseudo{background:var(--code);border:1px solid var(--hair);padding:12px 18px;font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:28px;line-height:1.42;white-space:pre-wrap;overflow-wrap:anywhere}
 .pseudo .k{font-weight:700}.pseudo .c{color:var(--mute)}
 .pseudo.rule{margin:0 18px;font-size:31px;white-space:pre;line-height:1.5}
 .pseudo.snip{font-size:27px;white-space:pre-wrap}
 ol.prior{margin:0;padding:0;list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:14px}
 ol.prior li{counter-increment:p;display:grid;grid-template-columns:62px 1fr;gap:6px 14px;align-items:start}
-ol.prior li::before{content:counter(p);font:800 40px/1 Inter,sans-serif;background:var(--carbon);color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+ol.prior li::before{content:counter(p);font:800 40px/1 Inter,sans-serif;background:var(--chrome);color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 ol.prior li b{display:block;font-size:37px;line-height:1.2}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .card{border:3px solid var(--hair);padding:12px 20px;background:var(--card)}
@@ -111,40 +112,40 @@ ol.prior li b{display:block;font-size:37px;line-height:1.2}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .three>div{border-top:8px solid var(--ink);padding-top:6px}
 .pipe{display:flex;flex-direction:column;gap:7px}
-.st{display:grid;grid-template-columns:54px 1fr;gap:4px 14px;align-items:center;background:var(--soft);padding:5px 12px}
-.st i{font:800 34px/1 Inter,sans-serif;font-style:normal;background:var(--carbon);color:#fff;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.st{display:grid;grid-template-columns:54px 1fr;gap:4px 14px;align-items:center;background:var(--soft);padding:5px 12px;border-radius:12px}
+.st i{font:800 34px/1 Inter,sans-serif;font-style:normal;background:var(--hbar);color:#fff;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .st b{font-size:31px;line-height:1.1;display:block}
 .st code{font-size:28px;display:block;overflow-wrap:anywhere}
-.bband{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,2.6fr) auto;gap:12px 30px;background:var(--card);padding:12px 28px;border-top:12px solid var(--carbon);min-height:0;overflow:hidden}
-.take .k{font-family:var(--disp);font-size:48px;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin-bottom:2px}
+.bband{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,2.6fr) auto;gap:12px 30px;background:var(--card);padding:12px 28px;border-top:12px solid var(--chrome);border-radius:22px;min-height:0;overflow:hidden}
+.take .k{font-family:var(--disp);font-size:48px;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin-bottom:2px;color:var(--primary)}
 .take p{font-size:31px;line-height:1.3}
 .refs{font-size:20.5px;line-height:1.22;columns:3;column-gap:22px}
 .refs h3{column-span:all;margin:0 0 2px;font-size:25px;line-height:1.2}
 .refs p{margin:0 0 3px;break-inside:avoid}
 .logos{grid-column:6;grid-row:1/3;align-self:stretch;display:flex;align-items:center;gap:38px;background:#fff;border:2px solid var(--hair);border-radius:18px;padding:0 34px}
 .logos img{display:block;width:auto;flex:none}
-.logos .sep{width:2px;align-self:stretch;margin:34px 0;background:#E2E2DF;flex:none}
+.logos .sep{width:2px;align-self:stretch;margin:34px 0;background:#E5E5E5;flex:none}
 .foot{grid-column:1/6;font-size:21px;line-height:1.2;color:var(--mute);display:flex;justify-content:space-between;gap:20px}
 @font-face{font-family:"LM Math";src:url("fonts/latinmodern-math.otf") format("opentype")}
 math{font-family:"LM Math","Latin Modern Math","STIX Two Math","Cambria Math",serif;font-size:1.08em}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
 .two>div{display:flex;flex-direction:column;gap:12px}
-.eqb{background:var(--soft);border-left:8px solid var(--ink);padding:0 18px;font-size:32px;overflow:hidden}
-.eqb.hl{border-left-color:var(--debate)}
+.eqb{background:var(--soft);border-left:8px solid var(--rule);padding:0 18px;font-size:32px;overflow:hidden;border-radius:0 12px 12px 0}
+.eqb.hl{border-left-color:var(--primary);background:var(--soft2)}
 .eqb.c{text-align:center;border-left:none}
 .eqb math[display=block]{margin:4px 0}
 table.fm{border-collapse:collapse;width:100%;font-size:30px}
 table.fm math{math-style:normal}
 table.fm caption{text-align:left;font-size:33px;padding-bottom:4px}
 table.fm td,table.fm th{padding:6px 10px;border-bottom:2px solid var(--hair);vertical-align:middle;text-align:left}
-table.fm th{color:var(--mute);font-size:26px;border-bottom:4px solid var(--ink)}
+table.fm th{color:var(--mute);font-size:26px;border-bottom:4px solid var(--primary)}
 table.why td{vertical-align:top}
 table.why .ok::before,table.why .ko::before{margin-right:.35em}
 ul.pl{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
 .st .f{font-size:30px;margin-top:2px}
 .st .exv{font:500 25px "JetBrains Mono",ui-monospace,monospace;color:var(--mute);margin-top:2px}
 .blk.empty .bd{background:repeating-linear-gradient(135deg,var(--card) 0 22px,var(--soft) 22px 44px)}
-.thesis{font-family:var(--disp);font-size:43px;line-height:1.2;font-weight:700;letter-spacing:-.005em;background:var(--soft);border-left:12px solid var(--debate);padding:10px 24px}
+.thesis{font-family:var(--disp);font-size:43px;line-height:1.2;font-weight:700;letter-spacing:-.005em;background:var(--soft2);border-left:12px solid var(--primary);padding:10px 24px;border-radius:0 14px 14px 0}
 .thesis span{font-weight:400}
 .mcp .two{grid-template-columns:1.5fr 1fr;flex:1;min-height:0}
 .mcp .two>div{gap:18px}
@@ -172,7 +173,7 @@ figure.dg figcaption{font-size:26px;line-height:1.32;color:var(--mute);margin-to
 <body>
 
 <div class="bar" role="toolbar" aria-label="Affichage du poster">
-  <span><b>Le triangle des verdicts</b> · poster A0 paysage, 1189 × 841 mm · brouillon du 3 déc. 2026</span>
+  <span><b>Le triangle des verdicts</b> · poster A0 paysage, 1189 × 841 mm · brouillon du 4 déc. 2026</span>
   <span class="zoom">
     <button type="button" id="zFit" aria-pressed="true">Ajuster à la largeur</button>
     <button type="button" id="z50" aria-pressed="false">50 %</button>
@@ -185,7 +186,7 @@ figure.dg figcaption{font-size:26px;line-height:1.32;color:var(--mute);margin-to
   <div>
     <p class="kick"><b>SELENE</b><em>S</em>emantic and <em>E</em>ntropic <em>L</em>ikert <em>E</em>mbeddings across a <em>N</em>etwork of <em>E</em>ntities</p>
     <h1>Le triangle des verdicts</h1>
-    <p class="sub">De l’histogramme de votes à la décision, calcul par calcul : <b>transport optimal</b> · <b>quatre mesures de dissensus</b> · <b>géométrie des domaines</b> · <b>redressement</b> · <b>seuils par budgets</b></p>
+    <p class="sub">De l’histogramme de votes à la décision, calcul par calcul : <b>transport optimal</b> · <b>quatre mesures de dissensus</b> · <b>géométrie des domaines</b> · <b>redressement</b> · <b>trois disques, deux rayons réglés par budgets</b></p>
   </div>
   <div class="tmeta">
     <div class="who">
@@ -257,9 +258,9 @@ figure.dg figcaption{font-size:26px;line-height:1.32;color:var(--mute);margin-to
 <!-- ============================ RANGÉE 2 ============================ -->
 <div class="row">
 <section class="blk s2">
-  <h2><span class="n">3</span> Quatre histogrammes, quatre mesures, quatre formes</h2>
+  <h2><span class="n">3</span> Quatre histogrammes, quatre mesures, quatre domaines</h2>
   <div class="bd">
-    <figure><img src="figures/p3_domaines.png" alt="Quatre histogrammes de référence, dont une unanimité, placés dans le domaine (t, d) de chaque mesure : Leik triangle à encoches de un quart, Gini cloche 4t(1−t), Tastle–Wierman cloche d’entropie, van der Eijk triangle à encoches de un huitième"></figure>
+    <figure><img src="figures/p3_domaines.png" alt="Quatre histogrammes témoins, chacun repéré par une forme : rond pour l’unanimité, carré pour le rejet tiède, triangle pour les deux camps, losange pour l’uniforme. Les mêmes formes sont placées dans le domaine (t, d) de chaque mesure : Leik triangle à encoches de un quart, Gini cloche 4t(1−t), Tastle–Wierman cloche d’entropie, van der Eijk triangle à encoches de un huitième"></figure>
     <p class="xs mute">Trait plein : borne démontrée. Pointillé : borne calculée sur les 135 751 histogrammes de la grille au pas de 1/40, non démontrée. Dans les deux cas la borne est atteinte : le domaine est fermé.</p>
   </div>
 </section>
@@ -277,127 +278,139 @@ figure.dg figcaption{font-size:26px;line-height:1.32;color:var(--mute);margin-to
         <tr><td><b>vdE</b></td><td><math><mrow><mn>2</mn><mi>min</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">,</mo><mn>1</mn><mo stretchy="false">−</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math></td><td><math><mrow><mtext>numérique</mtext></mrow></math></td></tr>
     </table>
     <p class="sm"><math><mrow><mi>t</mi></mrow></math> inchangé, <math><mrow><mi>d</mi><mo stretchy="false">↦</mo><mi>d</mi><mo stretchy="false">′</mo></mrow></math> croissante à <math><mrow><mi>t</mi></mrow></math> fixé (<math><mrow><mi>d</mi><mo stretchy="false">′</mo><mo stretchy="false">=</mo><mn>0</mn></mrow></math> si <math><mrow><msub><mrow><mi>u</mi></mrow><mrow><mi>m</mi></mrow></msub><mo stretchy="false">=</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>m</mi></mrow></msub></mrow></math>) : l’ordre des propositions ne change pas.</p>
-    <figure><img src="figures/p5_ecrans.png" alt="Les quatre écrans après redressement : nuages gris qui couvrent le triangle et les quatre histogrammes de référence"></figure>
+    <figure><img src="figures/p5_ecrans.png" alt="Les quatre écrans après redressement : les nuages couvrent tout le triangle et les quatre histogrammes témoins y gardent leur forme, rond, carré, triangle, losange"></figure>
+    <p class="xs mute">Mêmes formes qu’au bloc 3 : les quatre histogrammes témoins, sur chaque écran.</p>
   </div>
 </section>
 <section class="blk hero">
   <h2><span class="n">5</span> Le triangle des verdicts</h2>
   <div class="bd">
-    <svg viewBox="0 0 1431 1045" role="img" aria-label="Triangle des verdicts : régions To debate, To adopt, To reject et Indifferent, nuage de propositions et zoom sur la proposition 17" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="rail" gradientUnits="userSpaceOnUse" x1="70.0" y1="0" x2="830.0" y2="0"><stop offset="0" stop-color="var(--lk1)"/><stop offset="0.2" stop-color="var(--lk1)"/><stop offset="0.2" stop-color="var(--lk2)"/><stop offset="0.4" stop-color="var(--lk2)"/><stop offset="0.4" stop-color="var(--lk3)"/><stop offset="0.6" stop-color="var(--lk3)"/><stop offset="0.6" stop-color="var(--lk4)"/><stop offset="0.8" stop-color="var(--lk4)"/><stop offset="0.8" stop-color="var(--lk5)"/><stop offset="1" stop-color="var(--lk5)"/></linearGradient><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="var(--ink)"/></marker></defs>
-<polygon points="254.1,514.4 645.9,514.4 450.0,175.0" fill="var(--debate)" fill-opacity=".16"/>
-<polygon points="527.5,514.4 527.5,833.2 830.0,833.2 645.9,514.4" fill="var(--adopt)" fill-opacity=".18"/>
-<polygon points="372.5,514.4 254.1,514.4 70.0,833.2 372.5,833.2" fill="var(--reject)" fill-opacity=".17"/>
-<polygon points="527.5,514.4 372.5,514.4 372.5,833.2 527.5,833.2" fill="var(--indiff)" fill-opacity=".35"/>
-<polygon points="450.0,175.0 830.0,833.2 70.0,833.2" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
-<line x1="254.1" y1="514.4" x2="645.9" y2="514.4" stroke="var(--debate-fg)" stroke-width="5" stroke-dasharray="16 9"/>
-<line x1="372.5" y1="833.2" x2="372.5" y2="309.3" stroke="var(--mute)" stroke-width="4" stroke-dasharray="12 9"/>
-<line x1="527.5" y1="833.2" x2="527.5" y2="309.3" stroke="var(--mute)" stroke-width="4" stroke-dasharray="12 9"/>
-<circle cx="478.7" cy="291.2" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="601.5" cy="437.4" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="461.6" cy="555.6" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="225.6" cy="566.6" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="690.3" cy="591.2" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="641.7" cy="507.0" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="456.4" cy="566.2" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="713.7" cy="631.7" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="481.3" cy="667.8" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="488.2" cy="307.3" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="315.7" cy="533.4" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="567.2" cy="620.7" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="425.8" cy="288.7" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="554.5" cy="629.4" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="257.8" cy="576.8" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="312.6" cy="522.3" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="161.5" cy="833.2" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="712.3" cy="629.2" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="633.5" cy="629.5" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="661.7" cy="541.6" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="466.7" cy="298.0" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="613.9" cy="631.2" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="381.0" cy="329.5" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="653.8" cy="629.8" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="714.3" cy="649.4" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="309.1" cy="514.4" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="419.0" cy="695.7" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="454.8" cy="292.5" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="527.5" cy="548.9" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="677.6" cy="569.3" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="695.2" cy="599.8" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="667.1" cy="565.7" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="223.8" cy="633.4" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="459.4" cy="577.2" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="597.5" cy="646.3" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="550.3" cy="523.0" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="244.7" cy="530.5" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="493.1" cy="570.9" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="640.0" cy="591.3" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="417.2" cy="465.2" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="712.0" cy="628.9" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="420.8" cy="282.2" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="475.9" cy="325.4" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="246.4" cy="577.2" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="659.8" cy="677.6" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="588.5" cy="528.3" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="652.6" cy="537.7" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="412.8" cy="517.3" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="299.6" cy="660.9" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="189.0" cy="627.1" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="207.3" cy="595.3" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="586.9" cy="633.0" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="668.8" cy="582.5" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="287.8" cy="604.5" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="570.1" cy="555.2" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="459.8" cy="587.4" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="708.8" cy="623.3" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="447.6" cy="594.2" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="203.6" cy="601.8" r="6" fill="#8E8E8E" opacity=".75"/>
-<circle cx="490.9" cy="686.3" r="6" fill="#8E8E8E" opacity=".75"/>
-<line x1="70.0" y1="863.2" x2="830.0" y2="863.2" stroke="url(#rail)" stroke-width="18" stroke-linecap="round"/>
-<circle cx="70.0" cy="863.2" r="12" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
-<text x="70.0" y="913.2" text-anchor="middle" class="tl">1</text>
-<circle cx="260.0" cy="863.2" r="12" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
-<text x="260.0" y="913.2" text-anchor="middle" class="tl">2</text>
-<circle cx="450.0" cy="863.2" r="12" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
-<text x="450.0" y="913.2" text-anchor="middle" class="tl">3</text>
-<circle cx="640.0" cy="863.2" r="12" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
-<text x="640.0" y="913.2" text-anchor="middle" class="tl">4</text>
-<circle cx="830.0" cy="863.2" r="12" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
-<text x="830.0" y="913.2" text-anchor="middle" class="tl">5</text>
-<text x="20.0" y="1013.2" class="tc">base : les unanimités, de « pas du tout d’accord » (1) à « tout à fait d’accord » (5)</text>
-<text x="450.0" y="149.0" text-anchor="middle" class="tk" style="fill:var(--debate-fg)">To debate</text>
-<text x="840.0" y="965.2" text-anchor="end" class="tk" style="fill:var(--adopt-fg)">To adopt</text>
-<text x="60.0" y="965.2" text-anchor="start" class="tk" style="fill:var(--reject-fg)">To reject</text>
-<text x="450.0" y="795.1" text-anchor="middle" class="ts" style="font-weight:700">Indifferent</text>
-<text x="663.9" y="526.4" class="tdeb">τ = 0,48</text>
-<text x="541.5" y="819.2" text-anchor="start" class="ts">δ = 0,20</text>
-<text x="358.5" y="819.2" text-anchor="end" class="ts">−δ</text>
-<circle cx="461.4" cy="262.7" r="17" fill="var(--card)" stroke="var(--ink)" stroke-width="7"/>
-<line x1="481.4" y1="262.7" x2="888.0" y2="370.0" stroke="var(--ink)" stroke-width="4" marker-end="url(#fl)"/>
-<rect x="900" y="250" width="510" height="560" rx="10" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
-<text x="924" y="302" class="tl" style="font-size:38px">Proposition n° 17</text>
-<text x="924" y="346" class="ts">Remplacer le parking de la place</text>
-<text x="924" y="382" class="ts">du Marché par un jardin partagé</text>
-<rect x="948.0" y="490.4" width="70.0" height="159.6" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2.5"/>
-<text x="983.0" y="480.4" text-anchor="middle" class="ts">38</text>
-<text x="983.0" y="684.0" text-anchor="middle" class="ts">1</text>
-<rect x="1034.0" y="616.4" width="70.0" height="33.6" fill="var(--lk2)" stroke="var(--ink)" stroke-width="2.5"/>
-<text x="1069.0" y="606.4" text-anchor="middle" class="ts">8</text>
-<text x="1069.0" y="684.0" text-anchor="middle" class="ts">2</text>
-<rect x="1120.0" y="633.2" width="70.0" height="16.8" fill="var(--lk3)" stroke="var(--ink)" stroke-width="2.5"/>
-<text x="1155.0" y="623.2" text-anchor="middle" class="ts">4</text>
-<text x="1155.0" y="684.0" text-anchor="middle" class="ts">3</text>
-<rect x="1206.0" y="608.0" width="70.0" height="42.0" fill="var(--lk4)" stroke="var(--ink)" stroke-width="2.5"/>
-<text x="1241.0" y="598.0" text-anchor="middle" class="ts">10</text>
-<text x="1241.0" y="684.0" text-anchor="middle" class="ts">4</text>
-<rect x="1292.0" y="482.0" width="70.0" height="168.0" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2.5"/>
-<text x="1327.0" y="472.0" text-anchor="middle" class="ts">40</text>
-<text x="1327.0" y="684.0" text-anchor="middle" class="ts">5</text>
-<line x1="940" y1="650" x2="1370" y2="650" stroke="var(--ink)" stroke-width="2.5"/>
-<text x="924" y="740" class="ts">n = 412 votes · w<tspan baseline-shift="sub" font-size="70%">D</tspan> = 0,87 ≥ τ</text>
-<text x="924" y="788" class="tl" style="fill:var(--debate-fg);font-size:40px">Décision : To debate</text>
-<text x="1155.0" y="854" text-anchor="middle" class="tc" style="font-size:26px">points gris : 60 propositions synthétiques</text>
+    <svg viewBox="0 0 1431 962" role="img" aria-label="Triangle des verdicts : trois disques centrés sur les sommets, To debate de rayon 0,48, To adopt et To reject de même rayon 0,51, zone Uncertain hors des disques, nuage de propositions et zoom sur la proposition 17" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="rail" gradientUnits="userSpaceOnUse" x1="112.0" y1="0" x2="922.0" y2="0"><stop offset="0" stop-color="var(--lk1)"/><stop offset="0.2" stop-color="var(--lk1)"/><stop offset="0.2" stop-color="var(--lk2)"/><stop offset="0.4" stop-color="var(--lk2)"/><stop offset="0.4" stop-color="var(--lk3)"/><stop offset="0.6" stop-color="var(--lk3)"/><stop offset="0.6" stop-color="var(--lk4)"/><stop offset="0.8" stop-color="var(--lk4)"/><stop offset="0.8" stop-color="var(--lk5)"/><stop offset="1" stop-color="var(--lk5)"/></linearGradient><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="var(--ink)"/></marker></defs>
+<polygon points="517.0,96.0 922.0,797.5 112.0,797.5" fill="var(--indiff)" fill-opacity=".5"/>
+<polygon points="517.0,96.0 517.0,96.0 517.0,96.0 324.0,430.2 327.0,431.9 329.9,433.6 332.9,435.2 335.9,436.8 338.9,438.4 341.9,440.0 345.0,441.5 348.0,443.0 351.1,444.5 354.1,445.9 357.2,447.3 360.3,448.7 363.4,450.1 366.6,451.4 369.7,452.7 372.8,454.0 376.0,455.3 379.2,456.5 382.3,457.7 385.5,458.9 388.7,460.0 391.9,461.1 395.2,462.2 398.4,463.3 401.6,464.3 404.9,465.3 408.1,466.3 411.4,467.2 414.6,468.1 417.9,469.0 421.2,469.9 424.5,470.7 427.8,471.5 431.1,472.3 434.4,473.0 437.8,473.7 441.1,474.4 444.4,475.1 447.8,475.7 451.1,476.3 454.4,476.9 457.8,477.4 461.2,477.9 464.5,478.4 467.9,478.8 471.3,479.2 474.6,479.6 478.0,480.0 481.4,480.3 484.8,480.6 488.2,480.9 491.5,481.1 494.9,481.3 498.3,481.5 501.7,481.7 505.1,481.8 508.5,481.9 511.9,481.9 515.3,482.0 518.7,482.0 522.1,481.9 525.5,481.9 528.9,481.8 532.3,481.7 535.7,481.5 539.1,481.3 542.5,481.1 545.8,480.9 549.2,480.6 552.6,480.3 556.0,480.0 559.4,479.6 562.7,479.2 566.1,478.8 569.5,478.4 572.8,477.9 576.2,477.4 579.6,476.9 582.9,476.3 586.2,475.7 589.6,475.1 592.9,474.4 596.2,473.7 599.6,473.0 602.9,472.3 606.2,471.5 609.5,470.7 612.8,469.9 616.1,469.0 619.4,468.1 622.6,467.2 625.9,466.3 629.1,465.3 632.4,464.3 635.6,463.3 638.8,462.2 642.1,461.1 645.3,460.0 648.5,458.9 651.7,457.7 654.8,456.5 658.0,455.3 661.2,454.0 664.3,452.7 667.4,451.4 670.6,450.1 673.7,448.7 676.8,447.3 679.9,445.9 682.9,444.5 686.0,443.0 689.0,441.5 692.1,440.0 695.1,438.4 698.1,436.8 701.1,435.2 704.1,433.6 707.0,431.9 710.0,430.2" fill="var(--card)"/><polygon points="517.0,96.0 517.0,96.0 517.0,96.0 324.0,430.2 327.0,431.9 329.9,433.6 332.9,435.2 335.9,436.8 338.9,438.4 341.9,440.0 345.0,441.5 348.0,443.0 351.1,444.5 354.1,445.9 357.2,447.3 360.3,448.7 363.4,450.1 366.6,451.4 369.7,452.7 372.8,454.0 376.0,455.3 379.2,456.5 382.3,457.7 385.5,458.9 388.7,460.0 391.9,461.1 395.2,462.2 398.4,463.3 401.6,464.3 404.9,465.3 408.1,466.3 411.4,467.2 414.6,468.1 417.9,469.0 421.2,469.9 424.5,470.7 427.8,471.5 431.1,472.3 434.4,473.0 437.8,473.7 441.1,474.4 444.4,475.1 447.8,475.7 451.1,476.3 454.4,476.9 457.8,477.4 461.2,477.9 464.5,478.4 467.9,478.8 471.3,479.2 474.6,479.6 478.0,480.0 481.4,480.3 484.8,480.6 488.2,480.9 491.5,481.1 494.9,481.3 498.3,481.5 501.7,481.7 505.1,481.8 508.5,481.9 511.9,481.9 515.3,482.0 518.7,482.0 522.1,481.9 525.5,481.9 528.9,481.8 532.3,481.7 535.7,481.5 539.1,481.3 542.5,481.1 545.8,480.9 549.2,480.6 552.6,480.3 556.0,480.0 559.4,479.6 562.7,479.2 566.1,478.8 569.5,478.4 572.8,477.9 576.2,477.4 579.6,476.9 582.9,476.3 586.2,475.7 589.6,475.1 592.9,474.4 596.2,473.7 599.6,473.0 602.9,472.3 606.2,471.5 609.5,470.7 612.8,469.9 616.1,469.0 619.4,468.1 622.6,467.2 625.9,466.3 629.1,465.3 632.4,464.3 635.6,463.3 638.8,462.2 642.1,461.1 645.3,460.0 648.5,458.9 651.7,457.7 654.8,456.5 658.0,455.3 661.2,454.0 664.3,452.7 667.4,451.4 670.6,450.1 673.7,448.7 676.8,447.3 679.9,445.9 682.9,444.5 686.0,443.0 689.0,441.5 692.1,440.0 695.1,438.4 698.1,436.8 701.1,435.2 704.1,433.6 707.0,431.9 710.0,430.2" fill="var(--debate)" fill-opacity=".17"/>
+<polygon points="517.0,797.5 922.0,797.5 922.0,797.5 716.3,441.3 713.2,443.1 710.1,445.0 707.0,446.8 703.9,448.7 700.9,450.7 697.8,452.6 694.8,454.6 691.8,456.6 688.8,458.7 685.8,460.7 682.9,462.8 679.9,464.9 677.0,467.1 674.1,469.3 671.3,471.4 668.4,473.7 665.6,475.9 662.7,478.2 659.9,480.5 657.2,482.8 654.4,485.1 651.7,487.5 648.9,489.9 646.2,492.3 643.6,494.7 640.9,497.2 638.3,499.7 635.7,502.2 633.1,504.7 630.5,507.3 628.0,509.9 625.5,512.5 623.0,515.1 620.5,517.7 618.0,520.4 615.6,523.1 613.2,525.8 610.8,528.5 608.5,531.3 606.1,534.0 603.8,536.8 601.6,539.6 599.3,542.5 597.1,545.3 594.9,548.2 592.7,551.1 590.5,554.0 588.4,556.9 586.3,559.8 584.2,562.8 582.2,565.8 580.1,568.8 578.1,571.8 576.2,574.8 574.2,577.9 572.3,581.0 570.4,584.0 568.5,587.1 566.7,590.3 564.9,593.4 563.1,596.5 561.4,599.7 559.6,602.9 557.9,606.1 556.3,609.3 554.6,612.5 553.0,615.8 551.4,619.0 549.9,622.3 548.3,625.6 546.8,628.9 545.4,632.2 543.9,635.5 542.5,638.8 541.1,642.2 539.8,645.5 538.5,648.9 537.2,652.3 535.9,655.7 534.7,659.1 533.5,662.5 532.3,665.9 531.2,669.3 530.1,672.8 529.0,676.2 527.9,679.7 526.9,683.2 525.9,686.7 524.9,690.2 524.0,693.7 523.1,697.2 522.3,700.7 521.4,704.2 520.6,707.7 519.8,711.3 519.1,714.8 518.4,718.3 517.7,721.9 517.1,725.5 517.0,725.8" fill="var(--card)"/><polygon points="517.0,797.5 922.0,797.5 922.0,797.5 716.3,441.3 713.2,443.1 710.1,445.0 707.0,446.8 703.9,448.7 700.9,450.7 697.8,452.6 694.8,454.6 691.8,456.6 688.8,458.7 685.8,460.7 682.9,462.8 679.9,464.9 677.0,467.1 674.1,469.3 671.3,471.4 668.4,473.7 665.6,475.9 662.7,478.2 659.9,480.5 657.2,482.8 654.4,485.1 651.7,487.5 648.9,489.9 646.2,492.3 643.6,494.7 640.9,497.2 638.3,499.7 635.7,502.2 633.1,504.7 630.5,507.3 628.0,509.9 625.5,512.5 623.0,515.1 620.5,517.7 618.0,520.4 615.6,523.1 613.2,525.8 610.8,528.5 608.5,531.3 606.1,534.0 603.8,536.8 601.6,539.6 599.3,542.5 597.1,545.3 594.9,548.2 592.7,551.1 590.5,554.0 588.4,556.9 586.3,559.8 584.2,562.8 582.2,565.8 580.1,568.8 578.1,571.8 576.2,574.8 574.2,577.9 572.3,581.0 570.4,584.0 568.5,587.1 566.7,590.3 564.9,593.4 563.1,596.5 561.4,599.7 559.6,602.9 557.9,606.1 556.3,609.3 554.6,612.5 553.0,615.8 551.4,619.0 549.9,622.3 548.3,625.6 546.8,628.9 545.4,632.2 543.9,635.5 542.5,638.8 541.1,642.2 539.8,645.5 538.5,648.9 537.2,652.3 535.9,655.7 534.7,659.1 533.5,662.5 532.3,665.9 531.2,669.3 530.1,672.8 529.0,676.2 527.9,679.7 526.9,683.2 525.9,686.7 524.9,690.2 524.0,693.7 523.1,697.2 522.3,700.7 521.4,704.2 520.6,707.7 519.8,711.3 519.1,714.8 518.4,718.3 517.7,721.9 517.1,725.5 517.0,725.8" fill="var(--adopt)" fill-opacity=".2"/>
+<polygon points="112.0,797.5 517.0,797.5 517.0,725.8 516.9,725.5 516.3,721.9 515.6,718.3 514.9,714.8 514.2,711.3 513.4,707.7 512.6,704.2 511.7,700.7 510.9,697.2 510.0,693.7 509.1,690.2 508.1,686.7 507.1,683.2 506.1,679.7 505.0,676.2 503.9,672.8 502.8,669.3 501.7,665.9 500.5,662.5 499.3,659.1 498.1,655.7 496.8,652.3 495.5,648.9 494.2,645.5 492.9,642.2 491.5,638.8 490.1,635.5 488.6,632.2 487.2,628.9 485.7,625.6 484.1,622.3 482.6,619.0 481.0,615.8 479.4,612.5 477.7,609.3 476.1,606.1 474.4,602.9 472.6,599.7 470.9,596.5 469.1,593.4 467.3,590.3 465.5,587.1 463.6,584.0 461.7,581.0 459.8,577.9 457.8,574.8 455.9,571.8 453.9,568.8 451.8,565.8 449.8,562.8 447.7,559.8 445.6,556.9 443.5,554.0 441.3,551.1 439.1,548.2 436.9,545.3 434.7,542.5 432.4,539.6 430.2,536.8 427.9,534.0 425.5,531.3 423.2,528.5 420.8,525.8 418.4,523.1 416.0,520.4 413.5,517.7 411.0,515.1 408.5,512.5 406.0,509.9 403.5,507.3 400.9,504.7 398.3,502.2 395.7,499.7 393.1,497.2 390.4,494.7 387.8,492.3 385.1,489.9 382.3,487.5 379.6,485.1 376.8,482.8 374.1,480.5 371.3,478.2 368.4,475.9 365.6,473.7 362.7,471.4 359.9,469.3 357.0,467.1 354.1,464.9 351.1,462.8 348.2,460.7 345.2,458.7 342.2,456.6 339.2,454.6 336.2,452.6 333.1,450.7 330.1,448.7 327.0,446.8 323.9,445.0 320.8,443.1 317.7,441.3" fill="var(--card)"/><polygon points="112.0,797.5 517.0,797.5 517.0,725.8 516.9,725.5 516.3,721.9 515.6,718.3 514.9,714.8 514.2,711.3 513.4,707.7 512.6,704.2 511.7,700.7 510.9,697.2 510.0,693.7 509.1,690.2 508.1,686.7 507.1,683.2 506.1,679.7 505.0,676.2 503.9,672.8 502.8,669.3 501.7,665.9 500.5,662.5 499.3,659.1 498.1,655.7 496.8,652.3 495.5,648.9 494.2,645.5 492.9,642.2 491.5,638.8 490.1,635.5 488.6,632.2 487.2,628.9 485.7,625.6 484.1,622.3 482.6,619.0 481.0,615.8 479.4,612.5 477.7,609.3 476.1,606.1 474.4,602.9 472.6,599.7 470.9,596.5 469.1,593.4 467.3,590.3 465.5,587.1 463.6,584.0 461.7,581.0 459.8,577.9 457.8,574.8 455.9,571.8 453.9,568.8 451.8,565.8 449.8,562.8 447.7,559.8 445.6,556.9 443.5,554.0 441.3,551.1 439.1,548.2 436.9,545.3 434.7,542.5 432.4,539.6 430.2,536.8 427.9,534.0 425.5,531.3 423.2,528.5 420.8,525.8 418.4,523.1 416.0,520.4 413.5,517.7 411.0,515.1 408.5,512.5 406.0,509.9 403.5,507.3 400.9,504.7 398.3,502.2 395.7,499.7 393.1,497.2 390.4,494.7 387.8,492.3 385.1,489.9 382.3,487.5 379.6,485.1 376.8,482.8 374.1,480.5 371.3,478.2 368.4,475.9 365.6,473.7 362.7,471.4 359.9,469.3 357.0,467.1 354.1,464.9 351.1,462.8 348.2,460.7 345.2,458.7 342.2,456.6 339.2,454.6 336.2,452.6 333.1,450.7 330.1,448.7 327.0,446.8 323.9,445.0 320.8,443.1 317.7,441.3" fill="var(--reject)" fill-opacity=".2"/>
+<line x1="517.0" y1="725.8" x2="517.0" y2="797.3" stroke="var(--mute)" stroke-width="4" stroke-dasharray="11 8"/>
+<path d="M324.0 430.2A386.0 386.0 0 0 0 710.0 430.2" fill="none" stroke="var(--debate)" stroke-width="7" stroke-linecap="round"/>
+<path d="M716.3 441.3A411.3 411.3 0 0 0 517.0 725.7" fill="none" stroke="var(--adopt)" stroke-width="7" stroke-linecap="round"/>
+<path d="M517.0 725.7A411.3 411.3 0 0 0 317.7 441.3" fill="none" stroke="var(--reject)" stroke-width="7" stroke-linecap="round"/>
+<polygon points="517.0,96.0 922.0,797.5 112.0,797.5" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="547.6" cy="219.8" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="678.5" cy="375.7" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="529.4" cy="501.6" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="277.8" cy="513.3" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="773.1" cy="539.6" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="721.3" cy="449.8" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="523.8" cy="512.9" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="798.0" cy="582.7" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="550.4" cy="621.2" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="557.7" cy="237.0" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="373.8" cy="478.0" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="641.9" cy="571.1" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="491.2" cy="217.2" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="628.4" cy="580.3" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="312.2" cy="524.2" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="370.5" cy="466.1" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="209.6" cy="797.5" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="796.5" cy="580.1" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="712.6" cy="580.4" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="742.6" cy="486.7" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="534.8" cy="227.1" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="691.7" cy="582.2" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="443.5" cy="260.7" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="734.3" cy="580.7" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="798.7" cy="601.7" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="366.8" cy="457.7" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="484.0" cy="651.0" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="522.1" cy="221.3" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="599.6" cy="494.5" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="759.6" cy="516.2" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="778.4" cy="548.7" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="748.4" cy="512.4" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="275.9" cy="584.5" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="527.0" cy="524.6" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="674.2" cy="598.3" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="623.9" cy="466.8" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="298.2" cy="474.9" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="563.0" cy="517.9" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="719.5" cy="539.7" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="482.0" cy="405.3" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="796.3" cy="579.7" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="485.9" cy="210.2" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="544.6" cy="256.3" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="300.0" cy="524.7" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="740.6" cy="631.6" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="664.6" cy="472.5" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="733.0" cy="482.6" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="477.3" cy="460.8" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="356.7" cy="613.9" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="238.8" cy="577.9" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="258.4" cy="543.9" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="663.0" cy="584.1" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="750.2" cy="530.3" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="344.1" cy="553.7" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="645.1" cy="501.2" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="527.4" cy="535.5" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="792.9" cy="573.8" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="514.4" cy="542.8" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="254.4" cy="550.9" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="560.6" cy="641.0" r="6.5" fill="var(--dot)" opacity=".8"/>
+<circle cx="517.0" cy="96.0" r="12" fill="var(--debate)" stroke="var(--card)" stroke-width="4"/>
+<circle cx="922.0" cy="797.5" r="12" fill="var(--adopt)" stroke="var(--card)" stroke-width="4"/>
+<circle cx="112.0" cy="797.5" r="12" fill="var(--reject)" stroke="var(--card)" stroke-width="4"/>
+<path d="M491.0 81.0L298.0 415.2M502.3 87.5L479.8 74.5M309.3 421.7L286.8 408.7" fill="none" stroke="var(--debate-fg)" stroke-width="4" stroke-linecap="round"/>
+<text x="377.2" y="250.1" text-anchor="end" class="tr" style="fill:var(--debate-fg)">r<tspan baseline-shift="sub" font-size="68%">D</tspan> = 0,48</text>
+<path d="M86.0 782.5L291.7 426.3M97.3 789.0L74.8 776.0M302.9 432.8L280.4 419.8" fill="none" stroke="var(--reject-fg)" stroke-width="4" stroke-linecap="round"/>
+<text x="237.3" y="492.4" text-anchor="end" class="tr" style="fill:var(--reject-fg)">r<tspan baseline-shift="sub" font-size="68%">C</tspan> = 0,51</text>
+<path d="M948.0 782.5L742.3 426.3M936.7 789.0L959.2 776.0M731.1 432.8L753.6 419.8" fill="none" stroke="var(--adopt-fg)" stroke-width="4" stroke-linecap="round"/>
+<text x="924.2" y="713.2" text-anchor="start" class="tr" style="fill:var(--adopt-fg)">r<tspan baseline-shift="sub" font-size="68%">C</tspan> = 0,51</text>
+<line x1="112.0" y1="831.5" x2="922.0" y2="831.5" stroke="url(#rail)" stroke-width="18" stroke-linecap="round"/>
+<circle cx="112.0" cy="831.5" r="12" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
+<text x="112.0" y="881.5" text-anchor="middle" class="tl">1</text>
+<circle cx="314.5" cy="831.5" r="12" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
+<text x="314.5" y="881.5" text-anchor="middle" class="tl">2</text>
+<circle cx="517.0" cy="831.5" r="12" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
+<text x="517.0" y="881.5" text-anchor="middle" class="tl">3</text>
+<circle cx="719.5" cy="831.5" r="12" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
+<text x="719.5" y="881.5" text-anchor="middle" class="tl">4</text>
+<circle cx="922.0" cy="831.5" r="12" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
+<text x="922.0" y="881.5" text-anchor="middle" class="tl">5</text>
+<text x="517.0" y="919.5" text-anchor="middle" class="tc" style="font-size:24px">base : les unanimités,</text>
+<text x="517.0" y="950.5" text-anchor="middle" class="tc" style="font-size:24px">du niveau 1 au niveau 5</text>
+<text x="517.0" y="64.0" text-anchor="middle" class="tk" style="fill:var(--debate-fg)">To debate</text>
+<text x="932.0" y="935.5" text-anchor="end" class="tk" style="fill:var(--adopt-fg)">To adopt</text>
+<text x="102.0" y="935.5" text-anchor="start" class="tk" style="fill:var(--reject-fg)">To reject</text>
+<text x="517.0" y="524.1" text-anchor="middle" class="tu">Uncertain</text>
+<circle cx="529.1" cy="189.4" r="17" fill="var(--card)" stroke="var(--ink)" stroke-width="7"/>
+<line x1="550.1" y1="192.4" x2="924.0" y2="224.0" stroke="var(--ink)" stroke-width="4" marker-end="url(#fl)"/>
+<rect x="936" y="104" width="480" height="560" rx="16" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
+<text x="960" y="156" class="tl" style="font-size:38px">Proposition n° 17</text>
+<text x="960" y="200" class="ts">Remplacer le parking de la place</text>
+<text x="960" y="236" class="ts">du Marché par un jardin partagé</text>
+<rect x="980.0" y="344.4" width="65.6" height="159.6" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2.5"/>
+<text x="1012.8" y="334.4" text-anchor="middle" class="ts">38</text>
+<text x="1012.8" y="538.0" text-anchor="middle" class="ts">1</text>
+<rect x="1061.6" y="470.4" width="65.6" height="33.6" fill="var(--lk2)" stroke="var(--ink)" stroke-width="2.5"/>
+<text x="1094.4" y="460.4" text-anchor="middle" class="ts">8</text>
+<text x="1094.4" y="538.0" text-anchor="middle" class="ts">2</text>
+<rect x="1143.2" y="487.2" width="65.6" height="16.8" fill="var(--lk3)" stroke="var(--ink)" stroke-width="2.5"/>
+<text x="1176.0" y="477.2" text-anchor="middle" class="ts">4</text>
+<text x="1176.0" y="538.0" text-anchor="middle" class="ts">3</text>
+<rect x="1224.8" y="462.0" width="65.6" height="42.0" fill="var(--lk4)" stroke="var(--ink)" stroke-width="2.5"/>
+<text x="1257.6" y="452.0" text-anchor="middle" class="ts">10</text>
+<text x="1257.6" y="538.0" text-anchor="middle" class="ts">4</text>
+<rect x="1306.4" y="336.0" width="65.6" height="168.0" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2.5"/>
+<text x="1339.2" y="326.0" text-anchor="middle" class="ts">40</text>
+<text x="1339.2" y="538.0" text-anchor="middle" class="ts">5</text>
+<line x1="972" y1="504" x2="1380" y2="504" stroke="var(--ink)" stroke-width="2.5"/>
+<text x="960" y="594" class="ts">n = 412 votes · ρ<tspan baseline-shift="sub" font-size="70%">D</tspan> = 0,12 ≤ r<tspan baseline-shift="sub" font-size="68%">D</tspan></text>
+<text x="960" y="642" class="tl" style="fill:var(--debate-fg);font-size:40px">Décision : To debate</text>
+<text x="1416.0" y="776.0" text-anchor="end" class="tc" style="font-size:26px">points gris : 60 propositions</text>
+<text x="1416.0" y="808.0" text-anchor="end" class="tc" style="font-size:26px">synthétiques, mesure de Leik</text>
 </svg>
+    <div class="eqb hl"><math display="block"><mrow><mi mathvariant="normal">classe</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo stretchy="false">=</mo><mrow><mo>{</mo><mtable columnalign="left left"><mtr><mtd><mtext>verdict du pôle </mtext><munder><mrow><mi>argmin</mi></mrow><mrow><mi>k</mi><mo stretchy="false">∈</mo><mo stretchy="false">{</mo><mi>D</mi><mo stretchy="false">,</mo><mi>A</mi><mo stretchy="false">,</mo><mi>R</mi><mo stretchy="false">}</mo></mrow></munder><mspace width=".25em"/><msub><mrow><mi>π</mi></mrow><mrow><mi>k</mi></mrow></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mtd><mtd><mtext>si </mtext><munder><mrow><mo movablelimits="false">min</mo></mrow><mrow><mi>k</mi></mrow></munder><mspace width=".25em"/><msub><mrow><mi>π</mi></mrow><mrow><mi>k</mi></mrow></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo stretchy="false">≤</mo><mn>0</mn></mtd></mtr><mtr><mtd><mi mathvariant="normal">Uncertain</mi></mtd><mtd><mtext>sinon</mtext></mtd></mtr></mtable></mrow></mrow></math></div>
+    <p class="sm"><b>Trois disques, deux rayons.</b> <math><mrow><msub><mrow><mi>ρ</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></math> : distance du point au pôle <math><mrow><mi>k</mi></mrow></math> (côté du triangle = 1) ; <math><mrow><msub><mrow><mi>π</mi></mrow><mrow><mi>k</mi></mrow></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo stretchy="false">=</mo><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo stretchy="false">−</mo><msubsup><mrow><mi>r</mi></mrow><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo stretchy="false">≤</mo><mn>0</mn></mrow></math> dans le disque <math><mrow><mi>k</mi></mrow></math>. <math><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>D</mi></mrow></msub></mrow></math> règle To debate, un seul rayon <math><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>A</mi></mrow></msub><mo stretchy="false">=</mo><msub><mrow><mi>r</mi></mrow><mrow><mi>R</mi></mrow></msub><mo stretchy="false">=</mo><msub><mrow><mi>r</mi></mrow><mrow><mi>C</mi></mrow></msub></mrow></math> règle To adopt et To reject. Si deux disques se coupent, leur corde tranche (tirets). <span class="b cho">règle de l’interface</span></p>
   </div>
 </section>
 </div>
@@ -405,16 +418,17 @@ figure.dg figcaption{font-size:26px;line-height:1.32;color:var(--mute);margin-to
 <!-- ============================ RANGÉE 3 ============================ -->
 <div class="row">
 <section class="blk ">
-  <h2><span class="n">6</span> Régler les seuils par des budgets</h2>
+  <h2><span class="n">6</span> Régler les deux rayons par des budgets</h2>
   <div class="bd">
+    <p class="sm">Les deux rayons se déduisent de deux budgets, par les distances <math><mrow><msub><mrow><mi>ρ</mi></mrow><mrow><mi>D</mi></mrow></msub></mrow></math> et <math><mrow><msub><mrow><mi>ρ</mi></mrow><mrow><mi>A</mi></mrow></msub></mrow></math> aux pôles (bloc 7). <span class="b pro">proposition</span></p>
     <ul class="pl sm">
-      <li><b><math><mrow><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub></mrow></math> débats</b> possibles dans le temps imparti → <math><mrow><mi>τ</mi><mo stretchy="false">=</mo><msub><mrow><mi>w</mi></mrow><mrow><mrow><mi>D</mi><mo stretchy="false">,</mo><mo stretchy="false">(</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">)</mo></mrow></mrow></msub></mrow></math>, le <math><mrow><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub></mrow></math>-ième plus grand <math><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi>D</mi></mrow></msub></mrow></math>.</li>
-      <li><b>α</b> : part maximale d’insatisfaits acceptée, avec <math><mrow><mi>g</mi><mo stretchy="false">=</mo><msub><mrow><mi>p</mi></mrow><mrow><mn>1</mn></mrow></msub><mo stretchy="false">+</mo><msub><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msub><mo stretchy="false">,</mo><mspace width=".3em"/><mi>f</mi><mo stretchy="false">=</mo><msub><mrow><mi>p</mi></mrow><mrow><mn>4</mn></mrow></msub><mo stretchy="false">+</mo><msub><mrow><mi>p</mi></mrow><mrow><mn>5</mn></mrow></msub><mo stretchy="false">,</mo><mspace width=".3em"/><mi>e</mi><mo stretchy="false">=</mo><msub><mrow><mi>w</mi></mrow><mrow><mi>A</mi></mrow></msub><mo stretchy="false">−</mo><msub><mrow><mi>w</mi></mrow><mrow><mi>R</mi></mrow></msub></mrow></math>.</li>
-      <li><b><math><mrow><msub><mrow><mi>N</mi></mrow><mrow><mi>A</mi></mrow></msub></mrow></math> propositions</b> applicables → <math><mrow><mi>δ</mi><mo stretchy="false">=</mo><msub><mrow><mi>e</mi></mrow><mrow><mo stretchy="false">(</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>A</mi></mrow></msub><mo stretchy="false">)</mo></mrow></msub><mspace width=".35em"/><mtext>sur</mtext><mspace width=".35em"/><mo stretchy="false">{</mo><msub><mrow><mi>w</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false"><</mo><mi>τ</mi><mo stretchy="false">,</mo><mi>g</mi><mo stretchy="false">≤</mo><mi>α</mi><mo stretchy="false">}</mo></mrow></math>.</li>
+      <li><b><math><mrow><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub></mrow></math> débats</b> possibles dans le temps imparti → <math><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">=</mo><msub><mrow><mi>ρ</mi></mrow><mrow><mrow><mi>D</mi><mo stretchy="false">,</mo><mo stretchy="false">(</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">)</mo></mrow></mrow></msub></mrow></math>, la <math><mrow><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub></mrow></math>-ième plus petite distance au pôle To debate.</li>
+      <li><b><math><mrow><msub><mrow><mi>N</mi></mrow><mrow><mi>A</mi></mrow></msub></mrow></math> propositions</b> applicables → <math><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>C</mi></mrow></msub><mo stretchy="false">=</mo><msub><mrow><mi>ρ</mi></mrow><mrow><mrow><mi>A</mi><mo stretchy="false">,</mo><mo stretchy="false">(</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>A</mi></mrow></msub><mo stretchy="false">)</mo></mrow></mrow></msub></mrow></math>, la <math><mrow><msub><mrow><mi>N</mi></mrow><mrow><mi>A</mi></mrow></msub></mrow></math>-ième plus petite distance au pôle To adopt, hors du disque de débat. To reject reçoit le même rayon.</li>
+      <li><b>α</b>, part maximale d’opposants, en garde-fou : <math><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>C</mi></mrow></msub></mrow></math> s’arrête avant la première proposition qui en compte plus (<math><mrow><mi>g</mi><mo stretchy="false">=</mo><msub><mrow><mi>p</mi></mrow><mrow><mn>1</mn></mrow></msub><mo stretchy="false">+</mo><msub><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math> côté To adopt, <math><mrow><mi>f</mi><mo stretchy="false">=</mo><msub><mrow><mi>p</mi></mrow><mrow><mn>4</mn></mrow></msub><mo stretchy="false">+</mo><msub><mrow><mi>p</mi></mrow><mrow><mn>5</mn></mrow></msub></mrow></math> côté To reject).</li>
     </ul>
-    <div class="eqb"><math display="block"><mrow><mi mathvariant="normal">classe</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo stretchy="false">=</mo><mrow><mo>{</mo><mtable columnalign="left left"><mtr><mtd><mi mathvariant="normal">To debate</mi></mtd><mtd><msub><mrow><mi>w</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">≥</mo><mi>τ</mi></mtd></mtr><mtr><mtd><mi mathvariant="normal">To adopt</mi></mtd><mtd><mi>e</mi><mo stretchy="false">≥</mo><mi>δ</mi><mo stretchy="false">,</mo><mi>g</mi><mo stretchy="false">≤</mo><mi>α</mi></mtd></mtr><mtr><mtd><mi mathvariant="normal">To reject</mi></mtd><mtd><mi>e</mi><mo stretchy="false">≤</mo><mo stretchy="false">−</mo><mi>δ</mi><mo stretchy="false">,</mo><mi>f</mi><mo stretchy="false">≤</mo><mi>α</mi></mtd></mtr><mtr><mtd><mi mathvariant="normal">Indifferent</mi></mtd><mtd><mtext>sinon</mtext></mtd></mtr></mtable></mrow></mrow></math></div>
-    <figure><img src="figures/p7_seuils.png" alt="Sur 60 propositions synthétiques : budget de 12 débats donnant tau = 0,48, budget de 25 adoptions parmi les éligibles donnant delta = 0,20"></figure>
-    <p class="sm">60 propositions synthétiques, <math><mrow><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">=</mo><mn>12</mn><mo stretchy="false">,</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>A</mi></mrow></msub><mo stretchy="false">=</mo><mn>25</mn><mo stretchy="false">,</mo><mi>α</mi><mo stretchy="false">=</mo><mn>0,35</mn></mrow></math> : 12 To debate, 25 To adopt, 13 To reject, 10 Indifferent. Variantes : <math><mrow><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">=</mo><mo stretchy="false">⌊</mo><mi>T</mi><mo stretchy="false">/</mo><mi>θ</mi><mo stretchy="false">⌋</mo></mrow></math> (séance T, débat θ) ; budget B : max <math><mrow><mo stretchy="false">∑</mo><msub><mrow><mi>e</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math> sous <math><mrow><mo stretchy="false">∑</mo><msub><mrow><mi>c</mi></mrow><mrow><mi>i</mi></mrow></msub><mo stretchy="false">≤</mo><mi>B</mi></mrow></math>.</p>
+    <figure><img src="figures/p7_seuils.png" alt="Sur 60 propositions synthétiques : les distances au pôle To debate triées, le budget de 12 débats donne le rayon r_D = 0,48 ; hors du disque de débat, les distances au pôle To adopt triées, le budget de 25 adoptions donne le rayon r_C = 0,51 ; les propositions à plus de alpha d’opposants sont hachurées, la première est au-delà du rayon"></figure>
+    <p class="sm">60 propositions synthétiques, <math><mrow><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">=</mo><mn>12</mn><mo stretchy="false">,</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>A</mi></mrow></msub><mo stretchy="false">=</mo><mn>25</mn><mo stretchy="false">,</mo><mi>α</mi><mo stretchy="false">=</mo><mn>0,35</mn></mrow></math> : <math><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">=</mo><mn>0,48</mn></mrow></math>, <math><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>C</mi></mrow></msub><mo stretchy="false">=</mo><mn>0,51</mn></mrow></math> ; 12 To debate, 25 To adopt, 12 To reject, 11 Uncertain. Le garde-fou (<math><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>C</mi></mrow></msub><mo stretchy="false"><</mo><mn>0,58</mn></mrow></math>) ne joue pas ici.</p>
+    <p class="sm"><b>Ce que l’arc change.</b> To adopt exige <math><mrow><mi>t</mi><mo stretchy="false">≥</mo><mn>1</mn><mo stretchy="false">−</mo><msqrt><mrow><msubsup><mrow><mi>r</mi></mrow><mrow><mi>C</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo stretchy="false">−</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac><msup><mrow><mi>d</mi><mo stretchy="false">′</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></msqrt></mrow></math> : plus une proposition divise, plus elle doit être favorable. Un seuil droit ne regardait que <math><mrow><mi>t</mi></mrow></math>.</p>
   </div>
 </section>
 <section class="blk ">
@@ -424,11 +438,12 @@ figure.dg figcaption{font-size:26px;line-height:1.32;color:var(--mute);margin-to
       <div class="st"><i>1</i><div><b>Entrée</b><div class="f"><math><mrow><mi>n</mi><mo stretchy="false">=</mo><mo stretchy="false">(</mo><msub><mrow><mi>n</mi></mrow><mrow><mn>1</mn></mrow></msub><mo stretchy="false">,</mo><mo stretchy="false">…</mo><mo stretchy="false">,</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>K</mi></mrow></msub><mo stretchy="false">)</mo></mrow></math>, mesure m, budgets <math><mrow><mo stretchy="false">(</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">,</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>A</mi></mrow></msub><mo stretchy="false">,</mo><mi>α</mi><mo stretchy="false">)</mo></mrow></math></div><div class="exv">n = (156, 33, 16, 41, 166)</div></div></div>
       <div class="st"><i>2</i><div><b>Proportions</b><div class="f"><math><mrow><msub><mrow><mi>p</mi></mrow><mrow><mi>k</mi></mrow></msub><mo stretchy="false">=</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></msub><mo stretchy="false">/</mo><munder><mrow><mo largeop="true" movablelimits="false">∑</mo></mrow><mrow><mi>k</mi></mrow></munder><msub><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></msub><mo stretchy="false">,</mo><mspace width=".3em"/><msub><mrow><mi>F</mi></mrow><mrow><mi>c</mi></mrow></msub><mo stretchy="false">=</mo><munder><mrow><mo largeop="true" movablelimits="false">∑</mo></mrow><mrow><mi>k</mi><mo stretchy="false">≤</mo><mi>c</mi></mrow></munder><msub><mrow><mi>p</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></math></div><div class="exv">p = (0,38 ; 0,08 ; 0,04 ; 0,10 ; 0,40)</div></div></div>
       <div class="st"><i>3</i><div><b>Placer le point selon la mesure <span class='v'>m</span></b><div class="f"><math><mrow><mi>t</mi><mo stretchy="false">=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mi>K</mi><mo stretchy="false">−</mo><mn>1</mn></mrow></mrow></mfrac><munder><mrow><mo largeop="true" movablelimits="false">∑</mo></mrow><mrow><mi>k</mi></mrow></munder><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">−</mo><mn>1</mn><mo stretchy="false">)</mo><msub><mrow><mi>p</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></math> commun ; <math><mrow><mi>d</mi><mo stretchy="false">=</mo><msub><mrow><mi>d</mi></mrow><mrow><mi>m</mi></mrow></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow></math> dépend de <math><mrow><mi>m</mi></mrow></math> : <math><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>L</mi></mrow></msub></mrow></math>, <math><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>G</mi></mrow></msub></mrow></math>, <math><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi mathvariant="normal">TW</mi></mrow></msub></mrow></math> ou <math><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi mathvariant="normal">vdE</mi></mrow></msub></mrow></math> (bloc 1)</div><div class="exv">Leik : t = 0,515, d = 0,87</div></div></div>
-      <div class="st"><i>4</i><div><b>Transformer avec les bornes de <span class='v'>m</span></b><div class="f"><math><mrow><mi>d</mi><mo stretchy="false">′</mo><mo stretchy="false">=</mo><mn>2</mn><mi>min</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">,</mo><mn>1</mn><mo stretchy="false">−</mo><mi>t</mi><mo stretchy="false">)</mo><mfrac><mrow><mrow><mi>d</mi><mo stretchy="false">−</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>m</mi></mrow></msub></mrow></mrow><mrow><mrow><msub><mrow><mi>u</mi></mrow><mrow><mi>m</mi></mrow></msub><mo stretchy="false">−</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>m</mi></mrow></msub></mrow></mrow></mfrac><mo stretchy="false">,</mo><mi>w</mi></mrow></math> ; <math><mrow><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>m</mi></mrow></msub><mo stretchy="false">,</mo><msub><mrow><mi>u</mi></mrow><mrow><mi>m</mi></mrow></msub></mrow></math> propres à <math><mrow><mi>m</mi></mrow></math> (bloc 4)</div><div class="exv">Leik : d′ = 0,97 × 0,84 / 0,94 = 0,87</div></div></div>
-      <div class="st"><i>5</i><div><b>Seuils</b><div class="f"><math><mrow><mi>τ</mi><mo stretchy="false">,</mo><mi>δ</mi></mrow></math> depuis <math><mrow><mo stretchy="false">(</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">,</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>A</mi></mrow></msub><mo stretchy="false">,</mo><mi>α</mi><mo stretchy="false">)</mo></mrow></math> sur toutes les propositions</div><div class="exv">τ = 0,48, δ = 0,20</div></div></div>
-      <div class="st"><i>6</i><div><b>Classe</b><div class="f"><math><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">≥</mo><mi>τ</mi><mo stretchy="false">→</mo><mi mathvariant="normal">To debate</mi></mrow></math> ; <math><mrow><mi>e</mi><mo stretchy="false">≥</mo><mi>δ</mi><mo stretchy="false">,</mo><mi>g</mi><mo stretchy="false">≤</mo><mi>α</mi><mo stretchy="false">→</mo><mi mathvariant="normal">To adopt</mi></mrow></math> ; <math><mrow><mi>e</mi><mo stretchy="false">≤</mo><mo stretchy="false">−</mo><mi>δ</mi><mo stretchy="false">,</mo><mi>f</mi><mo stretchy="false">≤</mo><mi>α</mi><mo stretchy="false">→</mo><mi mathvariant="normal">To reject</mi></mrow></math> ; <span style='white-space:nowrap'>sinon Indifferent</span></div><div class="exv">w_D = 0,87 ≥ τ → To debate</div></div></div>
+      <div class="st"><i>4</i><div><b>Transformer avec les bornes de <span class='v'>m</span></b><div class="f"><math><mrow><mi>d</mi><mo stretchy="false">′</mo><mo stretchy="false">=</mo><mn>2</mn><mi>min</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">,</mo><mn>1</mn><mo stretchy="false">−</mo><mi>t</mi><mo stretchy="false">)</mo><mfrac><mrow><mrow><mi>d</mi><mo stretchy="false">−</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>m</mi></mrow></msub></mrow></mrow><mrow><mrow><msub><mrow><mi>u</mi></mrow><mrow><mi>m</mi></mrow></msub><mo stretchy="false">−</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>m</mi></mrow></msub></mrow></mrow></mfrac></mrow></math> ; <math><mrow><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>m</mi></mrow></msub><mo stretchy="false">,</mo><msub><mrow><mi>u</mi></mrow><mrow><mi>m</mi></mrow></msub></mrow></math> propres à <math><mrow><mi>m</mi></mrow></math> (bloc 4)</div><div class="exv">Leik : d′ = 0,97 × 0,84 / 0,94 = 0,87</div></div></div>
+      <div class="st"><i>5</i><div><b>Distances aux trois pôles</b><div class="f"><math><mrow><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>D</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo stretchy="false">=</mo><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mrow><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo stretchy="false">+</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">−</mo><mi>d</mi><mo stretchy="false">′</mo><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math> ; <math><mrow><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>A</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo stretchy="false">=</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">−</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo stretchy="false">+</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac><msup><mrow><mi>d</mi><mo stretchy="false">′</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math> ; <math><mrow><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo stretchy="false">=</mo><msup><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></msup><mo stretchy="false">+</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac><msup><mrow><mi>d</mi><mo stretchy="false">′</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math></div><div class="exv">ρ_D = 0,12, ρ_A = 0,89, ρ_R = 0,91</div></div></div>
+      <div class="st"><i>6</i><div><b>Rayons</b><div class="f"><math><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">,</mo><msub><mrow><mi>r</mi></mrow><mrow><mi>C</mi></mrow></msub></mrow></math> depuis <math><mrow><mo stretchy="false">(</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>D</mi></mrow></msub><mo stretchy="false">,</mo><msub><mrow><mi>N</mi></mrow><mrow><mi>A</mi></mrow></msub><mo stretchy="false">,</mo><mi>α</mi><mo stretchy="false">)</mo></mrow></math> sur toutes les propositions (bloc 6)</div><div class="exv">r_D = 0,48, r_C = 0,51</div></div></div>
+      <div class="st"><i>7</i><div><b>Classe</b><div class="f">le disque qui contient le point ; s’il y en a deux, le plus petit <math><mrow><msubsup><mrow><mi>ρ</mi></mrow><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo stretchy="false">−</mo><msubsup><mrow><mi>r</mi></mrow><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math> ; aucun : Uncertain</div><div class="exv">ρ_D = 0,12 ≤ r_D = 0,48 → To debate</div></div></div>
     </div>
-    <p class="xs mute">En gris : la proposition n° 17 du bloc 5, avec Leik.</p>
+    <p class="xs mute">En gris : la proposition n° 17 du bloc 5, avec Leik. Dans le triangle de côté 1, le point a pour abscisse <math><mrow><mi>t</mi></mrow></math> et pour hauteur <math><mrow><mfrac><mrow><msqrt><mn>3</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mi>d</mi><mo stretchy="false">′</mo></mrow></math> : d’où les trois distances.</p>
   </div>
 </section>
 <section class="blk s2 mcp">
@@ -505,19 +520,21 @@ figure.dg figcaption{font-size:26px;line-height:1.32;color:var(--mute);margin-to
 <line x1="1470.0" y1="658.0" x2="1266.0" y2="658.0" stroke="var(--ink)" stroke-width="4" marker-end="url(#mcpar)"/>
 <rect x="880" y="90" width="370" height="300" rx="14" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
 <text x="904.0" y="142.0" text-anchor="start" class="tl">Datavisualisation</text>
-<polygon points="1065.0,162.0 1119.3,239.3 1010.7,239.3" fill="var(--debate)" fill-opacity=".45"/><polygon points="1010.7,239.3 1043.8,239.3 1043.8,330.0 947.0,330.0" fill="var(--reject)" fill-opacity=".5"/><polygon points="1086.2,239.3 1119.3,239.3 1183.0,330.0 1086.2,330.0" fill="var(--adopt)" fill-opacity=".5"/><polygon points="1043.8,239.3 1086.2,239.3 1086.2,330.0 1043.8,330.0" fill="var(--indiff)"/><polygon points="1065.0,162.0 1183.0,330.0 947.0,330.0" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/><circle cx="1065.0" cy="191.6" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1050.8" cy="213.4" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1081.5" cy="218.5" r="5" fill="var(--ink)" opacity=".75"/><circle cx="994.2" cy="292.4" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1017.8" cy="262.2" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1008.4" cy="309.2" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1116.9" cy="275.6" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1135.8" cy="302.5" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1102.8" cy="255.4" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1124.0" cy="314.2" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1065.0" cy="284.0" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1154.7" cy="314.2" r="5" fill="var(--ink)" opacity=".75"/>
+<polygon points="1065.0,160.0 1165.0,333.2 965.0,333.2" fill="var(--indiff)"/><path d="M1065.0 160.0L1017.4 242.4A95.2 95.2 0 0 0 1112.6 242.4Z" fill="var(--card)"/><path d="M1065.0 160.0L1017.4 242.4A95.2 95.2 0 0 0 1112.6 242.4Z" fill="var(--debate)" fill-opacity=".42"/><path d="M965.0 333.2L1065.0 333.2A100.0 100.0 0 0 0 1015.0 246.6Z" fill="var(--card)"/><path d="M965.0 333.2L1065.0 333.2A100.0 100.0 0 0 0 1015.0 246.6Z" fill="var(--reject)" fill-opacity=".42"/><path d="M1165.0 333.2L1065.0 333.2A100.0 100.0 0 0 1 1115.0 246.6Z" fill="var(--card)"/><path d="M1165.0 333.2L1065.0 333.2A100.0 100.0 0 0 1 1115.0 246.6Z" fill="var(--adopt)" fill-opacity=".42"/><polygon points="1065.0,160.0 1165.0,333.2 965.0,333.2" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/><circle cx="1065.0" cy="190.6" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1053.0" cy="213.2" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1079.0" cy="218.4" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1005.0" cy="294.6" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1025.0" cy="263.4" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1017.0" cy="311.9" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1109.0" cy="277.2" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1125.0" cy="305.0" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1097.0" cy="256.5" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1115.0" cy="317.1" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1065.0" cy="263.4" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1141.0" cy="317.1" r="5" fill="var(--ink)" opacity=".75"/>
 <text x="1065.0" y="370.0" text-anchor="middle" class="ts" style="font-size:26px">le triangle des verdicts</text>
 <rect x="880" y="490" width="370" height="300" rx="14" fill="var(--hbar)" stroke="var(--ink)" stroke-width="4"/>
 <text x="904.0" y="542.0" text-anchor="start" class="tl" style="fill:var(--onc)">Serveur MCP</text>
-<text x="904.0" y="592.0" text-anchor="start" class="gm" style="fill:var(--onc)">get_verdicts</text>
-<text x="904.0" y="630.0" text-anchor="start" class="gm" style="fill:var(--onc)">get_item</text>
-<text x="904.0" y="668.0" text-anchor="start" class="gm" style="fill:var(--onc)">place_histograms</text>
-<text x="904.0" y="706.0" text-anchor="start" class="gm" style="fill:var(--onc)">describe_pipeline</text>
-<text x="904.0" y="744.0" text-anchor="start" class="gm" style="fill:var(--onc)">list_datasets</text>
+<text x="904.0" y="584.0" text-anchor="start" class="gm" style="fill:var(--onc)">get_verdicts</text>
+<text x="904.0" y="615.0" text-anchor="start" class="gm" style="fill:var(--onc)">get_item</text>
+<text x="904.0" y="646.0" text-anchor="start" class="gm" style="fill:var(--onc)">place_histograms</text>
+<text x="904.0" y="677.0" text-anchor="start" class="gm" style="fill:var(--onc)">sweep_setting</text>
+<text x="904.0" y="708.0" text-anchor="start" class="gm" style="fill:var(--onc)">compare_settings</text>
+<text x="904.0" y="739.0" text-anchor="start" class="gm" style="fill:var(--onc)">describe_pipeline</text>
+<text x="904.0" y="770.0" text-anchor="start" class="gm" style="fill:var(--onc)">list_datasets</text>
 <text x="1360.0" y="202.0" text-anchor="middle" class="ts">image</text>
-<text x="1360.0" y="296.0" text-anchor="middle" class="ts">geste : τ, δ</text>
+<text x="1360.0" y="296.0" text-anchor="middle" class="ts">geste : rayons</text>
 <text x="1360.0" y="602.0" text-anchor="middle" class="ts">JSON</text>
-<text x="1360.0" y="696.0" text-anchor="middle" class="ts">appel : τ, δ</text>
+<text x="1360.0" y="696.0" text-anchor="middle" class="ts" style="font-size:26px">appel : réglages</text>
 <circle cx="1580.0" cy="181.0" r="25.5" fill="var(--soft)" stroke="var(--ink)" stroke-width="4"/><path d="M1535.0 301.0Q1535.0 217.0 1580.0 217.0Q1625.0 217.0 1625.0 301.0Z" fill="var(--soft)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
 <text x="1580.0" y="348.0" text-anchor="middle" class="tl">Un humain</text>
 <line x1="1580.0" y1="544.5" x2="1580.0" y2="529.5" stroke="var(--ink)" stroke-width="4"/><circle cx="1580.0" cy="525.0" r="6.0" fill="var(--ink)"/><rect x="1542.5" y="544.5" width="75.0" height="57.0" rx="10.5" fill="var(--hbar)" stroke="var(--ink)" stroke-width="4"/><circle cx="1565.0" cy="573.0" r="6.0" fill="var(--onc)"/><circle cx="1595.0" cy="573.0" r="6.0" fill="var(--onc)"/><path d="M1535.0 705.0Q1535.0 621.0 1580.0 621.0Q1625.0 621.0 1625.0 705.0Z" fill="var(--hbar)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
@@ -535,12 +552,12 @@ figure.dg figcaption{font-size:26px;line-height:1.32;color:var(--mute);margin-to
           <tbody>
           <tr><td><b>Interface</b></td><td>la datavisualisation</td><td>le serveur MCP</td></tr>
           <tr><td><b>Il reçoit</b></td><td>une image : position, région, couleur</td><td>du JSON : verdict, position, réglages</td></tr>
-          <tr><td><b>Il agit</b></td><td>déplace les seuils τ et δ</td><td>passe <code>tau</code> et <code>delta</code> à l’outil</td></tr>
+          <tr><td><b>Il agit</b></td><td>déplace les deux rayons</td><td>passe <code>debate_threshold</code> et <code>neutral_band</code></td></tr>
           <tr><td><b>Il contrôle</b></td><td>les axes et la légende</td><td>la version, la méthode, l’empreinte des données</td></tr>
           </tbody>
         </table>
         <p class="md"><b>One-to-many.</b> Une conversation relie un agent à un humain. Par le MCP, un seul agent lit l’avis de N humains à la fois (<i>one agent to many humans</i>), et seulement en agrégat : le serveur ne reçoit que des histogrammes, jamais un vote individuel.</p>
-        <p class="md"><b>Cinq outils, en lecture seule</b> : <code>describe_pipeline</code>, <code>list_datasets</code>, <code>get_verdicts</code>, <code>get_item</code>, <code>place_histograms</code>. Chaque réponse rappelle ses réglages : elle peut être recalculée. <span class="b num">vérifié</span></p>
+        <p class="md"><b>Sept outils, en lecture seule</b> : <code>describe_pipeline</code>, <code>list_datasets</code>, <code>get_verdicts</code>, <code>get_item</code>, <code>place_histograms</code>, <code>sweep_setting</code>, <code>compare_settings</code>. Chaque réponse rappelle ses réglages : elle peut être recalculée. <span class="b num">vérifié</span></p>
         <p class="xs mute">Source : <code>services/mcp</code> du dépôt <code>civiqhub-selene</code>, version de développement 0.1.0.dev0, pas encore publiée.</p>
       </div>
     </div>
@@ -553,7 +570,7 @@ figure.dg figcaption{font-size:26px;line-height:1.32;color:var(--mute);margin-to
   <div class="take"><div class="k">1 cran = 1</div><p>Leik : le coût du transport optimal vers le consensus le plus proche.</p></div>
   <div class="take"><div class="k">4 mesures</div><p>Une seule position, le vote moyen ; le dissensus se choisit.</p></div>
   <div class="take"><div class="k">Tout le triangle</div><p>Un redressement vertical par mesure, purement graphique.</p></div>
-  <div class="take"><div class="k">Des seuils lisibles</div><p>N<sub>D</sub> débats, N<sub>A</sub> adoptions, au plus α d’insatisfaits.</p></div>
+  <div class="take"><div class="k">Deux rayons, deux budgets</div><p>N<sub>D</sub> débats et N<sub>A</sub> adoptions fixent r<sub>D</sub> et r<sub>C</sub> ; α en garde-fou.</p></div>
   <div class="refs">
     <h3>Références (toutes vérifiées en ligne)</h3>
     <p>Balinski M., Laraki R. (2007). <i>PNAS</i> 104(21), 8720–8725.</p>
@@ -574,7 +591,7 @@ figure.dg figcaption{font-size:26px;line-height:1.32;color:var(--mute);margin-to
     <span class="sep"></span>
     <img src="assets/logos/mva.png" alt="Master Mathématiques, Vision, Apprentissage (MVA)" height="214">
   </div>
-  <div class="foot"><span><b>Brouillon, proposition du 3 déc. 2026.</b> Données synthétiques uniquement, aucune appartenance individuelle. Dossier mathématique, scripts et graine 20261203 dans <code>verdicts/</code>.</span><span>SELENE · Semantic and Entropic Likert Embeddings across a Network of Entities · Apache-2.0</span></div>
+  <div class="foot"><span><b>Brouillon, proposition du 4 déc. 2026.</b> Données synthétiques uniquement, aucune appartenance individuelle. Dossier mathématique, scripts et graine 20261203 dans <code>verdicts/</code>.</span><span>SELENE · Semantic and Entropic Likert Embeddings across a Network of Entities · Apache-2.0</span></div>
 </footer>
 
 </article></div></div>
