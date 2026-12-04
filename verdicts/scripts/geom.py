@@ -29,20 +29,25 @@ PROTO = os.path.join(HERE, "proto")
 SEED = 20261203
 K, M = 5, 4
 
-# ------------------------------------------------------------------ couleurs (charte)
-# Verdicts : violet (To debate), orange (To reject = Likert « pas du tout d'accord »), bleu (To adopt = Likert « tout à fait d'accord »).
-# Ces trois teintes sont réservées aux verdicts ; les mesures et les repères utilisent d'autres couleurs (ci-dessous).
-DEBATE, ADOPT, REJECT = "#7F45CC", "#285786", "#D97858"        # traits, points
-DEBATE_FILL = "#9B5DE5"                                         # aplats
-DEBATE_TXT, ADOPT_TXT, REJECT_TXT = "#6B3AB8", "#285786", "#A9482C"   # texte sur fond clair (contraste >= 5,7:1)
-UNCERTAIN_TXT = "#5E6674"
-INDIFF, UNCERTAIN, INK, MUTED, GRID = "#9E9898", "#C9C5C5", "#1F2430", "#7A7F89", "#E6E8EC"
+# ------------------------------------------------------------------ couleurs (palette de marque SELENE)
+# Toutes les teintes viennent de la palette de marque (selene-web, design-system/tokens/source/brand.json).
+# Verdicts, comme les jetons de l'interface : To debate = accent-violet, To reject = likert-lm2 (« pas du tout d'accord »),
+# To adopt = likert-l2 (« tout à fait d'accord »). Ces trois teintes sont réservées aux verdicts.
+DEBATE, ADOPT, REJECT = "#7637BD", "#285786", "#D97858"        # traits, points : violet-600, likert-l2, likert-lm2
+DEBATE_FILL = "#8B4BD3"                                         # aplats : accent-violet-500 (verdict-debate)
+DEBATE_TXT, ADOPT_TXT, REJECT_TXT = "#622C9E", "#285786", "#861D14"   # texte : violet-700, likert-l2, accent-red-900
+UNCERTAIN_TXT = "#666666"                                       # neutral-600
+INDIFF, UNCERTAIN, INK, MUTED, GRID = "#999999", "#E3DEDE", "#141414", "#666666", "#E5E5E5"   # neutral-400, likert-l0, ink, 600, 300
+OFF = "#CCCCCC"                                                 # barres hors budget (noir à 20 %)
+NAVY, PRIMARY = "#141E4A", "#2C448B"                            # blue-950, blue-800
 LIKERT = ["#D97858", "#FFA67C", "#E3DEDE", "#4794DF", "#285786"]   # lm2 lm1 l0 l1 l2
 VCOL = {"debate": DEBATE_FILL, "adopt": ADOPT, "reject": REJECT, "indifferent": INDIFF, "uncertain": UNCERTAIN}
-# Mesures et repères (jamais les teintes de verdict)
-LEIK_C, GINI_C, VAR_C, ISO_T, ISO_D = "#2F3542", "#2A8A9B", "#9AA0AA", "#2A8A9B", "#C08A10"
+# Mesures et repères (jamais les teintes de verdict) : Leik, mesure par défaut, à l'encre bleu nuit ; les trois autres
+# en teal-vivid-700, olive-800 et raspberry-800 (séparation vérifiée en vision normale et daltonienne, toujours étiquetées).
+LEIK_C, GINI_C, TW_C, VDE_C = NAVY, "#3BA49C", "#A09218", "#B03350"
+VAR_C, ISO_T, ISO_D = "#999999", GINI_C, TW_C
 # Densité (séquentielle, neutre) : ne se confond avec aucun verdict
-DENS_COLORS = ["#F4F5F7", "#D5D9E0", "#9CA3B0", "#5E6674", "#2F3542", "#14171D"]
+DENS_COLORS = ["#FAFAFA", "#E5E5E5", "#B0B0B0", "#666666", "#333333", "#141414"]
 
 
 # ------------------------------------------------------------------ bases
@@ -69,6 +74,48 @@ def gini_d(p):
     """Écart moyen de Gini normalisé = 1 - l2 Blair-Lacy = IOV Berry-Mielke = Leti (ordinal)."""
     F = cum(p)
     return 4 * (F * (1 - F)).mean(-1)
+
+def tw_d(p):
+    """Dissensus de Tastle-Wierman (2007) : -Σ p_i log2(1 - |i - μ| / (K - 1)), écart à la moyenne, coût logarithmique."""
+    p = np.asarray(p, float)
+    K = p.shape[-1]
+    x = np.arange(1, K + 1)
+    mu = (p * x).sum(-1, keepdims=True)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        lg = np.log2(1 - np.abs(x - mu) / (K - 1))
+        return -np.where(p > 0, p * lg, 0.0).sum(-1)
+
+
+def _vde_layer(V):
+    from itertools import combinations
+    K, S = len(V), int(sum(V))
+    if S == 1:
+        return 1.0
+    if S == K:
+        return 0.0
+    tu = tdu = 0
+    for i, j, k in combinations(range(K), 3):
+        t = (V[i], V[j], V[k])
+        if t in ((1, 1, 0), (0, 1, 1)):
+            tu += 1
+        elif t == (1, 0, 1):
+            tdu += 1
+    u = 1.0 if tu + tdu == 0 else ((K - 2) * tu - (K - 1) * tdu) / ((K - 2) * (tu + tdu))
+    return u * (1 - (S - 1) / (K - 1))
+
+
+def vde_d(p):
+    """Dissensus de van der Eijk (2001) : (1 - A) / 2, A = accord par couches (unimodalité des couches plates)."""
+    f = np.array(p, float).copy()
+    tot, A = f.sum(), 0.0
+    while f.max() > 1e-12:
+        V = (f > 1e-12).astype(int)
+        m = f[f > 1e-12].min()
+        A += m * V.sum() / tot * _vde_layer(list(V))
+        f = f - m * V
+        f[f < 1e-12] = 0
+    return (1 - A) / 2
+
 
 
 def iqv(p):
@@ -297,6 +344,32 @@ def classify_code(w, tau, delta):
     return out
 
 
+# ------------------------------------------------------------------ règle des trois disques (interface, selene-web)
+POLES = ["debate", "adopt", "reject"]
+
+
+def pole_dist(w):
+    """Distances euclidiennes (ρ_D, ρ_A, ρ_R) du point de poids w = (w_R, w_D, w_A) aux trois sommets du triangle
+    équilatéral de côté 1 : ρ_D² = w_R² + w_R·w_A + w_A², et de même par permutation (angle de 60° entre deux côtés)."""
+    w = np.asarray(w, float)
+    wr, wd, wa = w[..., 0], w[..., 1], w[..., 2]
+    return np.stack([np.sqrt(wr ** 2 + wr * wa + wa ** 2), np.sqrt(wr ** 2 + wr * wd + wd ** 2),
+                     np.sqrt(wa ** 2 + wa * wd + wd ** 2)], -1)
+
+
+def disc_power(w, r_d, r_c):
+    """Puissance du point par rapport à chaque cercle : π_k = ρ_k² − r_k², avec r_A = r_R = r_c. Négative dans le disque."""
+    return pole_dist(w) ** 2 - np.array([r_d, r_c, r_c]) ** 2
+
+
+def classify_discs(w, r_d, r_c):
+    """Règle de l'interface (verdict-frame.ts, classifyPoint) : parmi les disques qui contiennent le point, celui de plus
+    petite puissance ; hors de tout disque, « uncertain ». Deux disques qui se coupent sont départagés par leur corde."""
+    pw = disc_power(w, r_d, r_c)
+    k = pw.argmin(-1)
+    return np.where(pw.min(-1) <= 1e-9, np.array(POLES)[k], "uncertain")
+
+
 # ------------------------------------------------------------------ générateur synthétique
 THR = np.array([-1.5, -0.5, 0.5, 1.5])
 
@@ -340,6 +413,10 @@ def xy(w):
     return w[..., 0:1] * V_R + w[..., 1:2] * V_D + w[..., 2:3] * V_A
 
 
+DISP = ["Bricolage Poster Bold", "Inter"]          # titres et sous-titres dans les figures (Bricolage Grotesque, repli Inter)
+DISPX = ["Bricolage Poster ExtraBold", "Inter"]
+
+
 def style():
     import matplotlib
     matplotlib.use("Agg")
@@ -347,6 +424,11 @@ def style():
     from matplotlib import font_manager
     for f in ("Inter-Regular.otf", "Inter-Medium.otf", "Inter-SemiBold.otf", "Inter-Bold.otf"):
         pth = os.path.join("/usr/share/fonts/opentype/inter", f)
+        if os.path.exists(pth):
+            font_manager.fontManager.addfont(pth)
+    ttf_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts", "ttf")
+    for f in ("BricolageGrotesque-Bold-opsz36.ttf", "BricolageGrotesque-ExtraBold-opsz36.ttf"):
+        pth = os.path.join(ttf_dir, f)
         if os.path.exists(pth):
             font_manager.fontManager.addfont(pth)
     fams = {f.name for f in font_manager.fontManager.ttflist}
@@ -384,3 +466,79 @@ def draw_frame(ax, labels=True, rail=True, lw=2.0, fs=17, lab_y=-.06):
                 fontweight="semibold")
     ax.set_aspect("equal"); ax.axis("off")
     ax.set_xlim(-.12, 1.12); ax.set_ylim(min(-.2, lab_y - .08), H + .17)
+
+
+# ------------------------------------------------------------------ redressement générique vers le triangle (K = 5)
+def _frac(t, K=5):
+    s = np.asarray(t, float) * (K - 1)
+    return s - np.floor(np.minimum(s, K - 1 - 1e-12))
+
+
+def _h2(u):
+    u = np.clip(np.asarray(u, float), 1e-15, 1 - 1e-15)
+    return -(u * np.log2(u) + (1 - u) * np.log2(1 - u))
+
+
+_VDE_LO = None
+
+
+def vde_lower(t, N=40, bins=160):
+    """Enveloppe basse numérique de van der Eijk : minimum sur la grille des histogrammes au pas 1/N (K = 5),
+    par tranches de t de largeur 1/bins, mise en cache dans vde_lower.npy."""
+    global _VDE_LO
+    if _VDE_LO is None:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vde_lower.npy")
+        if os.path.exists(path):
+            _VDE_LO = np.load(path)
+        else:
+            import itertools
+            P = np.array([[a, b, c, e, N - a - b - c - e] for a, b, c, e in itertools.product(range(N + 1), repeat=4)
+                          if a + b + c + e <= N], float) / N
+            tt = tmean(P)
+            v = np.array([vde_d(p) for p in P])
+            k = np.round(tt * bins).astype(int)
+            lo = np.full(bins + 1, np.inf)
+            np.minimum.at(lo, k, v)
+            lo = np.minimum(lo, np.minimum(np.r_[lo[1:], np.inf], np.r_[np.inf, lo[:-1]]))
+            _VDE_LO = lo
+            np.save(path, lo)
+    tq = np.asarray(t, float)
+    return np.interp(tq, np.linspace(0, 1, len(_VDE_LO)), _VDE_LO)
+
+
+def bounds(measure, t, K=5):
+    """Bornes (l, u) du domaine {(t, d)} d'une mesure : bord bas = mélanges de deux niveaux voisins
+    (démontré pour leik et gini, vérifié sur grille pour tw et vde) ; bord haut démontré pour leik, gini, tw."""
+    t = np.asarray(t, float)
+    x = _frac(t, K)
+    m = np.minimum(x, 1 - x)
+    if measure == "leik":
+        return 2 / (K - 1) * m, 2 * np.minimum(t, 1 - t)
+    if measure == "gini":
+        return 4 / (K - 1) * x * (1 - x), 4 * t * (1 - t)
+    if measure == "tw":
+        lo = -(1 - x) * np.log2(1 - x / (K - 1)) - x * np.log2(1 - (1 - x) / (K - 1))
+        return lo, _h2(t)
+    if measure == "vde":
+        return np.minimum(m / (K - 1), vde_lower(t)), 2 * np.minimum(t, 1 - t)
+    raise ValueError(measure)
+
+
+DISSENSUS = {"leik": leik_d, "gini": gini_d, "tw": tw_d}
+
+
+def dissensus(p, measure):
+    if measure == "vde":
+        p = np.atleast_2d(p)
+        return np.array([vde_d(q) for q in p])
+    return DISSENSUS[measure](np.atleast_2d(p))
+
+
+def to_screen(t, d, measure):
+    """d' = 2 min(t, 1-t) (d - l) / (u - l), w = (1 - t - d'/2, d', t - d'/2). t inchangé, d' croissant en d."""
+    t = np.asarray(t, float)
+    lo, up = bounds(measure, t)
+    span = up - lo
+    dh = np.where(span > 1e-9, (np.asarray(d, float) - lo) / np.where(span > 1e-9, span, 1), 0.0)
+    dp = 2 * np.minimum(t, 1 - t) * np.clip(dh, 0, 1)
+    return np.stack([1 - t - dp / 2, dp, t - dp / 2], -1)
