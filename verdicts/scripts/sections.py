@@ -17,6 +17,13 @@ oneF = e("1 −") + Fc
 DL = sub(e("d"), e("L"))
 pk = sub(e("p"), e("k"))
 WD, WA, WR = sub(e("w"), e("D")), sub(e("w"), e("A")), sub(e("w"), e("R"))
+VERDICT = {"debate": "To debate", "adopt": "To adopt", "reject": "To reject", "indifferent": "Indifferent"}   # noms de l'interface (selene-web)
+
+
+def vname(k):
+    return mi(VERDICT[k].replace(" ", "\u00a0"), "normal")
+
+
 ELL, UU = sub(e("ℓ"), e("m")), sub(e("u"), e("m"))
 dprime = e("d ′")
 
@@ -142,10 +149,10 @@ def bloc7():
     delta = M(e("δ ="), sub(e("e"), e("( N_A )")), sp(".35em"), mt("sur"), sp(".35em"), e("{ w_D < τ , g ≤ α }"))
     g = M(e("g = p_1 + p_2 ,"), sp(), e("f = p_4 + p_5 ,"), sp(), e("e = w_A − w_R"))
     rule = M(e("classe ( p ) ="), "<mrow><mo>{</mo><mtable columnalign=\"left left\">"
-             f"<mtr><mtd>{e('#Débattre')}</mtd><mtd>{e('w_D ≥ τ')}</mtd></mtr>"
-             f"<mtr><mtd>{e('#Adopter')}</mtd><mtd>{e('e ≥ δ , g ≤ α')}</mtd></mtr>"
-             f"<mtr><mtd>{e('#Rejeter')}</mtd><mtd>{e('e ≤ − δ , f ≤ α')}</mtd></mtr>"
-             f"<mtr><mtd>{e('#Indifférent')}</mtd><mtd>{mt('sinon')}</mtd></mtr></mtable></mrow>", block=True)
+             f"<mtr><mtd>{vname('debate')}</mtd><mtd>{e('w_D ≥ τ')}</mtd></mtr>"
+             f"<mtr><mtd>{vname('adopt')}</mtd><mtd>{e('e ≥ δ , g ≤ α')}</mtd></mtr>"
+             f"<mtr><mtd>{vname('reject')}</mtd><mtd>{e('e ≤ − δ , f ≤ α')}</mtd></mtr>"
+             f"<mtr><mtd>{vname('indifferent')}</mtd><mtd>{mt('sinon')}</mtd></mtr></mtable></mrow>", block=True)
     return f'''    <ul class="pl sm">
       <li><b>{M(e("N_D"))} débats</b> possibles dans le temps imparti → {tau}, le {M(e("N_D"))}-ième plus grand {M(WD)}.</li>
       <li><b>α</b> : part maximale d’insatisfaits acceptée, avec {g}.</li>
@@ -153,7 +160,7 @@ def bloc7():
     </ul>
     <div class="eqb">{rule}</div>
     <figure><img src="figures/p7_seuils.png" alt="Sur 60 propositions synthétiques : budget de 12 débats donnant tau = 0,48, budget de 25 adoptions parmi les éligibles donnant delta = 0,20"></figure>
-    <p class="sm">60 propositions synthétiques, {M(e(f"N_D = {FP.ND} , N_A = {FP.NA} , α = {fr(FP.ALPHA)}"))} : {COUNTS["debate"]} débats, {COUNTS["adopt"]} adoptions, {COUNTS["reject"]} rejets, {COUNTS["indifferent"]} indifférents. Variantes : {M(e("N_D = ⌊ T / θ ⌋"))} (séance T, débat θ) ; budget B : max {M(e("∑ e_i"))} sous {M(e("∑ c_i ≤ B"))}.</p>'''
+    <p class="sm">60 propositions synthétiques, {M(e(f"N_D = {FP.ND} , N_A = {FP.NA} , α = {fr(FP.ALPHA)}"))} : {COUNTS["debate"]} {VERDICT["debate"]}, {COUNTS["adopt"]} {VERDICT["adopt"]}, {COUNTS["reject"]} {VERDICT["reject"]}, {COUNTS["indifferent"]} {VERDICT["indifferent"]}. Variantes : {M(e("N_D = ⌊ T / θ ⌋"))} (séance T, débat θ) ; budget B : max {M(e("∑ e_i"))} sous {M(e("∑ c_i ≤ B"))}.</p>'''
 
 
 # ------------------------------------------------------------------ bloc 8
@@ -169,7 +176,7 @@ def bloc8():
              ("Transformer avec les bornes de <span class='v'>m</span>", M(dprime, e("= 2 min ( t , 1 − t )"), frac(row(e("d −"), ELL), row(UU, e("−"), ELL)), e(", w")) + " ; " + M(ELL, e(","), UU) + " propres à " + M(e("m")) + " (bloc 4)",
               f"Leik : d′ = 0,97 × 0,84 / 0,94 = {fr(w[1])}"),
              ("Seuils", M(e("τ , δ")) + " depuis " + M(e("( N_D , N_A , α )")) + " sur toutes les propositions", f"τ = {fr(TAU)}, δ = {fr(DELTA)}"),
-             ("Classe", M(WD, e("≥ τ → #Débattre")) + " ; " + M(e("e ≥ δ , g ≤ α → #Adopter")) + " ; " + M(e("e ≤ − δ , f ≤ α → #Rejeter")) + " ; sinon Indifférent", f"w_D = {fr(w[1])} ≥ τ → Débattre")]
+             ("Classe", M(WD, e("≥ τ →"), vname("debate")) + " ; " + M(e("e ≥ δ , g ≤ α →"), vname("adopt")) + " ; " + M(e("e ≤ − δ , f ≤ α →"), vname("reject")) + " ; <span style='white-space:nowrap'>sinon Indifferent</span>", f"w_D = {fr(w[1])} ≥ τ → To debate")]
     li = "\n".join(f'      <div class="st"><i>{i + 1}</i><div><b>{a}</b><div class="f">{b}</div><div class="exv">{c}</div></div></div>'
                    for i, (a, b, c) in enumerate(steps))
     assert w[1] >= TAU

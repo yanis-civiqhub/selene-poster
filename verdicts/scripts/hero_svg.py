@@ -1,4 +1,4 @@
-"""Triangle central du poster (SVG en ligne), en français : régions Débattre / Adopter / Rejeter / Indifférent
+"""Triangle central du poster (SVG en ligne), régions aux noms de l'interface : To debate / To adopt / To reject / Indifferent
 fixées par les seuils du bloc 7, nuage gris des propositions synthétiques (Leik, redressement vertical) et zoom sur
 une proposition inventée avec son histogramme et sa décision. Données synthétiques."""
 import os
@@ -11,7 +11,7 @@ import figures_poster as FP
 
 L = 760
 HT = L * np.sqrt(3) / 2
-OX, OY = 70, 175                          # sommet Débattre en (OX + L/2, OY)
+OX, OY = 70, 175                          # sommet To debate en (OX + L/2, OY)
 D = np.array([OX + L / 2, OY])
 R = np.array([OX, OY + HT])
 A = np.array([OX + L, OY + HT])
@@ -54,8 +54,8 @@ def region(*halfplanes):
 def build():
     props = FP.synth_props()
     tau, delta, W, *_ = FP.thresholds(props)
-    o = ['<svg viewBox="0 0 1431 1045" role="img" aria-label="Triangle des verdicts : régions Débattre, Adopter, '
-         'Rejeter et Indifférent, nuage de propositions et zoom sur la proposition 17" xmlns="http://www.w3.org/2000/svg">']
+    o = ['<svg viewBox="0 0 1431 1045" role="img" aria-label="Triangle des verdicts : régions To debate, To adopt, '
+         'To reject et Indifferent, nuage de propositions et zoom sur la proposition 17" xmlns="http://www.w3.org/2000/svg">']
     stops = "".join(f'<stop offset="{a}" stop-color="var(--{c})"/><stop offset="{b}" stop-color="var(--{c})"/>'
                     for a, b, c in [(0, .2, "lk1"), (.2, .4, "lk2"), (.4, .6, "lk3"), (.6, .8, "lk4"), (.8, 1, "lk5")])
     o.append(f'<defs><linearGradient id="rail" gradientUnits="userSpaceOnUse" x1="{R[0]:.1f}" y1="0" x2="{A[0]:.1f}" y2="0">{stops}</linearGradient>'
@@ -84,12 +84,12 @@ def build():
         o.append(f'<circle cx="{x:.1f}" cy="{yb:.1f}" r="12" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>')
         o.append(f'<text x="{x:.1f}" y="{yb + 50:.1f}" text-anchor="middle" class="tl">{i + 1}</text>')
     o.append(f'<text x="{R[0] - 50:.1f}" y="{yb + 150:.1f}" class="tc">base : les unanimités, de « pas du tout d’accord » (1) à « tout à fait d’accord » (5)</text>')
-    # sommets et régions, en français
-    o.append(f'<text x="{D[0]:.1f}" y="{D[1] - 26:.1f}" text-anchor="middle" class="tk" style="fill:var(--debate-fg)">Débattre</text>')
-    o.append(f'<text x="{A[0] + 10:.1f}" y="{yb + 102:.1f}" text-anchor="end" class="tk" style="fill:var(--adopt-fg)">Adopter</text>')
-    o.append(f'<text x="{R[0] - 10:.1f}" y="{yb + 102:.1f}" text-anchor="start" class="tk" style="fill:var(--reject-fg)">Rejeter</text>')
+    # sommets et régions, aux noms de l'interface (selene-web)
+    o.append(f'<text x="{D[0]:.1f}" y="{D[1] - 26:.1f}" text-anchor="middle" class="tk" style="fill:var(--debate-fg)">To debate</text>')
+    o.append(f'<text x="{A[0] + 10:.1f}" y="{yb + 102:.1f}" text-anchor="end" class="tk" style="fill:var(--adopt-fg)">To adopt</text>')
+    o.append(f'<text x="{R[0] - 10:.1f}" y="{yb + 102:.1f}" text-anchor="start" class="tk" style="fill:var(--reject-fg)">To reject</text>')
     c = Pe(.07, 0)
-    o.append(f'<text x="{c[0]:.1f}" y="{c[1] + 8:.1f}" text-anchor="middle" class="ts" style="font-weight:700">Indifférent</text>')
+    o.append(f'<text x="{c[0]:.1f}" y="{c[1] + 8:.1f}" text-anchor="middle" class="ts" style="font-weight:700">Indifferent</text>')
     o.append(f'<text x="{t2[0] + 18:.1f}" y="{t2[1] + 12:.1f}" class="tdeb">τ = {FP.fr(tau)}</text>')
     q = Pe(0, delta)
     o.append(f'<text x="{q[0] + 14:.1f}" y="{q[1] - 14:.1f}" text-anchor="start" class="ts">δ = {FP.fr(delta)}</text>')
@@ -99,7 +99,7 @@ def build():
     p = np.array(ZOOM["pct"], float) / 100
     w = G.to_screen(G.tmean(p[None])[0], G.dissensus(p, "leik")[0], "leik")
     e = w[2] - w[0]
-    verdict = "Débattre" if w[1] >= tau else ("Adopter" if e >= delta else ("Rejeter" if e <= -delta else "Indifférent"))
+    verdict = "To debate" if w[1] >= tau else ("To adopt" if e >= delta else ("To reject" if e <= -delta else "Indifferent"))
     zx, zy = P(w)
     o.append(f'<circle cx="{zx:.1f}" cy="{zy:.1f}" r="17" fill="var(--card)" stroke="var(--ink)" stroke-width="7"/>')
     bx, by, bw, bh = 900, 250, 510, 560
@@ -121,7 +121,7 @@ def build():
     o.append(f'<text x="{bx + 24}" y="{by + bh - 22}" class="tl" style="fill:var(--debate-fg);font-size:40px">Décision : {verdict}</text>')
     o.append(f'<text x="{bx + bw / 2:.1f}" y="{by + bh + 44}" text-anchor="middle" class="tc" style="font-size:26px">points gris : 60 propositions synthétiques</text>')
     o.append("</svg>")
-    assert verdict == "Débattre", verdict
+    assert verdict == "To debate", verdict
     return "\n".join(o)
 
 

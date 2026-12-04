@@ -427,11 +427,11 @@ def draw_frame(ax, labels=True, rail=True, lw=2.0, fs=17, lab_y=-.06):
             a, b = xy(w_of_td(k / 5, 0)), xy(w_of_td((k + 1) / 5, 0))
             ax.plot([a[0], b[0]], [a[1], b[1]], color=LIKERT[k], lw=7, solid_capstyle="butt", zorder=6)
     if labels:
-        ax.text(V_D[0], V_D[1] + .05, "Débattre", ha="center", va="bottom", color=DEBATE_TXT, fontsize=fs,
+        ax.text(V_D[0], V_D[1] + .05, "To debate", ha="center", va="bottom", color=DEBATE_TXT, fontsize=fs,
                 fontweight="semibold")
-        ax.text(V_A[0] + .02, lab_y, "Adopter", ha="right", va="top", color=ADOPT_TXT, fontsize=fs,
+        ax.text(V_A[0] + .02, lab_y, "To adopt", ha="right", va="top", color=ADOPT_TXT, fontsize=fs,
                 fontweight="semibold")
-        ax.text(V_R[0] - .02, lab_y, "Rejeter", ha="left", va="top", color=REJECT_TXT, fontsize=fs,
+        ax.text(V_R[0] - .02, lab_y, "To reject", ha="left", va="top", color=REJECT_TXT, fontsize=fs,
                 fontweight="semibold")
     ax.set_aspect("equal"); ax.axis("off")
     ax.set_xlim(-.12, 1.12); ax.set_ylim(min(-.2, lab_y - .08), H + .17)

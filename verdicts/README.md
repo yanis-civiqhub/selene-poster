@@ -1,7 +1,7 @@
 # Le triangle des verdicts : poster A0 et dossier mathématique
 
 Poster scientifique de `civiqhub-selene` sur le « triangle des verdicts » : de l'histogramme de votes
-(5 niveaux de Likert) au verdict Débattre / Adopter / Rejeter / Indifférent, calcul par calcul.
+(5 niveaux de Likert) au verdict To debate / To adopt / To reject / Indifferent, calcul par calcul.
 Il est distinct du poster LaTeX « co-clustering » de la racine du dépôt (`poster.tex`).
 
 **Statut : brouillon, proposition du 4 décembre 2026.** Le poster ne présente plus qu'un redressement
@@ -13,14 +13,15 @@ appartenance individuelle.
 
 Convention d'interface (décision du 3 décembre 2026) : **pyramide verticale**, To debate au sommet, To reject
 en bas à gauche, To adopt en bas à droite ; l'axe Likert (rail du consensus, de 1 à 5) est la base, à l'horizontale.
-Sur le poster, les régions portent leur nom français : Débattre, Rejeter, Adopter, et Indifférent au centre.
+Les régions portent les noms de l'interface (`selene-web`) : To debate, To reject, To adopt, et Indifferent au centre
+(décision du 4 décembre 2026 ; constante `VERDICT` de `scripts/sections.py`, libellés de `scripts/hero_svg.py`).
 
 | Rôle | Couleur |
 | --- | --- |
 | To debate | violet `#9B5DE5` (trait `#7F45CC`, texte `#6B3AB8`) |
 | To reject | orange `#D97858`, le même que « Pas du tout d'accord » (Likert 1) |
 | To adopt | bleu `#285786`, le même que « Tout à fait d'accord » (Likert 5) |
-| Mesures | Leik graphite `#2F3542`, Gini turquoise `#2A8A9B`, Tastle–Wierman ocre `#C08A10`, van der Eijk olive `#6E8B3D` ; Indifférent gris neutre |
+| Mesures | Leik graphite `#2F3542`, Gini turquoise `#2A8A9B`, Tastle–Wierman ocre `#C08A10`, van der Eijk olive `#6E8B3D` ; Indifferent gris neutre |
 
 Le violet est une nuance choisie ici (la marque n'en a pas) ; les trois teintes de verdict ne servent qu'aux verdicts.
 Les constantes vivent dans `scripts/geom.py` et dans le bloc CSS de `scripts/build_poster.py`.
@@ -51,7 +52,7 @@ Les huit blocs du poster :
 2. **Quatre mesures de dissensus : à quoi sert chacune** (deux colonnes) : les quatre mesures sur six distributions (`p2`), ce que chacune mesure, la choisir pour / l'éviter si, Gini ≥ Leik (démontré).
 3. **Quatre histogrammes, quatre mesures, quatre formes** : domaines (t, d), avec une unanimité au coin (`p3`).
 4. **Redresser chaque domaine en triangle** : `d' = 2·min(t, 1 − t)·(d − ℓ_m)/(u_m − ℓ_m)`, purement graphique, pour toutes les mesures (`p5`).
-5. **Le triangle des verdicts** : régions en français, nuage gris de 60 propositions synthétiques, zoom sur la proposition n° 17 (SVG en ligne, `hero_svg.py`).
+5. **Le triangle des verdicts** : régions aux noms de l'interface, nuage gris de 60 propositions synthétiques, zoom sur la proposition n° 17 (SVG en ligne, `hero_svg.py`).
 6. **Régler les seuils par des budgets** : `N_D = 12` débats, `N_A = 25` adoptions, au plus `α = 0,35` d'insatisfaits, d'où τ = 0,48 et δ = 0,20 (`p7`).
 7. **L'algorithme**, de l'histogramme à la classe ; le placement et le redressement dépendent de la mesure choisie.
 8. Bloc vide, réservé.
