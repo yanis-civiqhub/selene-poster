@@ -70,6 +70,48 @@ def gini_d(p):
     F = cum(p)
     return 4 * (F * (1 - F)).mean(-1)
 
+def tw_d(p):
+    """Dissensus de Tastle-Wierman (2007) : -Σ p_i log2(1 - |i - μ| / (K - 1)), écart à la moyenne, coût logarithmique."""
+    p = np.asarray(p, float)
+    K = p.shape[-1]
+    x = np.arange(1, K + 1)
+    mu = (p * x).sum(-1, keepdims=True)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        lg = np.log2(1 - np.abs(x - mu) / (K - 1))
+        return -np.where(p > 0, p * lg, 0.0).sum(-1)
+
+
+def _vde_layer(V):
+    from itertools import combinations
+    K, S = len(V), int(sum(V))
+    if S == 1:
+        return 1.0
+    if S == K:
+        return 0.0
+    tu = tdu = 0
+    for i, j, k in combinations(range(K), 3):
+        t = (V[i], V[j], V[k])
+        if t in ((1, 1, 0), (0, 1, 1)):
+            tu += 1
+        elif t == (1, 0, 1):
+            tdu += 1
+    u = 1.0 if tu + tdu == 0 else ((K - 2) * tu - (K - 1) * tdu) / ((K - 2) * (tu + tdu))
+    return u * (1 - (S - 1) / (K - 1))
+
+
+def vde_d(p):
+    """Dissensus de van der Eijk (2001) : (1 - A) / 2, A = accord par couches (unimodalité des couches plates)."""
+    f = np.array(p, float).copy()
+    tot, A = f.sum(), 0.0
+    while f.max() > 1e-12:
+        V = (f > 1e-12).astype(int)
+        m = f[f > 1e-12].min()
+        A += m * V.sum() / tot * _vde_layer(list(V))
+        f = f - m * V
+        f[f < 1e-12] = 0
+    return (1 - A) / 2
+
+
 
 def iqv(p):
     """IQV (Gini-Simpson normalisé) : NOMINAL, ignore l'ordre des niveaux."""
@@ -385,11 +427,87 @@ def draw_frame(ax, labels=True, rail=True, lw=2.0, fs=17, lab_y=-.06):
             a, b = xy(w_of_td(k / 5, 0)), xy(w_of_td((k + 1) / 5, 0))
             ax.plot([a[0], b[0]], [a[1], b[1]], color=LIKERT[k], lw=7, solid_capstyle="butt", zorder=6)
     if labels:
-        ax.text(V_D[0], V_D[1] + .05, "To debate", ha="center", va="bottom", color=DEBATE_TXT, fontsize=fs,
+        ax.text(V_D[0], V_D[1] + .05, "Débattre", ha="center", va="bottom", color=DEBATE_TXT, fontsize=fs,
                 fontweight="semibold")
-        ax.text(V_A[0] + .02, lab_y, "To adopt", ha="right", va="top", color=ADOPT_TXT, fontsize=fs,
+        ax.text(V_A[0] + .02, lab_y, "Adopter", ha="right", va="top", color=ADOPT_TXT, fontsize=fs,
                 fontweight="semibold")
-        ax.text(V_R[0] - .02, lab_y, "To reject", ha="left", va="top", color=REJECT_TXT, fontsize=fs,
+        ax.text(V_R[0] - .02, lab_y, "Rejeter", ha="left", va="top", color=REJECT_TXT, fontsize=fs,
                 fontweight="semibold")
     ax.set_aspect("equal"); ax.axis("off")
     ax.set_xlim(-.12, 1.12); ax.set_ylim(min(-.2, lab_y - .08), H + .17)
+
+
+# ------------------------------------------------------------------ redressement générique vers le triangle (K = 5)
+def _frac(t, K=5):
+    s = np.asarray(t, float) * (K - 1)
+    return s - np.floor(np.minimum(s, K - 1 - 1e-12))
+
+
+def _h2(u):
+    u = np.clip(np.asarray(u, float), 1e-15, 1 - 1e-15)
+    return -(u * np.log2(u) + (1 - u) * np.log2(1 - u))
+
+
+_VDE_LO = None
+
+
+def vde_lower(t, N=40, bins=160):
+    """Enveloppe basse numérique de van der Eijk : minimum sur la grille des histogrammes au pas 1/N (K = 5),
+    par tranches de t de largeur 1/bins, mise en cache dans vde_lower.npy."""
+    global _VDE_LO
+    if _VDE_LO is None:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vde_lower.npy")
+        if os.path.exists(path):
+            _VDE_LO = np.load(path)
+        else:
+            import itertools
+            P = np.array([[a, b, c, e, N - a - b - c - e] for a, b, c, e in itertools.product(range(N + 1), repeat=4)
+                          if a + b + c + e <= N], float) / N
+            tt = tmean(P)
+            v = np.array([vde_d(p) for p in P])
+            k = np.round(tt * bins).astype(int)
+            lo = np.full(bins + 1, np.inf)
+            np.minimum.at(lo, k, v)
+            lo = np.minimum(lo, np.minimum(np.r_[lo[1:], np.inf], np.r_[np.inf, lo[:-1]]))
+            _VDE_LO = lo
+            np.save(path, lo)
+    tq = np.asarray(t, float)
+    return np.interp(tq, np.linspace(0, 1, len(_VDE_LO)), _VDE_LO)
+
+
+def bounds(measure, t, K=5):
+    """Bornes (l, u) du domaine {(t, d)} d'une mesure : bord bas = mélanges de deux niveaux voisins
+    (démontré pour leik et gini, vérifié sur grille pour tw et vde) ; bord haut démontré pour leik, gini, tw."""
+    t = np.asarray(t, float)
+    x = _frac(t, K)
+    m = np.minimum(x, 1 - x)
+    if measure == "leik":
+        return 2 / (K - 1) * m, 2 * np.minimum(t, 1 - t)
+    if measure == "gini":
+        return 4 / (K - 1) * x * (1 - x), 4 * t * (1 - t)
+    if measure == "tw":
+        lo = -(1 - x) * np.log2(1 - x / (K - 1)) - x * np.log2(1 - (1 - x) / (K - 1))
+        return lo, _h2(t)
+    if measure == "vde":
+        return np.minimum(m / (K - 1), vde_lower(t)), 2 * np.minimum(t, 1 - t)
+    raise ValueError(measure)
+
+
+DISSENSUS = {"leik": leik_d, "gini": gini_d, "tw": tw_d}
+
+
+def dissensus(p, measure):
+    if measure == "vde":
+        p = np.atleast_2d(p)
+        return np.array([vde_d(q) for q in p])
+    return DISSENSUS[measure](np.atleast_2d(p))
+
+
+def to_screen(t, d, measure):
+    """d' = 2 min(t, 1-t) (d - l) / (u - l), w = (1 - t - d'/2, d', t - d'/2). t inchangé, d' croissant en d."""
+    t = np.asarray(t, float)
+    lo, up = bounds(measure, t)
+    span = up - lo
+    dh = np.where(span > 1e-9, (np.asarray(d, float) - lo) / np.where(span > 1e-9, span, 1), 0.0)
+    dp = 2 * np.minimum(t, 1 - t) * np.clip(dh, 0, 1)
+    return np.stack([1 - t - dp / 2, dp, t - dp / 2], -1)
