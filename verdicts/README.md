@@ -55,7 +55,7 @@ Les huit blocs du poster :
 5. **Le triangle des verdicts** : régions aux noms de l'interface, nuage gris de 60 propositions synthétiques, zoom sur la proposition n° 17 (SVG en ligne, `hero_svg.py`).
 6. **Régler les seuils par des budgets** : `N_D = 12` débats, `N_A = 25` adoptions, au plus `α = 0,35` d'insatisfaits, d'où τ = 0,48 et δ = 0,20 (`p7`).
 7. **L'algorithme**, de l'histogramme à la classe ; le placement et le redressement dépendent de la mesure choisie.
-8. Bloc vide, réservé.
+8. **Le MCP : l'interface de l'agent avec le collectif** (deux colonnes) : « le MCP est à l'agent ce que la datavisualisation est à l'humain ». Schéma en ligne (`mcp_svg.py`) : les votes agrégés de N humains, le moteur, puis deux interfaces, la datavisualisation pour un humain et le serveur MCP `selene-mcp` pour un agent ; un seul agent lit ainsi tout un collectif (one-to-many). Les cinq outils cités viennent de `services/mcp` du dépôt `civiqhub-selene` (version de développement 0.1.0.dev0, pas encore publiée).
 
 Les formules sont en MathML (police Latin Modern Math, `fonts/latinmodern-math.otf`, licence GUST), écrites avec `scripts/mml.py` ;
 les rangées sont construites par `scripts/sections.py`. Le poster ne traite plus l'incertitude (état Incertain, certitude, a posteriori).

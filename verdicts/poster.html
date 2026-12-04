@@ -144,6 +144,19 @@ ul.pl{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
 .st .f{font-size:30px;margin-top:2px}
 .st .exv{font:500 25px "JetBrains Mono",ui-monospace,monospace;color:var(--mute);margin-top:2px}
 .blk.empty .bd{background:repeating-linear-gradient(135deg,var(--card) 0 22px,var(--soft) 22px 44px)}
+.thesis{font-family:var(--disp);font-size:43px;line-height:1.2;font-weight:700;letter-spacing:-.005em;background:var(--soft);border-left:12px solid var(--debate);padding:10px 24px}
+.thesis span{font-weight:400}
+.mcp .two{grid-template-columns:1.5fr 1fr;flex:1;min-height:0}
+.mcp .two>div{gap:18px}
+.mcp table.cmp{font-size:31px}
+.mcp table.cmp td:first-child{white-space:nowrap}
+figure.dg{background:none;border:0}
+figure.dg svg{width:100%;height:auto;display:block}
+figure.dg svg text{fill:var(--ink);stroke:none}
+figure.dg figcaption{font-size:26px;line-height:1.32;color:var(--mute);margin-top:2px}
+.gm{font:500 25px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.gk{font-family:var(--disp);font-weight:800;font-size:46px}
+.gb{font-family:var(--disp);font-weight:700;font-size:42px}
 @media print{
  @page{size:1189mm 841mm;margin:0}
  :root{color-scheme:light}
@@ -418,10 +431,119 @@ ul.pl{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
     <p class="xs mute">En gris : la proposition n° 17 du bloc 5, avec Leik.</p>
   </div>
 </section>
-<section class="blk s2 empty">
-  <h2><span class="n">8</span> À venir</h2>
+<section class="blk s2 mcp">
+  <h2><span class="n">8</span> Le MCP : l’interface de l’agent avec le collectif</h2>
   <div class="bd">
-    <p class="md mute">Bloc réservé.</p>
+    <p class="thesis">Le MCP est à l’agent ce que la datavisualisation est à l’humain : <span>une interface ergonomique pour interagir avec le collectif.</span></p>
+    <div class="two">
+      <figure class="dg">
+        <svg viewBox="0 0 1690 950" role="img" aria-label="Les votes agrégés de N humains entrent dans SELENE, qui en tire des verdicts. Deux interfaces les rendent lisibles : la datavisualisation pour un humain, le serveur MCP pour un agent. Un seul agent lit ainsi tout un collectif." xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="mcpar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="var(--ink)"/></marker></defs>
+<text x="150.0" y="200.0" text-anchor="middle" class="tl">Le collectif</text>
+<circle cx="35.0" cy="239.0" r="8.5" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2"/><path d="M20.0 279.0Q20.0 251.0 35.0 251.0Q50.0 251.0 50.0 279.0Z" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="81.0" cy="239.0" r="8.5" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2"/><path d="M66.0 279.0Q66.0 251.0 81.0 251.0Q96.0 251.0 96.0 279.0Z" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="127.0" cy="239.0" r="8.5" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2"/><path d="M112.0 279.0Q112.0 251.0 127.0 251.0Q142.0 251.0 142.0 279.0Z" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="173.0" cy="239.0" r="8.5" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2"/><path d="M158.0 279.0Q158.0 251.0 173.0 251.0Q188.0 251.0 188.0 279.0Z" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="219.0" cy="239.0" r="8.5" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2"/><path d="M204.0 279.0Q204.0 251.0 219.0 251.0Q234.0 251.0 234.0 279.0Z" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="265.0" cy="239.0" r="8.5" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2"/><path d="M250.0 279.0Q250.0 251.0 265.0 251.0Q280.0 251.0 280.0 279.0Z" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="35.0" cy="301.0" r="8.5" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2"/><path d="M20.0 341.0Q20.0 313.0 35.0 313.0Q50.0 313.0 50.0 341.0Z" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="81.0" cy="301.0" r="8.5" fill="var(--lk4)" stroke="var(--ink)" stroke-width="2"/><path d="M66.0 341.0Q66.0 313.0 81.0 313.0Q96.0 313.0 96.0 341.0Z" fill="var(--lk4)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="127.0" cy="301.0" r="8.5" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2"/><path d="M112.0 341.0Q112.0 313.0 127.0 313.0Q142.0 313.0 142.0 341.0Z" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="173.0" cy="301.0" r="8.5" fill="var(--lk3)" stroke="var(--ink)" stroke-width="2"/><path d="M158.0 341.0Q158.0 313.0 173.0 313.0Q188.0 313.0 188.0 341.0Z" fill="var(--lk3)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="219.0" cy="301.0" r="8.5" fill="var(--lk2)" stroke="var(--ink)" stroke-width="2"/><path d="M204.0 341.0Q204.0 313.0 219.0 313.0Q234.0 313.0 234.0 341.0Z" fill="var(--lk2)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="265.0" cy="301.0" r="8.5" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2"/><path d="M250.0 341.0Q250.0 313.0 265.0 313.0Q280.0 313.0 280.0 341.0Z" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="35.0" cy="363.0" r="8.5" fill="var(--lk2)" stroke="var(--ink)" stroke-width="2"/><path d="M20.0 403.0Q20.0 375.0 35.0 375.0Q50.0 375.0 50.0 403.0Z" fill="var(--lk2)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="81.0" cy="363.0" r="8.5" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2"/><path d="M66.0 403.0Q66.0 375.0 81.0 375.0Q96.0 375.0 96.0 403.0Z" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="127.0" cy="363.0" r="8.5" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2"/><path d="M112.0 403.0Q112.0 375.0 127.0 375.0Q142.0 375.0 142.0 403.0Z" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="173.0" cy="363.0" r="8.5" fill="var(--lk4)" stroke="var(--ink)" stroke-width="2"/><path d="M158.0 403.0Q158.0 375.0 173.0 375.0Q188.0 375.0 188.0 403.0Z" fill="var(--lk4)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="219.0" cy="363.0" r="8.5" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2"/><path d="M204.0 403.0Q204.0 375.0 219.0 375.0Q234.0 375.0 234.0 403.0Z" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="265.0" cy="363.0" r="8.5" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2"/><path d="M250.0 403.0Q250.0 375.0 265.0 375.0Q280.0 375.0 280.0 403.0Z" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="35.0" cy="425.0" r="8.5" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2"/><path d="M20.0 465.0Q20.0 437.0 35.0 437.0Q50.0 437.0 50.0 465.0Z" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="81.0" cy="425.0" r="8.5" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2"/><path d="M66.0 465.0Q66.0 437.0 81.0 437.0Q96.0 437.0 96.0 465.0Z" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="127.0" cy="425.0" r="8.5" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2"/><path d="M112.0 465.0Q112.0 437.0 127.0 437.0Q142.0 437.0 142.0 465.0Z" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="173.0" cy="425.0" r="8.5" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2"/><path d="M158.0 465.0Q158.0 437.0 173.0 437.0Q188.0 437.0 188.0 465.0Z" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="219.0" cy="425.0" r="8.5" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2"/><path d="M204.0 465.0Q204.0 437.0 219.0 437.0Q234.0 437.0 234.0 465.0Z" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="265.0" cy="425.0" r="8.5" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2"/><path d="M250.0 465.0Q250.0 437.0 265.0 437.0Q280.0 437.0 280.0 465.0Z" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="35.0" cy="487.0" r="8.5" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2"/><path d="M20.0 527.0Q20.0 499.0 35.0 499.0Q50.0 499.0 50.0 527.0Z" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="81.0" cy="487.0" r="8.5" fill="var(--lk4)" stroke="var(--ink)" stroke-width="2"/><path d="M66.0 527.0Q66.0 499.0 81.0 499.0Q96.0 499.0 96.0 527.0Z" fill="var(--lk4)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="127.0" cy="487.0" r="8.5" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2"/><path d="M112.0 527.0Q112.0 499.0 127.0 499.0Q142.0 499.0 142.0 527.0Z" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="173.0" cy="487.0" r="8.5" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2"/><path d="M158.0 527.0Q158.0 499.0 173.0 499.0Q188.0 499.0 188.0 527.0Z" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="219.0" cy="487.0" r="8.5" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2"/><path d="M204.0 527.0Q204.0 499.0 219.0 499.0Q234.0 499.0 234.0 527.0Z" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="265.0" cy="487.0" r="8.5" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2"/><path d="M250.0 527.0Q250.0 499.0 265.0 499.0Q280.0 499.0 280.0 527.0Z" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="35.0" cy="549.0" r="8.5" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2"/><path d="M20.0 589.0Q20.0 561.0 35.0 561.0Q50.0 561.0 50.0 589.0Z" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="81.0" cy="549.0" r="8.5" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2"/><path d="M66.0 589.0Q66.0 561.0 81.0 561.0Q96.0 561.0 96.0 589.0Z" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="127.0" cy="549.0" r="8.5" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2"/><path d="M112.0 589.0Q112.0 561.0 127.0 561.0Q142.0 561.0 142.0 589.0Z" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="173.0" cy="549.0" r="8.5" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2"/><path d="M158.0 589.0Q158.0 561.0 173.0 561.0Q188.0 561.0 188.0 589.0Z" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="219.0" cy="549.0" r="8.5" fill="var(--lk4)" stroke="var(--ink)" stroke-width="2"/><path d="M204.0 589.0Q204.0 561.0 219.0 561.0Q234.0 561.0 234.0 589.0Z" fill="var(--lk4)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="265.0" cy="549.0" r="8.5" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2"/><path d="M250.0 589.0Q250.0 561.0 265.0 561.0Q280.0 561.0 280.0 589.0Z" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="35.0" cy="611.0" r="8.5" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2"/><path d="M20.0 651.0Q20.0 623.0 35.0 623.0Q50.0 623.0 50.0 651.0Z" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="81.0" cy="611.0" r="8.5" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2"/><path d="M66.0 651.0Q66.0 623.0 81.0 623.0Q96.0 623.0 96.0 651.0Z" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="127.0" cy="611.0" r="8.5" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2"/><path d="M112.0 651.0Q112.0 623.0 127.0 623.0Q142.0 623.0 142.0 651.0Z" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="173.0" cy="611.0" r="8.5" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2"/><path d="M158.0 651.0Q158.0 623.0 173.0 623.0Q188.0 623.0 188.0 651.0Z" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="219.0" cy="611.0" r="8.5" fill="var(--lk3)" stroke="var(--ink)" stroke-width="2"/><path d="M204.0 651.0Q204.0 623.0 219.0 623.0Q234.0 623.0 234.0 651.0Z" fill="var(--lk3)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="265.0" cy="611.0" r="8.5" fill="var(--lk2)" stroke="var(--ink)" stroke-width="2"/><path d="M250.0 651.0Q250.0 623.0 265.0 623.0Q280.0 623.0 280.0 651.0Z" fill="var(--lk2)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+<text x="150.0" y="708.0" text-anchor="middle" class="tl">N humains</text>
+<text x="150.0" y="746.0" text-anchor="middle" class="ts">un vote de 1 à 5</text>
+<line x1="296.0" y1="440.0" x2="430.0" y2="440.0" stroke="var(--ink)" stroke-width="4" marker-end="url(#mcpar)"/>
+<text x="368.0" y="422.0" text-anchor="middle" class="ts">votes</text>
+<text x="368.0" y="478.0" text-anchor="middle" class="ts">agrégés</text>
+<rect x="440" y="90" width="290" height="700" rx="14" fill="var(--soft)" stroke="var(--ink)" stroke-width="4"/>
+<text x="585.0" y="190.0" text-anchor="middle" class="gk">SELENE</text>
+<text x="585.0" y="232.0" text-anchor="middle" class="ts" style="fill:var(--mute)">blocs 1 à 7</text>
+<rect x="504.0" y="297.0" width="26.0" height="133.0" fill="var(--lk1)" stroke="var(--ink)" stroke-width="2.5"/><rect x="538.0" y="402.0" width="26.0" height="28.0" fill="var(--lk2)" stroke="var(--ink)" stroke-width="2.5"/><rect x="572.0" y="416.0" width="26.0" height="14.0" fill="var(--lk3)" stroke="var(--ink)" stroke-width="2.5"/><rect x="606.0" y="395.0" width="26.0" height="35.0" fill="var(--lk4)" stroke="var(--ink)" stroke-width="2.5"/><rect x="640.0" y="290.0" width="26.0" height="140.0" fill="var(--lk5)" stroke="var(--ink)" stroke-width="2.5"/><line x1="494.0" y1="430.0" x2="676.0" y2="430.0" stroke="var(--ink)" stroke-width="3"/>
+<line x1="585.0" y1="460.0" x2="585.0" y2="522.0" stroke="var(--ink)" stroke-width="4" marker-end="url(#mcpar)"/>
+<text x="585.0" y="584.0" text-anchor="middle" class="ts">position t</text>
+<text x="585.0" y="626.0" text-anchor="middle" class="ts">dissensus d</text>
+<text x="585.0" y="692.0" text-anchor="middle" class="tl">verdict</text>
+<line x1="730.0" y1="240.0" x2="870.0" y2="240.0" stroke="var(--ink)" stroke-width="4" marker-end="url(#mcpar)"/>
+<text x="805.0" y="222.0" text-anchor="middle" class="ts">verdicts</text>
+<line x1="1258.0" y1="222.0" x2="1462.0" y2="222.0" stroke="var(--ink)" stroke-width="4" marker-end="url(#mcpar)"/>
+<line x1="1470.0" y1="258.0" x2="1266.0" y2="258.0" stroke="var(--ink)" stroke-width="4" marker-end="url(#mcpar)"/>
+<line x1="730.0" y1="640.0" x2="870.0" y2="640.0" stroke="var(--ink)" stroke-width="4" marker-end="url(#mcpar)"/>
+<text x="805.0" y="622.0" text-anchor="middle" class="ts">verdicts</text>
+<line x1="1258.0" y1="622.0" x2="1462.0" y2="622.0" stroke="var(--ink)" stroke-width="4" marker-end="url(#mcpar)"/>
+<line x1="1470.0" y1="658.0" x2="1266.0" y2="658.0" stroke="var(--ink)" stroke-width="4" marker-end="url(#mcpar)"/>
+<rect x="880" y="90" width="370" height="300" rx="14" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
+<text x="904.0" y="142.0" text-anchor="start" class="tl">Datavisualisation</text>
+<polygon points="1065.0,162.0 1119.3,239.3 1010.7,239.3" fill="var(--debate)" fill-opacity=".45"/><polygon points="1010.7,239.3 1043.8,239.3 1043.8,330.0 947.0,330.0" fill="var(--reject)" fill-opacity=".5"/><polygon points="1086.2,239.3 1119.3,239.3 1183.0,330.0 1086.2,330.0" fill="var(--adopt)" fill-opacity=".5"/><polygon points="1043.8,239.3 1086.2,239.3 1086.2,330.0 1043.8,330.0" fill="var(--indiff)"/><polygon points="1065.0,162.0 1183.0,330.0 947.0,330.0" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/><circle cx="1065.0" cy="191.6" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1050.8" cy="213.4" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1081.5" cy="218.5" r="5" fill="var(--ink)" opacity=".75"/><circle cx="994.2" cy="292.4" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1017.8" cy="262.2" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1008.4" cy="309.2" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1116.9" cy="275.6" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1135.8" cy="302.5" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1102.8" cy="255.4" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1124.0" cy="314.2" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1065.0" cy="284.0" r="5" fill="var(--ink)" opacity=".75"/><circle cx="1154.7" cy="314.2" r="5" fill="var(--ink)" opacity=".75"/>
+<text x="1065.0" y="370.0" text-anchor="middle" class="ts" style="font-size:26px">le triangle des verdicts</text>
+<rect x="880" y="490" width="370" height="300" rx="14" fill="var(--hbar)" stroke="var(--ink)" stroke-width="4"/>
+<text x="904.0" y="542.0" text-anchor="start" class="tl" style="fill:var(--onc)">Serveur MCP</text>
+<text x="904.0" y="592.0" text-anchor="start" class="gm" style="fill:var(--onc)">get_verdicts</text>
+<text x="904.0" y="630.0" text-anchor="start" class="gm" style="fill:var(--onc)">get_item</text>
+<text x="904.0" y="668.0" text-anchor="start" class="gm" style="fill:var(--onc)">place_histograms</text>
+<text x="904.0" y="706.0" text-anchor="start" class="gm" style="fill:var(--onc)">describe_pipeline</text>
+<text x="904.0" y="744.0" text-anchor="start" class="gm" style="fill:var(--onc)">list_datasets</text>
+<text x="1360.0" y="202.0" text-anchor="middle" class="ts">image</text>
+<text x="1360.0" y="296.0" text-anchor="middle" class="ts">geste : τ, δ</text>
+<text x="1360.0" y="602.0" text-anchor="middle" class="ts">JSON</text>
+<text x="1360.0" y="696.0" text-anchor="middle" class="ts">appel : τ, δ</text>
+<circle cx="1580.0" cy="181.0" r="25.5" fill="var(--soft)" stroke="var(--ink)" stroke-width="4"/><path d="M1535.0 301.0Q1535.0 217.0 1580.0 217.0Q1625.0 217.0 1625.0 301.0Z" fill="var(--soft)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+<text x="1580.0" y="348.0" text-anchor="middle" class="tl">Un humain</text>
+<line x1="1580.0" y1="544.5" x2="1580.0" y2="529.5" stroke="var(--ink)" stroke-width="4"/><circle cx="1580.0" cy="525.0" r="6.0" fill="var(--ink)"/><rect x="1542.5" y="544.5" width="75.0" height="57.0" rx="10.5" fill="var(--hbar)" stroke="var(--ink)" stroke-width="4"/><circle cx="1565.0" cy="573.0" r="6.0" fill="var(--onc)"/><circle cx="1595.0" cy="573.0" r="6.0" fill="var(--onc)"/><path d="M1535.0 705.0Q1535.0 621.0 1580.0 621.0Q1625.0 621.0 1625.0 705.0Z" fill="var(--hbar)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+<text x="1580.0" y="748.0" text-anchor="middle" class="tl">Un agent</text>
+<path d="M150 770V868H1580V770" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="150" cy="770" r="8" fill="var(--ink)"/><circle cx="1580" cy="770" r="8" fill="var(--ink)"/>
+<text x="865.0" y="926.0" text-anchor="middle" class="gb">One-to-many : un agent, N humains</text>
+</svg>
+        <figcaption>Même méthode, deux interfaces : la datavisualisation rend les verdicts lisibles par l’œil, le serveur MCP les rend lisibles par un agent.</figcaption>
+      </figure>
+      <div>
+        <p class="md"><b>MCP</b> (Model Context Protocol) : protocole ouvert par lequel un agent découvre des outils et les appelle. Le serveur <code>selene-mcp</code> lui donne le triangle des verdicts.</p>
+        <table class="cmp">
+          <thead><tr><th></th><th>L’humain</th><th>L’agent</th></tr></thead>
+          <tbody>
+          <tr><td><b>Interface</b></td><td>la datavisualisation</td><td>le serveur MCP</td></tr>
+          <tr><td><b>Il reçoit</b></td><td>une image : position, région, couleur</td><td>du JSON : verdict, position, réglages</td></tr>
+          <tr><td><b>Il agit</b></td><td>déplace les seuils τ et δ</td><td>passe <code>tau</code> et <code>delta</code> à l’outil</td></tr>
+          <tr><td><b>Il contrôle</b></td><td>les axes et la légende</td><td>la version, la méthode, l’empreinte des données</td></tr>
+          </tbody>
+        </table>
+        <p class="md"><b>One-to-many.</b> Une conversation relie un agent à un humain. Par le MCP, un seul agent lit l’avis de N humains à la fois (<i>one agent to many humans</i>), et seulement en agrégat : le serveur ne reçoit que des histogrammes, jamais un vote individuel.</p>
+        <p class="md"><b>Cinq outils, en lecture seule</b> : <code>describe_pipeline</code>, <code>list_datasets</code>, <code>get_verdicts</code>, <code>get_item</code>, <code>place_histograms</code>. Chaque réponse rappelle ses réglages : elle peut être recalculée. <span class="b num">vérifié</span></p>
+        <p class="xs mute">Source : <code>services/mcp</code> du dépôt <code>civiqhub-selene</code>, version de développement 0.1.0.dev0, pas encore publiée.</p>
+      </div>
+    </div>
   </div>
 </section>
 </div>

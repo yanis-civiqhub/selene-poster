@@ -5,6 +5,7 @@ import numpy as np
 import geom as G
 import figures_poster as FP
 import hero_svg
+import mcp_svg
 from mml import M, e, frac, frK, sub, sup, row, mo, mi, mt, Sum, Min, under, sp, uo, SUM
 
 P_ = FP.synth_props()
@@ -186,6 +187,35 @@ def bloc8():
     <p class="xs mute">En gris : la proposition n° 17 du bloc 5, avec Leik.</p>'''
 
 
+# ------------------------------------------------------------------ bloc MCP (bloc 8 du poster)
+def bloc_mcp():
+    rows = [("Interface", "la datavisualisation", "le serveur MCP"),
+            ("Il reçoit", "une image : position, région, couleur", "du JSON : verdict, position, réglages"),
+            ("Il agit", "déplace les seuils τ et δ", "passe <code>tau</code> et <code>delta</code> à l’outil"),
+            ("Il contrôle", "les axes et la légende", "la version, la méthode, l’empreinte des données")]
+    tr = "\n".join(f"          <tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
+    tools = ", ".join(f"<code>{t}</code>" for t in sorted(mcp_svg.TOOLS, key=["describe_pipeline", "list_datasets", "get_verdicts", "get_item", "place_histograms"].index))
+    return f'''    <p class="thesis">Le MCP est à l’agent ce que la datavisualisation est à l’humain : <span>une interface ergonomique pour interagir avec le collectif.</span></p>
+    <div class="two">
+      <figure class="dg">
+        {mcp_svg.build()}
+        <figcaption>Même méthode, deux interfaces : la datavisualisation rend les verdicts lisibles par l’œil, le serveur MCP les rend lisibles par un agent.</figcaption>
+      </figure>
+      <div>
+        <p class="md"><b>MCP</b> (Model Context Protocol) : protocole ouvert par lequel un agent découvre des outils et les appelle. Le serveur <code>selene-mcp</code> lui donne le triangle des verdicts.</p>
+        <table class="cmp">
+          <thead><tr><th></th><th>L’humain</th><th>L’agent</th></tr></thead>
+          <tbody>
+{tr}
+          </tbody>
+        </table>
+        <p class="md"><b>One-to-many.</b> Une conversation relie un agent à un humain. Par le MCP, un seul agent lit l’avis de N humains à la fois (<i>one agent to many humans</i>), et seulement en agrégat : le serveur ne reçoit que des histogrammes, jamais un vote individuel.</p>
+        <p class="md"><b>Cinq outils, en lecture seule</b> : {tools}. Chaque réponse rappelle ses réglages : elle peut être recalculée. {tag("num", "vérifié")}</p>
+        <p class="xs mute">Source : <code>services/mcp</code> du dépôt <code>civiqhub-selene</code>, version de développement 0.1.0.dev0, pas encore publiée.</p>
+      </div>
+    </div>'''
+
+
 def rows():
     return f'''<!-- ============================ RANGÉE 1 ============================ -->
 <div class="row">
@@ -204,6 +234,6 @@ def rows():
 <div class="row">
 {blk(6, "Régler les seuils par des budgets", bloc7())}
 {blk(7, "L’algorithme, de l’histogramme à la classe", bloc8())}
-{blk(8, "À venir", '    <p class="md mute">Bloc réservé.</p>', "s2 empty")}
+{blk(8, "Le MCP : l’interface de l’agent avec le collectif", bloc_mcp(), "s2 mcp")}
 </div>
 '''

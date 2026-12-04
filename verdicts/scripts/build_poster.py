@@ -148,6 +148,19 @@ ul.pl{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
 .st .f{font-size:30px;margin-top:2px}
 .st .exv{font:500 25px "JetBrains Mono",ui-monospace,monospace;color:var(--mute);margin-top:2px}
 .blk.empty .bd{background:repeating-linear-gradient(135deg,var(--card) 0 22px,var(--soft) 22px 44px)}
+.thesis{font-family:var(--disp);font-size:43px;line-height:1.2;font-weight:700;letter-spacing:-.005em;background:var(--soft);border-left:12px solid var(--debate);padding:10px 24px}
+.thesis span{font-weight:400}
+.mcp .two{grid-template-columns:1.5fr 1fr;flex:1;min-height:0}
+.mcp .two>div{gap:18px}
+.mcp table.cmp{font-size:31px}
+.mcp table.cmp td:first-child{white-space:nowrap}
+figure.dg{background:none;border:0}
+figure.dg svg{width:100%;height:auto;display:block}
+figure.dg svg text{fill:var(--ink);stroke:none}
+figure.dg figcaption{font-size:26px;line-height:1.32;color:var(--mute);margin-top:2px}
+.gm{font:500 25px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.gk{font-family:var(--disp);font-weight:800;font-size:46px}
+.gb{font-family:var(--disp);font-weight:700;font-size:42px}
 @media print{
  @page{size:1189mm 841mm;margin:0}
  :root{color-scheme:light}
